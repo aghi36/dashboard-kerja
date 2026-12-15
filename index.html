@@ -169,6 +169,7 @@
   @media (max-width:1000px){.pr,.pr.rk,.pr.pm{grid-template-columns:1fr 1fr}.pr>div:first-child{grid-column:1/-1}.pr.h{display:none}.ml{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}.dt{grid-template-columns:1fr 1fr}}
   @media (max-width:1150px){.grid{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:800px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.sec,.q,.mini,.side-foot{display:none}.brand{width:100%;padding-bottom:6px}.nv{width:auto}main{padding:14px}.th{display:none}.it{grid-template-columns:1fr}.search{width:100%}.top{flex-wrap:wrap}}
+.meta a.kb{color:var(--mut);font-weight:400}.meta a.kb:hover{color:var(--bad)}.meta .kbq{color:var(--bad)}.meta a.kby{color:var(--bad);font-weight:600}
 </style>
 </head>
 <body>
@@ -295,6 +296,7 @@ function vRiset(){
 function setPK(r){ S.pipe=r.pipeline; S.kand=r.kandidat; render(); toast('Masuk ke Progres'); }
 function pilihK(id){ var k=S.kand.filter(function(x){return x.ID===id;})[0]; if(!k) return; toast('Memasukkan…');
   call('pilihProduk',{ID:k.ID,nama:k['Nama produk'],format:k.Format,pasar:k.Pasar,sumber:k.Sumber,skor:k.Skor,alasan:k.Alasan}).then(setPK); }
+function kembalikan(i){ var p=S.pipe[i]; if(!p) return; toast('Mengembalikan…'); call('kembalikanRiset',p.ID).then(function(r){ S.pipe=r.pipeline; S.kand=r.kandidat||S.kand; S.kb=null; S.riset={}; S.rp={}; loadBank('turunan'); loadBank('eksternal'); loadBank('sumber'); render(); toast('Kembali ke Riset'); }); }
 function hapusK(id){ if(!confirm('Hapus '+id+' dari kandidat?')) return; call('hapusKandidat',id).then(function(k){ S.kand=k; render(); toast('Kandidat dihapus'); }); }
 /* ---- Bank riset (pindahan Dashboard Riset): Internal, Turunan, Ad Library, sumber lain ---- */
 var CATS=[{t:'Penjualan 100 order ke atas',s:'100+ order',min:100,max:Infinity},{t:'Penjualan 50 – 99 order',s:'50 – 99 order',min:50,max:99},{t:'Penjualan 30 – 49 order',s:'30 – 49 order',min:30,max:49},{t:'Penjualan 10 – 29 order',s:'10 – 29 order',min:10,max:29},{t:'Penjualan di bawah 10 order',s:'Di bawah 10 order',min:0,max:9}];
@@ -420,7 +422,7 @@ function vProg(){
     var lim=S.all?items.length:30;
     items.slice(0,lim).forEach(function(x){
       var p=x.p, pr=num(p['Harga jual']), op=S.open===p.ID;
-      h+='<div class="pr" id="r'+x.i+'"><div><div class="nm">'+esc(nameOf(p))+'</div><div class="meta">'+(pr?'<span class="prc">'+rp(pr)+'</span> · ':'')+'<a href="#" onclick="S.open='+(op?'null':'\''+esc(p.ID)+'\'')+';vProg();return false">'+(op?'Tutup':'Edit')+'</a></div></div>';
+      h+='<div class="pr" id="r'+x.i+'"><div><div class="nm">'+esc(nameOf(p))+'</div><div class="meta">'+(pr?'<span class="prc">'+rp(pr)+'</span> · ':'')+'<a href="#" onclick="S.open='+(op?'null':'\''+esc(p.ID)+'\'')+';vProg();return false">'+(op?'Tutup':'Edit')+'</a>'+(S.kb===p.ID?' · <span class="kbq">Kembalikan ke Riset?</span> <a href="#" class="kby" onclick="kembalikan('+x.i+');return false">Ya</a> · <a href="#" onclick="S.kb=null;vProg();return false">Batal</a>':' · <a href="#" class="kb" onclick="S.kb=\''+esc(p.ID)+'\';vProg();return false">Kembalikan ke Riset</a>')+'</div></div>';
       if(!p['Link produk'] && !p['Link LP'] && !S.man[p.ID]){
         if(isAntre(p)) h+='<div class="bp"><span class="aq">'+(/Proses/.test(p['Status produk'])?'⚙ Claude sedang membuat':'⏳ Antre Claude')+'</span>'+(/Antre/.test(p['Status produk'])?'<button class="btn s g" onclick="batalAntre('+x.i+')">Batal</button>':'')+'</div>';
         else h+='<div class="bp"><span class="warn" tabindex="0" data-tip="Beri perintah Claude untuk membuat Produk, LP, dan Konten">!</span></div>';
