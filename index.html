@@ -224,7 +224,7 @@ function doLogin(){
     document.getElementById('login').style.display='none'; init(); })
   .withFailureHandler(function(e){ b.disabled=false; b.textContent='Masuk'; er.textContent=(e.message||String(e)).replace(/^Error:\s*/,''); }).login(k);
 }
-function logout(){ S.tok=null; S.ses=null; S.view=''; lsSet('dk-tok',null); lsSet('dk-ses',null); lsSet('dk-view',null); showLogin(); }
+function logout(){ S.tok=null; S.ses=null; S.view=''; lsSet('dk-tok',null); lsSet('dk-ses',null); lsSet('dk-view',null); try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('dk-init|')===0) localStorage.removeItem(k); }); }catch(e){} showLogin(); }
 function pilihPJ(v){ S.view=v; lsSet('dk-view',v); S.tab='progres'; init(); }
 function toast(t){ var e=document.getElementById('toast'); e.textContent=t; e.style.display='block'; clearTimeout(e._t); e._t=setTimeout(function(){e.style.display='none';},2800); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -543,14 +543,19 @@ function saveCfg(){
   call('saveConfig',o).then(function(c){ var bl=S.cfg.bulanList; S.cfg=c; S.cfg.bulanList=bl; S.konten=null; S.margin=null; closeCfg(); toast('Tersimpan'); if(ch) init(); else render(); });
 }
 
-function muatMargin(b){ b=b||[]; if(b.length){ S.mb=b[b.length-1]; S.my=new Date().getFullYear(); call('getMargin',S.mb,S.my).then(function(d){ S.margin=d; setMini(d); if(S.tab==='margin') vMargin(); else render(); }); } }
+function muatMargin(b){ b=b||[]; if(b.length){ S.mb=b[b.length-1]; S.my=new Date().getFullYear(); call('getMargin',S.mb,S.my).then(function(d){ S.margin=d; setMini(d); try{ var k=initKey(), x=JSON.parse(lsGet(k)||'null'); if(x){ x.mini=S.mini; lsSet(k,JSON.stringify(x)); } }catch(e){} if(S.tab==='margin') vMargin(); else render(); }); } }
+function initKey(){ return 'dk-init|'+((S.ses&&S.ses.pj)||'')+'|'+(S.view||''); }
+function pakaiInit(r){ S.cfg=r.config; S.cfg.bulanList=r.bulan; S.pipe=r.pipeline; S.kand=r.kandidat||[]; S.meta=r.meta; }
 function init(){
   S.riset={}; S.rp={}; S.pipe=[]; S.kand=[]; S.margin=null; S.mini=null; S.konten=null; S.mb=null; S.man={}; S.open=null; S.edit=null; S.km=null; S.em=null; S.q='';
-  document.getElementById('side').innerHTML=''; M('<div class="loading">Memuat…</div>');
+  var c=null; try{ c=JSON.parse(lsGet(initKey())||'null'); }catch(e){ c=null; }
+  if(c){ pakaiInit(c.r); S.mini=c.mini||null; S.cfg.bulanList=null; render(); }
+  else { document.getElementById('side').innerHTML=''; M('<div class="loading">Memuat…</div>'); }
   call('getInit').then(function(r){
-  S.cfg=r.config; S.cfg.bulanList=r.bulan; S.pipe=r.pipeline; S.kand=r.kandidat||[]; S.meta=r.meta;
-  render(); loadBank('turunan'); loadBank('eksternal'); loadBank('sumber');
-  if(r.sync&&r.sync.added) toast(r.sync.added+' produk baru dari List riset');
+  pakaiInit(r); var ed=S.edit||S.open; if(!c||!ed) render();
+  lsSet(initKey(),JSON.stringify({r:r,mini:S.mini}));
+  loadBank('turunan'); loadBank('eksternal'); loadBank('sumber');
+  if(S.cfg.unit) google.script.run.withSuccessHandler(function(x){ if(x&&x.added){ S.pipe=x.pipeline; S.kand=x.kandidat||S.kand; if(!S.edit&&!S.open) render(); toast(x.added+' produk baru dari List riset'); } }).withFailureHandler(function(){}).api(S.tok,'syncList',[],S.view||'');
   if(r.bulan) muatMargin(r.bulan); else call('getBulan').then(function(b){ S.cfg.bulanList=b; muatMargin(b); if(S.tab==='margin') vMargin(); });
   });
 }
