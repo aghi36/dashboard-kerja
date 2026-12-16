@@ -37,7 +37,7 @@ h1 em,h2 em{color:#ff6a1a}.lab{color:#ff6a1a;font-size:12px;font-weight:700;lett
 .ob{background:#121212;border:1px solid #2a2a2a;border-radius:22px;padding:30px}.ob .pr b{font-size:58px}
 #lp-form{background:#121212;border:1px solid #ff6a1a55;border-radius:22px;padding:26px}
 .cd{display:flex;justify-content:space-between;align-items:center;background:#ff6a1a;color:#000;border-radius:12px;padding:10px 16px;margin-bottom:18px;font-size:12px;font-weight:700;letter-spacing:.06em}.cd b{font-size:22px;font-variant-numeric:tabular-nums}
-.row{margin-bottom:14px}.row label{display:block;font-size:13.5px;color:#a9a49c;margin-bottom:6px}
+.fh{display:none}.row{margin-bottom:14px}.row label{display:block;font-size:13.5px;color:#a9a49c;margin-bottom:6px}
 input[type=text],input:not([type]),input[type=email]{width:100%;background:#0b0b0b;border:1px solid #2c2c2c;color:#fff;border-radius:12px;padding:13px 14px;font:inherit}
 .ph{display:flex}.ph span{background:#1c1c1c;border:1px solid #2c2c2c;border-right:0;border-radius:12px 0 0 12px;padding:13px 12px;color:#a9a49c}.ph input{border-radius:0 12px 12px 0}
 .pm{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.pmo{display:flex;gap:8px;align-items:center;border:1px solid #2c2c2c;border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer}.pmo img{height:16px}
@@ -74,10 +74,11 @@ footer{border-top:1px solid #1e1e1e;padding:30px 0;color:#66625c;font-size:13px;
 <div>
 <form id="lp-form" novalidate data-price="109000" data-bump="49000">
   <div class="cd" id="lp-cd"><span>PENAWARAN BERAKHIR DALAM</span><b id="lp-cdt">15:00</b></div>
+  <div class="fh">Lengkapi Data:</div>
   <div class="row"><label>Nama lengkap</label><input name="name" required autocomplete="name" placeholder="Nama Anda"></div>
   <div class="row"><label>Nomor WhatsApp</label><div class="ph"><span>+62</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="812xxxxxxx"></div></div>
   <div class="row"><label>Email (link file dikirim ke sini)</label><input name="email" required type="email" autocomplete="email" placeholder="nama@email.com"></div>
-  <div class="row"><label>Metode pembayaran</label><div id="lp-pm" class="pm"></div></div>
+  <div class="row"><label class="pml">Metode Pembayaran:</label><div id="lp-pm" class="pm"></div></div>
   <label class="bump" id="lp-bump"><input type="checkbox" id="lp-bumpcb">
     <div><b class="bt">YA! SAYA MAU TAMBAH INI</b>
     <b id="lp-bname">Kalkulator Material &amp; RAB Rangka Atap Kayu dan Baja Ringan</b>
@@ -116,7 +117,7 @@ function start(){
   // countdown 15 menit per kunjungan
   var key='lpcd_'+location.pathname, t0=+sessionStorage.getItem(key)||Date.now(); sessionStorage.setItem(key,t0);
   function tick(){var s=Math.max(0,900-Math.floor((Date.now()-t0)/1000)),m=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);
-    document.querySelectorAll('.lp-cdt,#lp-cdt').forEach(function(e){e.textContent=m}); if(s>0) setTimeout(tick,1000)}
+    document.querySelectorAll('.lp-cdt,#lp-cdt').forEach(function(e){e.textContent=m});document.querySelectorAll('.lp-mm').forEach(function(e){e.textContent=m.slice(0,2)});document.querySelectorAll('.lp-ss').forEach(function(e){e.textContent=m.slice(3)}); if(s>0) setTimeout(tick,1000)}
   tick();
   var busy=false;
   f.addEventListener('submit',function(ev){ev.preventDefault(); if(busy) return; var msg=q('lp-msg'); msg.textContent='';
