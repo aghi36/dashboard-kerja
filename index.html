@@ -594,6 +594,8 @@ function vRiset(){
 function setPK(r){ S.pipe=r.pipeline; S.kand=r.kandidat; render(); toast('Masuk ke Produksi'); }
 function pilihK(id){ var k=S.kand.filter(function(x){return x.ID===id;})[0]; if(!k) return; toast('Memasukkan…');
   call('pilihProduk',{ID:k.ID,nama:k['Nama produk'],format:k.Format,pasar:k.Pasar,sumber:k.Sumber,skor:k.Skor,alasan:k.Alasan}).then(setPK); }
+function fxSt(p){ var t=S.sik&&S.sik.formasi.filter(function(f){return f.tab===p['ID Induk'];})[0], x=t&&t.items.filter(function(i){return String(i.nama).trim().toLowerCase()===String(p['Nama produk']).trim().toLowerCase();})[0]; return x&&x.st==='Setting'?'Setting':''; }
+function batalFX(i){ var p=S.pipe[i]; if(!p) return; S.kb=null; toast('Membatalkan…'); call('batalPerbaikan',p.ID).then(function(r){ S.pipe=r.pipeline; if(S.sik){ sikApply(r); } render(); toast('Perbaikan dibatalkan'); }); }
 function kembalikan(i){ var p=S.pipe[i]; if(!p) return; toast('Mengembalikan…'); call('kembalikanRiset',p.ID).then(function(r){ S.pipe=r.pipeline; S.kand=r.kandidat||S.kand; S.kb=null; S.riset={}; S.rp={}; loadBank('turunan'); loadBank('eksternal'); loadBank('sumber'); render(); toast('Kembali ke Riset'); }); }
 function hapusK(id){ if(!confirm('Hapus '+id+' dari kandidat?')) return; call('hapusKandidat',id).then(function(k){ S.kand=k; render(); toast('Kandidat dihapus'); }); }
 /* ---- Bank riset (pindahan Dashboard Riset): Internal, Turunan, Ad Library, sumber lain ---- */
@@ -729,7 +731,7 @@ function vProg(){
     items.slice(0,lim).forEach(function(x){
       var p=x.p, pr=num(p['Harga jual']), op=S.open===p.ID;
       var fx=fxOf(p), lab=fx?'<span class="lbx fx" title="'+esc((fx.c?fx.c+' · ':'')+(p['ID Induk']||'')+(fx.wl?' · '+fx.wl:''))+'">🔧 Perbaikan: '+esc(fx.b.map(function(k){ return (FXB.filter(function(q){return q[0]===k;})[0]||[k,k])[1]; }).join(', '))+'</span>'+infoEv(nameOf(p)):'<span class="lbx">Baru</span>';
-      h+='<div class="pr pk'+(S.ck[p.ID]?' on':'')+'" id="r'+x.i+'">'+ckBox(p)+'<div><div class="nm">'+nmx(nameOf(p))+'</div><div class="meta">'+lab+' · '+(pr?'<span class="prc">'+rp(pr)+'</span> · ':'')+'<a href="#" onclick="S.open='+(op?'null':'\''+esc(p.ID)+'\'')+';vProg();return false">'+(op?'Tutup':'Edit')+'</a>'+(S.kb===p.ID?' · <span class="kbq">Kembalikan ke Riset?</span> <a href="#" class="kby" onclick="kembalikan('+x.i+');return false">Ya</a> · <a href="#" onclick="S.kb=null;vProg();return false">Batal</a>':' · <a href="#" class="kb" title="Kembalikan ke Riset" onclick="S.kb=\''+esc(p.ID)+'\';vProg();return false">↩ Riset</a>')+'</div></div>';
+      h+='<div class="pr pk'+(S.ck[p.ID]?' on':'')+'" id="r'+x.i+'">'+ckBox(p)+'<div><div class="nm">'+nmx(nameOf(p))+'</div><div class="meta">'+lab+' · '+(pr?'<span class="prc">'+rp(pr)+'</span> · ':'')+'<a href="#" onclick="S.open='+(op?'null':'\''+esc(p.ID)+'\'')+';vProg();return false">'+(op?'Tutup':'Edit')+'</a>'+(fx?(S.kb===p.ID?' · <span class="kbq">Batalkan perbaikan? Produk kembali ke '+(fxSt(p)||'Evaluasi')+'.</span> <a href="#" class="kby" onclick="batalFX('+x.i+');return false">Ya</a> · <a href="#" onclick="S.kb=null;vProg();return false">Tidak</a>':' · <a href="#" class="kb" title="Batalkan perbaikan" onclick="S.kb=\''+esc(p.ID)+'\';vProg();return false">Batalkan</a>'):S.kb===p.ID?' · <span class="kbq">Kembalikan ke Riset?</span> <a href="#" class="kby" onclick="kembalikan('+x.i+');return false">Ya</a> · <a href="#" onclick="S.kb=null;vProg();return false">Batal</a>':' · <a href="#" class="kb" title="Kembalikan ke Riset" onclick="S.kb=\''+esc(p.ID)+'\';vProg();return false">↩ Riset</a>')+'</div></div>';
       h+='<div><span class="ml">Produk</span>'+prodCell(x.i)+'</div>';
       h+='<div><span class="ml">LP</span>'+lpCell(x.i)+'</div>';
       h+='<div><span class="ml">Konten</span>'+kontenCell(x.i)+'</div>';
@@ -804,7 +806,7 @@ function bulkBar(items){ var ids=ckIds(), n=items.length, allOn=n&&items.every(f
 function bulkProses(){ var ids=ckIds().filter(function(id){ return S.pipe.some(function(p){ return p.ID===id && todo(p).length; }); }); if(!ids.length) return;
   S.busy='bulk'; vProg();
   call('antre',ids,{proses:true}).then(function(r){ S.pipe=r; S.busy=null; S.ck={}; render(); toast(ids.length+' produk masuk antrean Claude'); },function(){ S.busy=null; vProg(); }); }
-function bulkHapus(){ var ids=ckIds(); if(!ids.length) return; S.bk=false; S.busy='bulk'; vProg(); toast('Mengembalikan '+ids.length+' produk…');
+function bulkHapus(){ var ids=ckIds().filter(function(id){ return !/^FX/.test(id); }); if(!ids.length) return; S.bk=false; S.busy='bulk'; vProg(); toast('Mengembalikan '+ids.length+' produk…');
   call('kembalikanBanyak',ids).then(function(r){ S.pipe=r.pipeline; S.kand=r.kandidat||S.kand; S.ck={}; S.busy=null; S.riset={}; S.rp={}; loadBank('turunan'); loadBank('eksternal'); loadBank('sumber'); render(); toast(ids.length+' produk kembali ke Riset'); },function(){ S.busy=null; vProg(); }); }
 function batalQ(i,k){ var o={}; o[k]='Belum'; call('savePipeline',S.pipe[i].ID,o).then(function(r){ S.pipe=r; render(); toast('Antrean dibatalkan'); }); }
 function batalAntre(i){ call('savePipeline',S.pipe[i].ID,{'Status produk':'Belum','Status LP':'Belum'}).then(function(r){ S.pipe=r; render(); toast('Antrean dibatalkan'); }); }
