@@ -371,7 +371,8 @@ var ADM=[['pending','Pending Order'],['kas','Cek Kas'],['tarik','Penarikan MY']]
 var ADMV={pending:function(){vPending();},kas:function(){vKas();},tarik:function(){vTarik();}};
 function bisaAdmin(){ var p=peran(); return !p||p==='admin'; }
 function waLink(o){ var hp=String(o.hp||'').replace(/[^0-9]/g,''); if(hp.indexOf('0')===0) hp='62'+hp.slice(1); var t='Halo '+(o.nama||'Kak')+', pesanan '+o.id+' senilai '+rp(o.total)+' belum selesai dibayar. Ada yang bisa kami bantu?'; return 'https://wa.me/'+hp+'?text='+encodeURIComponent(t); }
-function vPending(){ var h=topbar('Pending Order','Belum dibayar, 7 hari terakhir','<button class="btn s g" title="Muat ulang" onclick="S.pend=null;vPending()">⟳</button>');
+function vPending(){ var h=topbar('Pending Order','Belum dibayar, 7 hari terakhir','<button class="btn s g" title="Muat ulang" onclick="S.pend=null;S.sk=null;vPending()">⟳</button>');
+  if(!S.pend&&S.sk===0) S.pend={keys:0,orders:[]};
   if(!S.pend){ M(h+'<div class="loading">Memuat dari Scalev…</div>'); call('getPending',7).then(function(r){ S.pend=r; if(S.tab==='pending') vPending(); }); return; }
   var d=S.pend; if(!d.keys){ M(h+'<div class="card empty">Kunci API Scalev untuk '+esc(S.cfg.unit)+' belum dipasang. Pusat mengisinya di Apps Script.</div>'); return; }
   var tot=d.orders.reduce(function(a,o){return a+o.total;},0), fu=d.orders.filter(function(o){return o.fu;}).length;
@@ -793,7 +794,7 @@ function saveCfg(){
 
 function muatMargin(b){ b=b||[]; if(b.length){ S.mb=b[b.length-1]; S.my=new Date().getFullYear(); call('getMargin',S.mb,S.my).then(function(d){ S.margin=d; setMini(d); try{ var k=initKey(), x=JSON.parse(lsGet(k)||'null'); if(x){ x.mini=S.mini; lsSet(k,JSON.stringify(x)); } }catch(e){} if(S.tab==='margin') vMargin(); else render(); }); } }
 function initKey(){ return 'dk-init|'+((S.ses&&S.ses.pj)||'')+'|'+(S.view||'')+'|'+peran(); }
-function pakaiInit(r){ S.cfg=r.config; S.cfg.bulanList=r.bulan; S.pipe=r.pipeline; S.kand=r.kandidat||[]; S.meta=r.meta; }
+function pakaiInit(r){ if(r.ses) S.sk=r.ses.sk; S.cfg=r.config; S.cfg.bulanList=r.bulan; S.pipe=r.pipeline; S.kand=r.kandidat||[]; S.meta=r.meta; }
 function init(){
   S.sik=null; S.sikP=null; S.ren=[]; S.pend=null; S.kas=null; S.tarik=null;
   S.riset={}; S.rp={}; S.pipe=[]; S.kand=[]; S.margin=null; S.mini=null; S.konten=null; S.mb=null; S.man={}; S.open=null; S.edit=null; S.km=null; S.em=null; S.q='';
