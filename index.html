@@ -161,7 +161,13 @@
   .pr.rk{grid-template-columns:minmax(0,1fr) 150px 70px 150px}
   .pr.pm{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 120px repeat(3,minmax(0,.85fr)) 140px}
   .del:hover{color:var(--bad);border-color:var(--bad)}
+  .pr.pk{grid-template-columns:22px minmax(0,1.5fr) repeat(3,minmax(0,1fr)) 112px}.pr.pk.on{background:var(--acc2);box-shadow:inset 3px 0 0 var(--acc)}
+  .ck{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.ck input{width:16px!important;height:16px;min-width:0;padding:0;margin:0;flex:none;accent-color:var(--acc);cursor:pointer}
+  .tb{display:flex;align-items:center;gap:8px;padding:10px 0 8px;border-bottom:1px solid var(--line);min-height:44px}.tb .ck{width:22px}.tn{font-size:13px;color:var(--mut)}.bq{font-size:14px}
+  .ban{text-align:center;font-size:13.5px;color:var(--mut);padding:8px;background:var(--acc2);border-radius:8px;margin-top:8px}.ban a{color:var(--acc);margin-left:6px}
+  .btn.dg{background:#d9534f;color:#fff;border-color:#d9534f}
   .lc{display:flex;align-items:center;gap:6px;height:40px;padding:0 10px;border:1px solid var(--accd);background:var(--acc2);border-radius:9px;font-size:14px;min-width:0}
+  .lc.lp2{padding:0 8px;gap:4px}.lc.lp2 a{flex:none;padding:4px 7px;border-radius:7px;background:var(--accd);color:var(--pt);text-decoration:none;font-size:13px}.lc.lp2 button{margin-left:auto}
   .lc a{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lc button{border:0;background:none;color:var(--mut);cursor:pointer;font:inherit;font-size:13px}
   .cnt{font-size:12.5px;color:var(--mut);text-align:center;margin-top:3px}
@@ -170,7 +176,7 @@
   .dt{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:var(--card2);border-radius:10px;padding:12px}
   .dt label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut)}
   .strip .st{max-width:none}
-  @media (max-width:1000px){.pr,.pr.rk,.pr.pm{grid-template-columns:1fr 1fr}.pr>div:first-child{grid-column:1/-1}.pr.h{display:none}.ml{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}.dt{grid-template-columns:1fr 1fr}}
+  @media (max-width:1000px){.pr,.pr.rk,.pr.pm,.pr.pk{grid-template-columns:1fr 1fr}.pr>div:first-child,.pr.pk>div:nth-child(2){grid-column:1/-1}.pr.pk>label.ck{grid-column:1/-1;justify-content:flex-start}.pr.h{display:none}.ml{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}.dt{grid-template-columns:1fr 1fr}}
   @media (max-width:1150px){.grid{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:800px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.sec,.q,.mini,.side-foot{display:none}.brand{width:100%;padding-bottom:6px}.nv{width:auto}main{padding:14px}.th{display:none}.it{grid-template-columns:1fr}.search{width:100%}.top{flex-wrap:wrap}}
 .meta a.kb{color:var(--mut);font-weight:400}.meta a.kb:hover{color:var(--bad)}.meta .kbq{color:var(--bad)}.meta a.kby{color:var(--bad);font-weight:600}
@@ -202,12 +208,11 @@ function getMode(){ try{ return localStorage.getItem('dk-mode')||'dark'; }catch(
 function setMode(m){ document.documentElement.setAttribute('data-theme',m); try{ localStorage.setItem('dk-mode',m); }catch(e){} }
 function modeBtn(){ var d=getMode()==='dark'; return '<button class="btn mode" title="'+(d?'Mode terang':'Mode gelap')+'" onclick="setMode(\''+(d?'light':'dark')+'\');render()">'+(d?'☀':'☾')+'</button>'; }
 document.documentElement.setAttribute('data-theme',getMode());
-var S = { tab:'progres', open:null, edit:null, sel:null, q:'', all:false, cfg:{}, pipe:[], kand:[], browse:false, pg:[], riset:{}, rk:'internal', rq:{fmt:'',pasar:'',cek:'',kl:'',arah:'',kat:'',hide:false,page:0}, oc:{}, op:null, gl:{}, pkl:[], margin:null, mini:null, konten:null, det:false, lpo:{}, busy:null, lpe:null, lpall:false, man:{} };
+var S = { ck:{}, bk:false, tab:'progres', open:null, edit:null, sel:null, q:'', all:false, cfg:{}, pipe:[], kand:[], browse:false, pg:[], riset:{}, rk:'internal', rq:{fmt:'',pasar:'',cek:'',kl:'',arah:'',kat:'',hide:false,page:0}, oc:{}, op:null, gl:{}, pkl:[], margin:null, mini:null, konten:null, det:false, lpo:{}, busy:null, lpe:null, lpall:false, man:{} };
 var STG = [['riset','Riset'],['list','List'],['produk','Produk'],['lp','LP'],['konten','Konten'],['meta','Setting Meta']];
 var TAHAP = ['List','Produk','LP','Konten','Setting Meta'];
 var STEPS = [['Link produk','Link produk Scalev','Produk'],['Link LP','Link LP','LP'],['Link konten','Link konten Drive','Konten'],['Nama campaign','Nama campaign Meta','Setting Meta']];
 var ST = ['Belum','Menunggu','Diproses','Selesai'];
-var LPO=[['1','Toolkit modular'],['2','Direct response klasik'],['3','Pembanding rasional'],['4','Panduan panjang']];
 var STM = ['Belum','Draft','Menunggu OK','Aktif','Stop'];
 var BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Juli','Agt','Sept','Okt','Nov','Des'];
 
@@ -415,25 +420,30 @@ function bankSumber(nm){
 function setRk(k){ S.rk=k; S.op=null; ['fmt','kl','cek','arah','kat','pasar'].forEach(function(x){ S.rq[x]=''; }); S.rq.page=0; drawBank(); }
 
 /* ---------- 2. Progres ---------- */
+function ckBox(p){ return '<label class="ck"><input type="checkbox" '+(S.ck[p.ID]?'checked':'')+' onchange="ckOne(\''+esc(p.ID)+'\',this.checked)"></label>'; }
+function progItems(){ return S.pipe.map(function(p,i){return {p:p,i:i,n:nDone(p)};}).filter(function(x){ return !isMeta(x.p) && qOk(nameOf(x.p)+' '+x.p.ID); })
+    .sort(function(a,b){ return b.n-a.n; }); }
 function vProg(){
-  var items=S.pipe.map(function(p,i){return {p:p,i:i,n:nDone(p)};}).filter(function(x){ return !isMeta(x.p) && qOk(nameOf(x.p)+' '+x.p.ID); })
-    .sort(function(a,b){ return b.n-a.n; });
+  var items=progItems();
   var right=searchBox('vProg')+'<button class="btn p" onclick="addManualPrompt()">+ Produk</button>';
   var h=topbar('Progres', items.length+' produk sedang dikerjakan', right)+strip();
   h+='<div class="card"><div class="ch"><div><h2>Produk, LP, Konten</h2></div><span class="sp"></span><button class="btn s g" onclick="doSync()">↻ Sinkron</button></div>';
   h+=folderLine();
   if(!items.length) h+='<div class="empty">Belum ada produk. Pilih dari tab Riset.</div>';
   else {
-    h+='<div class="pr h"><span>Nama produk</span><span>Produk</span><span>LP</span><span>Konten</span><span></span></div>';
+    h+=bulkBar(items)+'<div class="pr h pk"><span></span><span>Nama produk</span><span>Produk</span><span>LP</span><span>Konten</span><span></span></div>';
     var lim=S.all?items.length:30;
     items.slice(0,lim).forEach(function(x){
       var p=x.p, pr=num(p['Harga jual']), op=S.open===p.ID;
-      h+='<div class="pr" id="r'+x.i+'"><div><div class="nm">'+esc(nameOf(p))+'</div><div class="meta">'+(pr?'<span class="prc">'+rp(pr)+'</span> · ':'')+'<a href="#" onclick="S.open='+(op?'null':'\''+esc(p.ID)+'\'')+';vProg();return false">'+(op?'Tutup':'Edit')+'</a>'+(S.kb===p.ID?' · <span class="kbq">Kembalikan ke Riset?</span> <a href="#" class="kby" onclick="kembalikan('+x.i+');return false">Ya</a> · <a href="#" onclick="S.kb=null;vProg();return false">Batal</a>':' · <a href="#" class="kb" onclick="S.kb=\''+esc(p.ID)+'\';vProg();return false">Kembalikan ke Riset</a>')+'</div></div>';
+      h+='<div class="pr pk'+(S.ck[p.ID]?' on':'')+'" id="r'+x.i+'">'+ckBox(p)+'<div><div class="nm">'+esc(nameOf(p))+'</div><div class="meta">'+(pr?'<span class="prc">'+rp(pr)+'</span> · ':'')+'<a href="#" onclick="S.open='+(op?'null':'\''+esc(p.ID)+'\'')+';vProg();return false">'+(op?'Tutup':'Edit')+'</a>'+(S.kb===p.ID?' · <span class="kbq">Kembalikan ke Riset?</span> <a href="#" class="kby" onclick="kembalikan('+x.i+');return false">Ya</a> · <a href="#" onclick="S.kb=null;vProg();return false">Batal</a>':' · <a href="#" class="kb" onclick="S.kb=\''+esc(p.ID)+'\';vProg();return false">Kembalikan ke Riset</a>')+'</div></div>';
       h+='<div><span class="ml">Produk</span>'+prodCell(x.i)+'</div>';
       h+='<div><span class="ml">LP</span>'+lpCell(x.i)+'</div>';
-      h+='<div><span class="ml">Konten</span>'+cell(x.i,'Link konten')+'</div>';
+      h+='<div><span class="ml">Konten</span>'+kontenCell(x.i)+'</div>';
       if(x.n===3 && S.km===p.ID) h+='<div><div class="kc"><button class="btn p s" title="Claude yang setting" onclick="kirim('+x.i+',\'AI\')">AI</button><button class="btn p s" title="Advertiser yang setting" onclick="kirim('+x.i+',\'ADV\')">ADV</button><button class="btn s g" title="Batal" onclick="S.km=null;vProg()">✕</button></div><div class="cnt">Kirim ke?</div></div>';
-      else h+='<div><button class="btn '+(x.n===3?'p':'')+' w" '+(x.n===3?'':'disabled title="Lengkapi 3 link dulu"')+' onclick="S.km=\''+esc(p.ID)+'\';vProg()">Kirim ›</button><div class="cnt">'+x.n+'/3</div></div>';
+      else if(x.n===3) h+='<div><button class="btn p w" onclick="S.km=\''+esc(p.ID)+'\';vProg()">Kirim ›</button><div class="cnt">3/3</div></div>';
+      else if(S.busy==='q'+x.i) h+='<div><button class="btn w" disabled><span class="spn"></span>Memproses…</button><div class="cnt">'+x.n+'/3</div></div>';
+      else if(todo(p).length) h+='<div><button class="btn p w" title="Claude membuat '+todo(p).map(function(q){ return q[0].replace('Link ',''); }).join(', ')+'" onclick="proses('+x.i+')">Proses</button><div class="cnt">'+x.n+'/3</div></div>';
+      else h+='<div><button class="btn w" disabled title="Sedang di antrean Claude">Di antrean</button><div class="cnt">'+x.n+'/3</div></div>';
       if(op) h+=detail(x.i);
       h+='</div>';
     });
@@ -449,32 +459,50 @@ function cell(i,k){
   if(v) return '<div class="ed"><input id="'+id+'" value="'+esc(v)+'" onkeydown="if(event.key===\'Enter\')saveL('+i+',\''+k+'\',this.value)"><button class="btn p s" onclick="saveL('+i+',\''+k+'\',document.getElementById(\''+id+'\').value)">Simpan</button><button class="btn s g" title="Batal" onclick="S.edit=null;vProg()">✕</button></div>';
   return '<input id="'+id+'" placeholder="Tempel link…" value="" onchange="saveL('+i+',\''+k+'\',this.value)">';
 }
-function buatProduk(i){ var p=S.pipe[i]; call('savePipeline',p.ID,{'Status produk':'Antre Claude','Status LP':'Antre Claude'}).then(function(r){ S.pipe=r; render(); toast('Masuk antrean Claude: '+nameOf(p).slice(0,40)); }); }
 
-/* ---------- antrean Buat Produk / Buat LP (diproses Claude: perintah "proses antrean" + jadwal tiap 1 jam) ---------- */
-function qBadge(st,i,k){ var t=qst(st), o=(String(st).match(/Opsi \d/)||[''])[0];
-  return '<div class="qb"><span class="aq '+(t==='p'?'pp':'')+'">'+(t==='p'?'⚙ Diproses':'⏳ Menunggu')+(o?' · '+o:'')+'</span>'+(t==='w'?'<button class="btn s g" onclick="batalQ('+i+',\''+k+'\')">Batal</button>':'')+'</div>'; }
-function prodCell(i){ var p=S.pipe[i], st=p['Status produk'];
-  if(p['Link produk']) return cell(i,'Link produk');
-  if(qst(st)) return qBadge(st,i,'Status produk');
-  if(S.busy==='p'+i) return '<button class="btn s" disabled><span class="spn"></span>Memproses…</button>';
-  return '<div class="qb"><button class="btn p s" onclick="buatProduk('+i+')">Buat Produk</button><a href="#" class="ma" onclick="S.edit=\'c'+i+'_Linkproduk\';S.manual=1;vProg();return false" title="Tempel link manual">link</a></div>'+(S.edit==='c'+i+'_Linkproduk'?cellIn(i,'Link produk'):''); }
-function lpLinks(v){ var m=String(v||'').match(/\/lp\/[^\s]+?opsi-(\d)\.html/); if(!m) return null; var u=String(v).trim(), nm=u.split('/lp/')[1].replace(/\//g,'-');
-  return {o:m[1],v:u,h:u,n:'LP-'+nm}; }
-function lpCell(i){ var p=S.pipe[i], st=p['Status LP'], L=lpLinks(p['Link LP']);
-  if(qst(st)) return qBadge(st,i,'Status LP');
-  if(S.busy==='l'+i) return '<button class="btn s" disabled><span class="spn"></span>Memproses…</button>';
-  if(L && S.lpe!==i) return '<div class="lc"><a target="_blank" href="'+esc(L.v)+'">View</a> · <a href="'+esc(L.h)+'" download="'+esc(L.n)+'">HTML</a> <span class="ot">Opsi '+L.o+'</span><button onclick="S.lpe='+i+';vProg()">ganti</button></div>';
-  var cur=S.lpo[p.ID]||(L?L.o:'1'), old=(!L&&p['Link LP'])?'<a class="ot" target="_blank" href="'+esc(p['Link LP'])+'" title="LP lama">LP lama ↗</a>':'';
-  return '<div class="lo"><div class="seg">'+LPO.map(function(o){ return '<button class="'+(cur===o[0]?'on':'')+'" title="Opsi '+o[0]+': '+o[1]+'" onclick="S.lpo[\''+esc(p.ID)+'\']=\''+o[0]+'\';vProg()">'+o[0]+'</button>'; }).join('')+'</div>'
-    +'<label class="all"><input type="checkbox" '+(S.lpall?'checked':'')+' onchange="S.lpall=this.checked"> Untuk semua</label>'
-    +'<button class="btn p s" onclick="buatLP('+i+')">Buat</button>'+(L?'<button class="btn s g" title="Batal" onclick="S.lpe=null;vProg()">✕</button>':'')+old+'</div>'; }
-function buatProduk(i){ var p=S.pipe[i]; S.busy='p'+i; vProg();
-  call('savePipeline',p.ID,{'Status produk':'Menunggu'}).then(function(r){ S.pipe=r; S.busy=null; render(); toast('Masuk antrean: '+nameOf(p).slice(0,40)); },function(){ S.busy=null; vProg(); }); }
-function buatLP(i){ var p=S.pipe[i], o=S.lpo[p.ID]||(lpLinks(p['Link LP'])||{}).o||'1', ids=[p.ID];
-  if(S.lpall) ids=S.pipe.filter(function(q){ return !isMeta(q) && !qst(q['Status LP']); }).map(function(q){ return q.ID; });
-  S.busy='l'+i; vProg();
-  call('antre',ids,{'Status LP':'Menunggu · Opsi '+o}).then(function(r){ S.pipe=r; S.busy=null; S.lpe=null; S.lpall=false; render(); toast(ids.length>1?ids.length+' LP masuk antrean (Opsi '+o+')':'LP masuk antrean (Opsi '+o+')'); },function(){ S.busy=null; vProg(); }); }
+/* ---------- antrean 1 tombol "Proses" (Produk → LP → Konten; diproses Claude: perintah "proses antrean" + jadwal tiap 1 jam) ---------- */
+var QK=[['Link produk','Status produk'],['Link LP','Status LP'],['Link konten','Status konten']];
+function qBadge(st,i,k){ var t=qst(st);
+  return '<div class="qb"><span class="aq '+(t==='p'?'pp':'')+'">'+(t==='p'?'<span class="spn"></span>Diproses':'⏳ Menunggu')+'</span>'+(t==='w'?'<button class="btn s g" title="Batalkan antrean" onclick="batalQ('+i+',\''+k+'\')">✕</button>':'')+'</div>'; }
+function manCell(i,k){ var id='c'+i+'_'+k.replace(/\W/g,'');
+  if(S.edit===id) return '<div class="ed"><input id="'+id+'" placeholder="Tempel link…" onkeydown="if(event.key===\'Enter\')saveL('+i+',\''+k+'\',this.value)"><button class="btn p s" onclick="saveL('+i+',\''+k+'\',document.getElementById(\''+id+'\').value)">Simpan</button><button class="btn s g" title="Tutup" onclick="S.edit=null;vProg()">✕</button></div>';
+  return '<div class="qb"><span class="ot">Belum</span><a href="#" class="ma" onclick="S.edit=\''+id+'\';S._f=\''+id+'\';vProg();return false">Isi manual</a></div>'; }
+function stepCell(i,k,sk){ var p=S.pipe[i], st=p[sk];
+  if(qst(st)) return qBadge(st,i,sk);
+  if(k==='Link LP'){ var L=lpLinks(p[k]); if(L && S.edit!=='c'+i+'_LinkLP') return '<div class="lc lp2"><a target="_blank" href="'+esc(L.v)+'">Preview</a><a href="'+esc(L.h)+'" download="'+esc(L.n)+'">HTML</a><button onclick="S.edit=\'c'+i+'_LinkLP\';vProg()">ubah</button></div>'; }
+  if(p[k]) return cell(i,k);
+  return manCell(i,k); }
+function prodCell(i){ return stepCell(i,'Link produk','Status produk'); }
+function lpCell(i){ return stepCell(i,'Link LP','Status LP'); }
+function kontenCell(i){ return stepCell(i,'Link konten','Status konten'); }
+function lpLinks(v){ var u=String(v||'').trim(), m=u.match(/\/lp\/([^\/\s?#]+)\/(?:(opsi-\d)\.html|index\.html)?$/); if(!m) return null;
+  var h=m[2]?u:u.replace(/\/(index\.html)?$/,'/index.html');
+  return {v:u,h:h,n:'LP-'+m[1]+(m[2]?'-'+m[2]:'')+'.html'}; }
+function todo(p){ return QK.filter(function(q){ return !p[q[0]] && !qst(p[q[1]]); }); }
+function proses(i){ var p=S.pipe[i]; if(!todo(p).length) return; S.busy='q'+i; vProg();
+  call('antre',[p.ID],{proses:true}).then(function(r){ S.pipe=r; S.busy=null; render(); toast('Masuk antrean Claude: '+nameOf(p).slice(0,40)); },function(){ S.busy=null; vProg(); }); }
+/* aksi massal (centang) */
+function ckIds(){ return Object.keys(S.ck).filter(function(id){ return S.ck[id] && S.pipe.some(function(p){ return p.ID===id && !isMeta(p); }); }); }
+function ckOne(id,v){ if(v) S.ck[id]=1; else delete S.ck[id]; S.bk=false; vProg(); }
+function ckAll(v){ S.ck={}; S.bk=false; if(v) progItems().forEach(function(x){ S.ck[x.p.ID]=1; }); vProg(); }
+function bulkBar(items){ var ids=ckIds(), n=items.length, allOn=n&&items.every(function(x){ return S.ck[x.p.ID]; }), some=ids.length&&!allOn;
+  var nq=S.pipe.filter(function(p){ return ids.indexOf(p.ID)>=0 && todo(p).length; }).length;
+  var h='<div class="tb"><label class="ck" title="Pilih semua"><input type="checkbox" id="ckall" '+(allOn?'checked':'')+' onchange="ckAll(this.checked)"></label>';
+  if(ids.length){
+    if(S.busy==='bulk') h+='<button class="btn s" disabled><span class="spn"></span>Memproses…</button>';
+    else if(S.bk) h+='<b class="bq">Kembalikan '+ids.length+' produk ke Riset?</b><button class="btn s dg" onclick="bulkHapus()">Ya, hapus</button><button class="btn s g" onclick="S.bk=false;vProg()">Batal</button>';
+    else h+='<button class="btn p s" '+(nq?'':'disabled title="Semua sudah lengkap / di antrean"')+' onclick="bulkProses()">Proses'+(nq?' ('+nq+')':'')+'</button><button class="btn s" title="Kembalikan ke Riset" onclick="S.bk=true;vProg()">Hapus</button>';
+    h+='<span class="tn">'+ids.length+' dipilih</span>';
+  } else h+='<span class="tn">Pilih produk untuk Proses / Hapus sekaligus</span>';
+  h+='</div>';
+  if(allOn) h+='<div class="ban">Semua <b>'+n+'</b> produk di daftar ini dipilih. <a href="#" onclick="ckAll(false);return false">Batalkan pilihan</a></div>';
+  setTimeout(function(){ var c=document.getElementById('ckall'); if(c) c.indeterminate=!!some; },0);
+  return h; }
+function bulkProses(){ var ids=ckIds().filter(function(id){ return S.pipe.some(function(p){ return p.ID===id && todo(p).length; }); }); if(!ids.length) return;
+  S.busy='bulk'; vProg();
+  call('antre',ids,{proses:true}).then(function(r){ S.pipe=r; S.busy=null; S.ck={}; render(); toast(ids.length+' produk masuk antrean Claude'); },function(){ S.busy=null; vProg(); }); }
+function bulkHapus(){ var ids=ckIds(); if(!ids.length) return; S.bk=false; S.busy='bulk'; vProg(); toast('Mengembalikan '+ids.length+' produk…');
+  call('kembalikanBanyak',ids).then(function(r){ S.pipe=r.pipeline; S.kand=r.kandidat||S.kand; S.ck={}; S.busy=null; S.riset={}; S.rp={}; loadBank('turunan'); loadBank('eksternal'); loadBank('sumber'); render(); toast(ids.length+' produk kembali ke Riset'); },function(){ S.busy=null; vProg(); }); }
 function batalQ(i,k){ var o={}; o[k]='Belum'; call('savePipeline',S.pipe[i].ID,o).then(function(r){ S.pipe=r; render(); toast('Antrean dibatalkan'); }); }
 function batalAntre(i){ call('savePipeline',S.pipe[i].ID,{'Status produk':'Belum','Status LP':'Belum'}).then(function(r){ S.pipe=r; render(); toast('Antrean dibatalkan'); }); }
 function saveL(i,k,v){ var o={}; o[k]=v.trim(); call('savePipeline',S.pipe[i].ID,o).then(function(p){ S.pipe=p; S.edit=null; render(); toast(o[k]?'Tersimpan':'Dikosongkan'); }); }
