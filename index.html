@@ -256,7 +256,7 @@ function doLogin(){
     document.getElementById('login').style.display='none'; init(); })
   .withFailureHandler(function(e){ b.disabled=false; b.textContent='Masuk'; er.textContent=(e.message||String(e)).replace(/^Error:\s*/,''); }).login(k);
 }
-function logout(){ S.tok=null; S.ses=null; S.view=''; lsSet('dk-tok',null); lsSet('dk-ses',null); lsSet('dk-view',null); try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('dk-init|')===0) localStorage.removeItem(k); }); }catch(e){} showLogin(); }
+function logout(){ S.tok=null; S.ses=null; S.view=''; lsSet('dk-tok',null); lsSet('dk-ses',null); lsSet('dk-view',null); try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('dk-init|')===0||k.indexOf('dk-rs|')===0) localStorage.removeItem(k); }); }catch(e){} showLogin(); }
 function pilihPJ(v){ S.view=v; lsSet('dk-view',v); S.tab='progres'; init(); }
 function toast(t){ var e=document.getElementById('toast'); e.textContent=t; e.style.display='block'; clearTimeout(e._t); e._t=setTimeout(function(){e.style.display='none';},2800); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -411,7 +411,13 @@ function kandOpen(){ var m=inPipe(); return S.kand.filter(function(k){return !m[
 function idCol(k){ return k==='turunan'?'ID Turunan':'ID'; }
 function bankAvail(k){ var d=S.riset[k]; if(!d) return null; var m=inPipe(), c=d.cols, iId=c.indexOf(idCol(k)), iK=c.indexOf('Diklaim');
   return d.rows.filter(function(r){ return !m[r[iId]] && !(iK>=0 && r[iK]); }).length; }
-function loadBank(k){ S.rp=S.rp||{}; if(!S.rp[k]) S.rp[k]=call('getRiset',k).then(function(r){ S.riset[k]=r; refreshCounts(); return r; }); return S.rp[k]; }
+function rsKey(k){ return 'dk-rs|'+((S.ses&&S.ses.pj)||'')+'|'+(S.view||'')+'|'+peran()+'|'+k; }
+function loadBank(k){ S.rp=S.rp||{}; if(S.rp[k]) return S.rp[k];
+  var c=null; try{ c=JSON.parse(localStorage.getItem(rsKey(k))||'null'); }catch(e){}
+  var net=call('getRiset',k).then(function(r){ S.riset[k]=r; try{ localStorage.setItem(rsKey(k),JSON.stringify(r)); }catch(e){ try{ localStorage.removeItem(rsKey(k)); }catch(e2){} }
+    refreshCounts(); if(c&&S.tab==='riset'&&(r.t!==c.t||r.rows.length!==c.rows.length)) drawBank(); return r; });
+  if(c&&c.rows){ S.riset[k]=c; S.rp[k]=Promise.resolve(c); net.catch(function(){}); } else S.rp[k]=net;
+  return S.rp[k]; }
 function refreshCounts(){ renderSide(); var s=document.querySelector('.strip'); if(s) s.outerHTML=strip(); }
 function counts(){
   var ba=bankAvail('turunan'), bb=bankAvail('eksternal'), bs=bankAvail('sumber');
@@ -786,7 +792,7 @@ function saveCfg(){
 }
 
 function muatMargin(b){ b=b||[]; if(b.length){ S.mb=b[b.length-1]; S.my=new Date().getFullYear(); call('getMargin',S.mb,S.my).then(function(d){ S.margin=d; setMini(d); try{ var k=initKey(), x=JSON.parse(lsGet(k)||'null'); if(x){ x.mini=S.mini; lsSet(k,JSON.stringify(x)); } }catch(e){} if(S.tab==='margin') vMargin(); else render(); }); } }
-function initKey(){ return 'dk-init|'+((S.ses&&S.ses.pj)||'')+'|'+(S.view||''); }
+function initKey(){ return 'dk-init|'+((S.ses&&S.ses.pj)||'')+'|'+(S.view||'')+'|'+peran(); }
 function pakaiInit(r){ S.cfg=r.config; S.cfg.bulanList=r.bulan; S.pipe=r.pipeline; S.kand=r.kandidat||[]; S.meta=r.meta; }
 function init(){
   S.sik=null; S.sikP=null; S.ren=[]; S.pend=null; S.kas=null; S.tarik=null;
@@ -795,6 +801,7 @@ function init(){
   if(c){ pakaiInit(c.r); S.mini=c.mini||null; S.cfg.bulanList=null; render(); }
   else { document.getElementById('side').innerHTML=''; M('<div class="loading">Memuat…</div>'); }
   call('getInit').then(function(r){
+  if(r.ses&&S.ses&&S.ses.role!=='pusat'&&(S.ses.peran||'')!==r.ses.peran){ S.ses.peran=r.ses.peran; S.ses.nama=r.ses.nama||S.ses.nama; lsSet('dk-ses',JSON.stringify(S.ses)); if(!bisaTab(S.tab)) S.tab=tabAwal(); c=null; }
   pakaiInit(r); var ed=S.edit||S.open; if(!c||!ed) render();
   lsSet(initKey(),JSON.stringify({r:r,mini:S.mini}));
   if(peran()==='admin'){ call('getBulan').then(function(b){ S.cfg.bulanList=b; muatMargin(b); }); return; }
