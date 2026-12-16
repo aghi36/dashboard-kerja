@@ -150,6 +150,10 @@
   .login .err{color:var(--neg,#ef4444);font-size:14px;min-height:20px;margin-top:10px}
   .pjsel{width:100%;margin:0 0 10px}
   .brand small a{color:var(--mut);cursor:pointer}
+.qb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.aq.pp{background:rgba(245,176,65,.16);color:var(--warn)}.ma{font-size:12px;color:var(--mut)}
+  .spn{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:6px;vertical-align:-2px;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+  .lo{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{background:transparent;border:0;color:var(--mut);padding:5px 9px;font:inherit;font-size:13px;cursor:pointer}.seg button.on{background:var(--acc);color:var(--on);font-weight:700}
+  .all{font-size:12px;color:var(--mut);display:inline-flex;gap:4px;align-items:center;cursor:pointer}.ot{font-size:12px;color:var(--dim);margin-left:4px}
   .bp{grid-column:span 2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .aq{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9px;background:var(--accd);color:var(--pt);font-size:14px}
   .pr{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr)) 112px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -198,11 +202,12 @@ function getMode(){ try{ return localStorage.getItem('dk-mode')||'dark'; }catch(
 function setMode(m){ document.documentElement.setAttribute('data-theme',m); try{ localStorage.setItem('dk-mode',m); }catch(e){} }
 function modeBtn(){ var d=getMode()==='dark'; return '<button class="btn mode" title="'+(d?'Mode terang':'Mode gelap')+'" onclick="setMode(\''+(d?'light':'dark')+'\');render()">'+(d?'☀':'☾')+'</button>'; }
 document.documentElement.setAttribute('data-theme',getMode());
-var S = { tab:'progres', open:null, edit:null, sel:null, q:'', all:false, cfg:{}, pipe:[], kand:[], browse:false, pg:[], riset:{}, rk:'internal', rq:{fmt:'',pasar:'',cek:'',kl:'',arah:'',kat:'',hide:false,page:0}, oc:{}, op:null, gl:{}, pkl:[], margin:null, mini:null, konten:null, det:false };
+var S = { tab:'progres', open:null, edit:null, sel:null, q:'', all:false, cfg:{}, pipe:[], kand:[], browse:false, pg:[], riset:{}, rk:'internal', rq:{fmt:'',pasar:'',cek:'',kl:'',arah:'',kat:'',hide:false,page:0}, oc:{}, op:null, gl:{}, pkl:[], margin:null, mini:null, konten:null, det:false, lpo:{}, busy:null, lpe:null, lpall:false, man:{} };
 var STG = [['riset','Riset'],['list','List'],['produk','Produk'],['lp','LP'],['konten','Konten'],['meta','Setting Meta']];
 var TAHAP = ['List','Produk','LP','Konten','Setting Meta'];
 var STEPS = [['Link produk','Link produk Scalev','Produk'],['Link LP','Link LP','LP'],['Link konten','Link konten Drive','Konten'],['Nama campaign','Nama campaign Meta','Setting Meta']];
-var ST = ['Belum','Antre Claude','Proses Claude','Proses','Selesai'];
+var ST = ['Belum','Menunggu','Diproses','Selesai'];
+var LPO=[['1','Toolkit modular'],['2','Direct response klasik'],['3','Pembanding rasional'],['4','Pola ke-4']];
 var STM = ['Belum','Draft','Menunggu OK','Aktif','Stop'];
 var BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Juli','Agt','Sept','Okt','Nov','Des'];
 
@@ -255,7 +260,8 @@ function counts(){
   return c;
 }
 function qOk(s){ var q=S.q.toLowerCase(); return !q || s.toLowerCase().indexOf(q)>=0; }
-function isAntre(p){ return /Claude/.test(p['Status produk']||'')&&!p['Link produk']&&!p['Link LP']; }
+function qst(v){ v=v||''; return /Menunggu|Antre/.test(v)?'w':/Diproses|Proses Claude/.test(v)?'p':''; }
+function isAntre(p){ return !!(qst(p['Status produk'])||qst(p['Status LP'])); }
 function nameOf(p){ return p['Nama di Scalev']||p['Nama produk']; }
 
 /* ---------- sidebar ---------- */
@@ -423,11 +429,9 @@ function vProg(){
     items.slice(0,lim).forEach(function(x){
       var p=x.p, pr=num(p['Harga jual']), op=S.open===p.ID;
       h+='<div class="pr" id="r'+x.i+'"><div><div class="nm">'+esc(nameOf(p))+'</div><div class="meta">'+(pr?'<span class="prc">'+rp(pr)+'</span> · ':'')+'<a href="#" onclick="S.open='+(op?'null':'\''+esc(p.ID)+'\'')+';vProg();return false">'+(op?'Tutup':'Edit')+'</a>'+(S.kb===p.ID?' · <span class="kbq">Kembalikan ke Riset?</span> <a href="#" class="kby" onclick="kembalikan('+x.i+');return false">Ya</a> · <a href="#" onclick="S.kb=null;vProg();return false">Batal</a>':' · <a href="#" class="kb" onclick="S.kb=\''+esc(p.ID)+'\';vProg();return false">Kembalikan ke Riset</a>')+'</div></div>';
-      if(!p['Link produk'] && !p['Link LP'] && !S.man[p.ID]){
-        if(isAntre(p)) h+='<div class="bp"><span class="aq">'+(/Proses/.test(p['Status produk'])?'⚙ Claude sedang membuat':'⏳ Antre Claude')+'</span>'+(/Antre/.test(p['Status produk'])?'<button class="btn s g" onclick="batalAntre('+x.i+')">Batal</button>':'')+'</div>';
-        else h+='<div class="bp"><span class="warn" tabindex="0" data-tip="Beri perintah Claude untuk membuat Produk, LP, dan Konten">!</span></div>';
-        h+='<div><span class="ml">Konten</span>'+cell(x.i,'Link konten')+'</div>';
-      } else LK.forEach(function(l,j){ h+='<div><span class="ml">'+l[1]+'</span>'+cell(x.i,l[0])+(j===0&&S.man[p.ID]&&!p['Link produk']&&!p['Link LP']?'<a class="back" href="#" onclick="delete S.man[\''+esc(p.ID)+'\'];vProg();return false">‹ Kembali</a>':'')+'</div>'; });
+      h+='<div><span class="ml">Produk</span>'+prodCell(x.i)+'</div>';
+      h+='<div><span class="ml">LP</span>'+lpCell(x.i)+'</div>';
+      h+='<div><span class="ml">Konten</span>'+cell(x.i,'Link konten')+'</div>';
       if(x.n===3 && S.km===p.ID) h+='<div><div class="kc"><button class="btn p s" title="Claude yang setting" onclick="kirim('+x.i+',\'AI\')">AI</button><button class="btn p s" title="Advertiser yang setting" onclick="kirim('+x.i+',\'ADV\')">ADV</button><button class="btn s g" title="Batal" onclick="S.km=null;vProg()">✕</button></div><div class="cnt">Kirim ke?</div></div>';
       else h+='<div><button class="btn '+(x.n===3?'p':'')+' w" '+(x.n===3?'':'disabled title="Lengkapi 3 link dulu"')+' onclick="S.km=\''+esc(p.ID)+'\';vProg()">Kirim ›</button><div class="cnt">'+x.n+'/3</div></div>';
       if(op) h+=detail(x.i);
@@ -438,6 +442,7 @@ function vProg(){
   M(h+'</div>');
   if(S._f){ var f=document.getElementById(S._f); S._f=null; if(f) f.focus(); }
 }
+function cellIn(i,k){ var id='c'+i+'_'+k.replace(/\W/g,''); return '<input id="'+id+'" placeholder="Tempel link…" value="" onchange="saveL('+i+',\''+k+'\',this.value)">'; }
 function cell(i,k){
   var v=S.pipe[i][k]||'', id='c'+i+'_'+k.replace(/\W/g,'');
   if(v && S.edit!==id) return '<div class="lc"><a target="_blank" href="'+esc(v)+'">✓ Buka</a><button onclick="S.edit=\''+id+'\';S._f=\''+id+'\';vProg()">ubah</button></div>';
@@ -445,6 +450,32 @@ function cell(i,k){
   return '<input id="'+id+'" placeholder="Tempel link…" value="" onchange="saveL('+i+',\''+k+'\',this.value)">';
 }
 function buatProduk(i){ var p=S.pipe[i]; call('savePipeline',p.ID,{'Status produk':'Antre Claude','Status LP':'Antre Claude'}).then(function(r){ S.pipe=r; render(); toast('Masuk antrean Claude: '+nameOf(p).slice(0,40)); }); }
+
+/* ---------- antrean Buat Produk / Buat LP (diproses Claude: perintah "proses antrean" + jadwal tiap 1 jam) ---------- */
+function qBadge(st,i,k){ var t=qst(st), o=(String(st).match(/Opsi \d/)||[''])[0];
+  return '<div class="qb"><span class="aq '+(t==='p'?'pp':'')+'">'+(t==='p'?'⚙ Diproses':'⏳ Menunggu')+(o?' · '+o:'')+'</span>'+(t==='w'?'<button class="btn s g" onclick="batalQ('+i+',\''+k+'\')">Batal</button>':'')+'</div>'; }
+function prodCell(i){ var p=S.pipe[i], st=p['Status produk'];
+  if(p['Link produk']) return cell(i,'Link produk');
+  if(qst(st)) return qBadge(st,i,'Status produk');
+  if(S.busy==='p'+i) return '<button class="btn s" disabled><span class="spn"></span>Memproses…</button>';
+  return '<div class="qb"><button class="btn p s" onclick="buatProduk('+i+')">Buat Produk</button><a href="#" class="ma" onclick="S.edit=\'c'+i+'_Linkproduk\';S.manual=1;vProg();return false" title="Tempel link manual">link</a></div>'+(S.edit==='c'+i+'_Linkproduk'?cellIn(i,'Link produk'):''); }
+function lpLinks(v){ var m=String(v||'').match(/\/lp\/[^\s]+?opsi-(\d)\.html/); if(!m) return null; var u=String(v).trim(), nm=u.split('/lp/')[1].replace(/\//g,'-');
+  return {o:m[1],v:u,h:u,n:'LP-'+nm}; }
+function lpCell(i){ var p=S.pipe[i], st=p['Status LP'], L=lpLinks(p['Link LP']);
+  if(qst(st)) return qBadge(st,i,'Status LP');
+  if(S.busy==='l'+i) return '<button class="btn s" disabled><span class="spn"></span>Memproses…</button>';
+  if(L && S.lpe!==i) return '<div class="lc"><a target="_blank" href="'+esc(L.v)+'">View</a> · <a href="'+esc(L.h)+'" download="'+esc(L.n)+'">HTML</a> <span class="ot">Opsi '+L.o+'</span><button onclick="S.lpe='+i+';vProg()">ganti</button></div>';
+  var cur=S.lpo[p.ID]||(L?L.o:'1'), old=(!L&&p['Link LP'])?'<a class="ot" target="_blank" href="'+esc(p['Link LP'])+'" title="LP lama">LP lama ↗</a>':'';
+  return '<div class="lo"><div class="seg">'+LPO.map(function(o){ return '<button class="'+(cur===o[0]?'on':'')+'" title="Opsi '+o[0]+': '+o[1]+'" onclick="S.lpo[\''+esc(p.ID)+'\']=\''+o[0]+'\';vProg()">'+o[0]+'</button>'; }).join('')+'</div>'
+    +'<label class="all"><input type="checkbox" '+(S.lpall?'checked':'')+' onchange="S.lpall=this.checked"> Untuk semua</label>'
+    +'<button class="btn p s" onclick="buatLP('+i+')">Buat</button>'+(L?'<button class="btn s g" title="Batal" onclick="S.lpe=null;vProg()">✕</button>':'')+old+'</div>'; }
+function buatProduk(i){ var p=S.pipe[i]; S.busy='p'+i; vProg();
+  call('savePipeline',p.ID,{'Status produk':'Menunggu'}).then(function(r){ S.pipe=r; S.busy=null; render(); toast('Masuk antrean: '+nameOf(p).slice(0,40)); },function(){ S.busy=null; vProg(); }); }
+function buatLP(i){ var p=S.pipe[i], o=S.lpo[p.ID]||(lpLinks(p['Link LP'])||{}).o||'1', ids=[p.ID];
+  if(S.lpall) ids=S.pipe.filter(function(q){ return !isMeta(q) && !qst(q['Status LP']); }).map(function(q){ return q.ID; });
+  S.busy='l'+i; vProg();
+  call('antre',ids,{'Status LP':'Menunggu · Opsi '+o}).then(function(r){ S.pipe=r; S.busy=null; S.lpe=null; S.lpall=false; render(); toast(ids.length>1?ids.length+' LP masuk antrean (Opsi '+o+')':'LP masuk antrean (Opsi '+o+')'); },function(){ S.busy=null; vProg(); }); }
+function batalQ(i,k){ var o={}; o[k]='Belum'; call('savePipeline',S.pipe[i].ID,o).then(function(r){ S.pipe=r; render(); toast('Antrean dibatalkan'); }); }
 function batalAntre(i){ call('savePipeline',S.pipe[i].ID,{'Status produk':'Belum','Status LP':'Belum'}).then(function(r){ S.pipe=r; render(); toast('Antrean dibatalkan'); }); }
 function saveL(i,k,v){ var o={}; o[k]=v.trim(); call('savePipeline',S.pipe[i].ID,o).then(function(p){ S.pipe=p; S.edit=null; render(); toast(o[k]?'Tersimpan':'Dikosongkan'); }); }
 function kirim(i,m){ var p=S.pipe[i]; S.km=null; call('savePipeline',p.ID,{'Status Meta':m==='AI'?'Draft AI':'Draft ADV'}).then(function(r){ S.pipe=r; render(); toast(nameOf(p).slice(0,40)+' dikirim ke Setting '+(m==='AI'?'Claude':'ADV')); }); }
