@@ -576,9 +576,9 @@ var ADM=[['pending','Pending Order'],['kas','Cek Kas'],['tarik','Penarikan MY']]
 var ADMV={pending:function(){vPending();},kas:function(){vKas();},tarik:function(){vTarik();}};
 function bisaAdmin(){ var p=peran(); return !p||p==='admin'; }
 function waLink(o){ var hp=String(o.hp||'').replace(/[^0-9]/g,''); if(hp.indexOf('0')===0) hp='62'+hp.slice(1); var t='Halo '+(o.nama||'Kak')+', pesanan '+o.id+' senilai '+rp(o.total)+' belum selesai dibayar. Ada yang bisa kami bantu?'; return 'https://wa.me/'+hp+'?text='+encodeURIComponent(t); }
-function vPending(){ var h=topbar('Pending Order','Belum dibayar, 7 hari terakhir','<button class="btn s g" title="Muat ulang" onclick="S.pend=null;S.sk=null;vPending()">⟳</button>');
+function vPending(){ var h=topbar('Pending Order','Belum dibayar, 7 hari terakhir','<button class="btn s g" title="Muat ulang" onclick="S.pend=null;S.sk=null;S.pf=1;vPending()">⟳</button>');
   if(!S.pend&&S.sk===0) S.pend={keys:0,orders:[]};
-  if(!S.pend){ M(h+'<div class="loading">Memuat dari Scalev…</div>'); call('getPending',7).then(function(r){ S.pend=r; if(S.tab==='pending') vPending(); }); return; }
+  if(!S.pend){ M(h+'<div class="loading">Memuat dari Scalev…</div>'); var pf=S.pf?1:0; S.pf=0; call('getPending',7,pf).then(function(r){ S.pend=r; if(S.tab==='pending') vPending(); }); return; }
   var d=S.pend; if(!d.keys){ M(h+'<div class="card empty">Kunci API Scalev untuk '+esc(S.cfg.unit)+' belum dipasang. Pusat mengisinya di Apps Script.</div>'); return; }
   var tot=d.orders.reduce(function(a,o){return a+o.total;},0), fu=d.orders.filter(function(o){return o.fu;}).length;
   h+='<div class="kp3"><div><small>Pending</small><b>'+d.orders.length+'</b></div><div><small>Nilai</small><b>'+rs(tot)+'</b></div><div><small>Sudah di-follow up</small><b class="cg">'+fu+'</b></div></div>';

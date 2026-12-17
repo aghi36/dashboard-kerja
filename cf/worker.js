@@ -31,6 +31,47 @@ async function gas(fn, args) {
 }
 async function gasApi(c, fn, args) { const j = await gas('api', [c.tok, fn, args || [], c.pjSel]); if (!j.ok) err(j.e); return j.r; }
 
+
+/* ---------- cache riset / margin / pending (data dari Apps Script disimpan di D1) ----------
+   Tampil langsung dari D1; kalau sudah lewat umur segar, diperbarui di belakang (pakai token pengguna). */
+const CACHE = { getRiset: 15 * 60e3, getMargin: 15 * 60e3, getBulan: 6 * 3600e3, getPending: 5 * 60e3 };
+const HAPUS_CACHE = { pilihProduk: ['getRiset'], kembalikanRiset: ['getRiset'], kembalikanBanyak: ['getRiset'], hapusKandidat: ['getRiset'], addManual: ['getRiset'], syncList: ['getRiset'],
+  saveIklan: ['getMargin'], saveIklanUnit: ['getMargin'], tarikIklanMetaBulan: ['getMargin'], tandaiFollowup: ['getPending'] };
+const PART = 1500000;
+async function gasText(fn, args) {
+  const r = await fetch(GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }), redirect: 'follow' });
+  return await r.text();
+}
+const okText = t => /^\s*\{\s*"ok"\s*:\s*true/.test(t);
+async function cacheBaca(db, k) {
+  const rows = (await db.prepare('SELECT part, data, ts FROM cache WHERE k=? ORDER BY part').bind(k).all()).results;
+  return rows.length ? { t: rows.map(r => r.data).join(''), ts: rows[0].ts } : null;
+}
+async function cacheTulis(db, k, fn, pj, t) {
+  const q = [db.prepare('DELETE FROM cache WHERE k=?').bind(k)], ts = Date.now();
+  for (let i = 0, n = 0; i < t.length; i += PART, n++) q.push(db.prepare('INSERT INTO cache (k, part, fn, pj, data, ts) VALUES (?,?,?,?,?,?)').bind(k, n, fn, pj, t.slice(i, i + PART), ts));
+  await db.batch(q);
+}
+async function perbarui(env, k, fn, pj, a) {
+  const t = await gasText('api', a);
+  if (okText(t)) await cacheTulis(env.DB, k, fn, pj, t);
+  return t;
+}
+async function lewatCache(env, ctx, a) {
+  const fn = a[1], s = await sesi(env, a[0], a[3]);
+  let args = a[2] || [], paksa = false;
+  if (fn === 'getPending') { paksa = args[1] === 1; args = [args[0]]; }
+  const ga = [a[0], fn, args, a[3]];
+  const k = [s.pj, s.role, s.peran || '', a[3] || '', fn, JSON.stringify(args)].join('|');
+  const ada = paksa ? null : await cacheBaca(env.DB, k);
+  const resp = t => new Response(t, { headers: Object.assign({ 'Content-Type': 'application/json', 'X-Cache': ada ? 'HIT' : 'MISS' }, CORS) });
+  if (ada) {
+    if (Date.now() - ada.ts > CACHE[fn]) ctx.waitUntil(perbarui(env, k, fn, s.pj, ga).catch(e => console.log('cache ' + fn + ': ' + e)));
+    return resp(ada.t);
+  }
+  return resp(await perbarui(env, k, fn, s.pj, ga));
+}
+
 /* ---------- sesi: cek ke Apps Script sekali, simpan di D1 1 jam ---------- */
 async function sesi(env, tok, pjSel) {
   const key = tok + '|' + (pjSel || ''), now = Date.now();
@@ -357,6 +398,12 @@ export default {
           if (CERMIN[a[1]]) ctx.waitUntil(cermin(c, CERMIN[a[1]]));
           return json({ ok: true, r: out });
         }
+      }
+      if (b.fn === 'api' && CACHE[a[1]]) return await lewatCache(env, ctx, a);
+      if (b.fn === 'api' && HAPUS_CACHE[a[1]]) {
+        const j = await gas(b.fn, a);
+        if (j.ok) { const s = await sesi(env, a[0], a[3]); for (const f of HAPUS_CACHE[a[1]]) await env.DB.prepare(f === 'getRiset' ? 'DELETE FROM cache WHERE fn=?' : 'DELETE FROM cache WHERE fn=? AND pj=?').bind(...(f === 'getRiset' ? [f] : [f, s.pj])).run(); }
+        return json(j);
       }
       return json(await gas(b.fn, a));
     } catch (e) {
