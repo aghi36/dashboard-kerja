@@ -767,7 +767,7 @@ function vProg(){
   h+='<div class="card"><div class="ch"><div><h2>Produk, LP, Konten</h2></div><span class="sp"></span><button class="btn s g" onclick="doSync()">↻ Sinkron</button></div>';
   if(!items.length) h+='<div class="empty">Belum ada produk. Pilih dari tab Riset.</div>';
   else {
-    if(!S.sik) loadSik();
+    if(!S.sik||S.sikC||!S.sik.master) loadSik(0,S.sik&&!S.sik.master?1:0);
     h+=bulkBar(items)+'<div class="wx"><div class="pr h pk pz"><span></span><span>Nama produk</span><span>Produk</span><span>LP</span><span>Konten</span><span>BM</span><span>Pixel</span><span>Toko</span><span>WL</span><span>Halaman</span><span>Upsell</span><span></span></div>';
     var lim=S.all?items.length:30;
     items.slice(0,lim).forEach(function(x){
@@ -964,7 +964,7 @@ function saveIk(tgl){ if(peran()) return toast('Hanya PJ yang bisa mengubah ikla
 }
 
 /* ---------- pengaturan ---------- */
-function openCfg(){ document.getElementById('cfgScalev').value=S.cfg.scalevId||''; document.getElementById('cfgFolder').value=S.cfg.folder||''; document.getElementById('cfgPajak').value=S.cfg.pajak; document.getElementById('cfgIklan').value=S.cfg.iklanId||''; document.getElementById('cfgToko').value=S.cfg.toko||''; document.getElementById('cfgProdukF').value=S.cfg.produkFolder||''; S.msq=null; msRender(); document.getElementById('cfgModal').style.display='flex'; if(!S.sik) loadSik().then(msRender); }
+function openCfg(){ document.getElementById('cfgScalev').value=S.cfg.scalevId||''; document.getElementById('cfgFolder').value=S.cfg.folder||''; document.getElementById('cfgPajak').value=S.cfg.pajak; document.getElementById('cfgIklan').value=S.cfg.iklanId||''; document.getElementById('cfgToko').value=S.cfg.toko||''; document.getElementById('cfgProdukF').value=S.cfg.produkFolder||''; S.msq=null; msRender(); document.getElementById('cfgModal').style.display='flex'; if(!S.sik||S.sikC||!S.sik.master) loadSik(0,1).then(msRender); }
 function closeCfg(){ document.getElementById('cfgModal').style.display='none'; }
 function saveCfg(){
   var o={scalevId:document.getElementById('cfgScalev').value.trim(),folder:document.getElementById('cfgFolder').value.trim(),pajak:Number(document.getElementById('cfgPajak').value)||0,iklanId:document.getElementById('cfgIklan').value.trim(),toko:document.getElementById('cfgToko').value.trim(),produkFolder:document.getElementById('cfgProdukF').value.trim()};
