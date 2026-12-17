@@ -188,7 +188,7 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
   .login .err{color:var(--neg,#ef4444);font-size:var(--fs-body);min-height:20px;margin-top:10px}
   .pjsel{width:100%;margin:0 0 10px}
   .brand small a{color:var(--mut);cursor:pointer}
-.qb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.aq.pp{background:rgba(245,176,65,.16);color:var(--warn)}.ma{font-size:var(--fs-sm);color:var(--mut)}
+.qb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.lc.qw{gap:4px}.lc.qw .qt{flex:1;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;min-width:0}.lc.qw button{padding:0}.lc.qw.pp{color:var(--warn)}.aq.pp{background:rgba(245,176,65,.16);color:var(--warn)}.ma{font-size:var(--fs-sm);color:var(--mut)}
   .spn{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:6px;vertical-align:-2px;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
   .lo{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{background:transparent;border:0;color:var(--mut);padding:5px 9px;font:inherit;font-size:var(--fs-sm);cursor:pointer}.seg button.on{background:var(--acc);color:var(--on);font-weight:var(--fw-med)}
   .all{font-size:var(--fs-sm);color:var(--mut);display:inline-flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap}.all input{width:14px!important;height:14px;min-width:0;padding:0;margin:0;flex:none}.ot{font-size:var(--fs-sm);color:var(--dim);margin-left:4px}
@@ -854,7 +854,7 @@ function cell(i,k){
 /* ---------- antrean 1 tombol "Proses" (Produk → LP → Konten; diproses Claude: perintah "proses antrean" + jadwal tiap 1 jam) ---------- */
 var QK=[['Link produk','Status produk'],['Link LP','Status LP'],['Link konten','Status konten']];
 function qBadge(st,i,k){ var t=qst(st);
-  return '<div class="qb"><span class="aq '+(t==='p'?'pp':'')+'">'+(t==='p'?'<span class="spn"></span>Diproses':'⏳ Menunggu'+(S.cfg.unit&&S.cfg.unit!=='Claude'?' <small title="Antrean Claude untuk PJ ini belum aktif">(belum aktif)</small>':''))+'</span>'+(t==='w'?'<button class="btn s g" title="Batalkan antrean" onclick="batalQ('+i+',\''+k+'\')">✕</button>':'')+'</div>'; }
+  return '<div class="lc qw'+(t==='p'?' pp':'')+'"><span class="qt">'+(t==='p'?'<span class="spn"></span>Diproses':'⏳ Menunggu')+'</span>'+(t==='w'?'<button title="Batalkan antrean" onclick="batalQ('+i+',\''+k+'\')">✕</button>':'')+'</div>'; }
 function manCell(i,k){ var id='c'+i+'_'+k.replace(/\W/g,'');
   if(S.edit===id) return '<div class="ed"><input id="'+id+'" placeholder="Tempel link…" onkeydown="if(event.key===\'Enter\')saveL('+i+',\''+k+'\',this.value)"><button class="btn p s" onclick="saveL('+i+',\''+k+'\',document.getElementById(\''+id+'\').value)">Simpan</button><button class="btn s g" title="Tutup" onclick="S.edit=null;vProg()">✕</button></div>';
   return '<div class="qb"><span class="ot">Belum</span><a href="#" class="ma" onclick="S.edit=\''+id+'\';S._f=\''+id+'\';vProg();return false">Isi manual</a></div>'; }
