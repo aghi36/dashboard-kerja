@@ -34,9 +34,9 @@ async function gasApi(c, fn, args) { const j = await gas('api', [c.tok, fn, args
 
 /* ---------- cache riset / margin / pending (data dari Apps Script disimpan di D1) ----------
    Tampil langsung dari D1; kalau sudah lewat umur segar, diperbarui di belakang (pakai token pengguna). */
-const CACHE = { getRiset: 15 * 60e3, getMargin: 15 * 60e3, getBulan: 6 * 3600e3, getPending: 5 * 60e3 };
+const CACHE = { getRiset: 15 * 60e3, getMargin: 15 * 60e3, getBulan: 6 * 3600e3, getPending: 5 * 60e3, getKeu: 5 * 60e3, getKeuList: 6 * 3600e3 };
 const HAPUS_CACHE = { pilihProduk: ['getRiset'], kembalikanRiset: ['getRiset'], kembalikanBanyak: ['getRiset'], hapusKandidat: ['getRiset'], addManual: ['getRiset'], syncList: ['getRiset'],
-  saveIklan: ['getMargin'], saveIklanUnit: ['getMargin'], tarikIklanMetaBulan: ['getMargin'], tandaiFollowup: ['getPending'] };
+  saveIklan: ['getMargin'], saveIklanUnit: ['getMargin'], tarikIklanMetaBulan: ['getMargin'], tandaiFollowup: ['getPending'], saveKeu: ['getKeu', 'getMargin'] };
 const PART = 1500000;
 async function gasText(fn, args) {
   const r = await fetch(GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }), redirect: 'follow' });
