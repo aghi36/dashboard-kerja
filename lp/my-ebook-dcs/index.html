@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul Menguasai DCS &amp; SCADA untuk Juruteknik Instrumen Kilang</title><meta name="description" content="Modul Menguasai DCS &amp; SCADA untuk Juruteknik Instrumen Kilang: 8 bab · 45 halaman, 33 rajah &amp; graf.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eaf0f6;color:#14361f;font:15.5px/1.6 Outfit,system-ui,sans-serif;padding-bottom:86px}
+.pg{max-width:690px;margin:0 auto;background:#fff;box-shadow:0 0 30px rgba(18,48,74,.08)}.w{padding:0 18px}section{padding:56px 0}
+h1,h2,h3{margin:0;line-height:1.1;text-transform:uppercase}h1{font-size:clamp(34px,6.6vw,46px);font-weight:800;color:#fff}h2{font-size:clamp(21px,3.6vw,25px);font-weight:800;color:#14361f}h3{font-size:14px;font-weight:600;color:#12374b}
+.ac{background:linear-gradient(90deg,#d9f99d,#84cc16);-webkit-background-clip:text;background-clip:text;color:transparent}.or{color:#65a30d}.tl{color:#4d7c0f}
+.lab{color:#65a30d;font-weight:700;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.ctr{text-align:center}.lead{color:#4b6275;margin:12px auto 0;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#d9f99d,#a3e635);color:#1f2937;font-weight:700;text-decoration:none;border:0;border-radius:12px;padding:13px 24px;font-size:15px;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(245,158,11,.35);text-transform:uppercase}
+.btn.wide{width:100%}.btn:disabled{opacity:.6}
+.hero{background:radial-gradient(90% 70% at 85% 25%,#1f5a3a 0,#0f2e1f 55%,#0a2016 100%);color:#fff;padding:26px 0 0}
+.badge{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:5px 12px;font-size:11px;letter-spacing:.08em;font-weight:700;margin-bottom:16px;text-transform:uppercase}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:10px;align-items:end}
+.sub{color:#dbe7f0;margin:16px 0 10px}.sub b{color:#fff}
+.hb{list-style:none;padding:0;margin:0 0 18px}.hb li{position:relative;padding:4px 0 4px 20px;font-size:13.5px;color:#cfdde8}.hb li:before{content:"";position:absolute;left:4px;top:12px;width:6px;height:6px;border-radius:50%;background:#84cc16}
+.mock{position:relative;padding-bottom:22px}.box{position:absolute;left:0;bottom:22px;width:38%;height:62%;border-radius:4px;background:linear-gradient(160deg,#1c4a66,#0a2016);border:1px solid #d9f99d66;box-shadow:8px 8px 0 #081627,0 18px 30px rgba(0,0,0,.45);padding:8px;color:#fff;font-weight:800;text-transform:uppercase;font-size:12px;line-height:1.05;display:flex;flex-direction:column;justify-content:space-between;z-index:2}.box i{font-style:normal;color:#d9f99d;font-size:9.5px}
+.lap{margin-left:24%;background:#0b1f33;border-radius:10px;padding:6px;border:1px solid #ffffff2a}.lap .scr{background:#fff;border-radius:6px;overflow:hidden}.lap .bar{background:#217346;color:#fff;font:10.5px Arial;padding:4px 8px}.lap .base{height:8px;background:#1d3550;border-radius:0 0 8px 8px;margin:0 -12px}
+.tag{font-size:10px;letter-spacing:.18em;color:#7dd3c8;text-align:right;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e3eaf0;border-bottom:1px solid #e3eaf0;margin-top:26px}.stats div{text-align:center;padding:12px 4px;border-right:1px solid #e3eaf0}.stats div:last-child{border:0}.stats b{display:block;font-size:12.5px;text-transform:uppercase;color:#14361f}.stats span{font-size:11.5px;color:#5d7486}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.card{border:1px solid #dfe8ef;border-radius:18px;padding:20px 18px;background:#fff;box-shadow:0 8px 20px rgba(18,48,74,.05)}.card .ic{font-size:20px;margin-bottom:12px}.card p{margin:8px 0 0;color:#4b6275;font-size:13.5px}
+.c2{grid-template-columns:repeat(2,1fr)}
+.alt{background:#f3f7fa}
+.frame{background:#0f2e1f;border-radius:18px;padding:10px;box-shadow:0 18px 40px rgba(13,37,64,.25);margin-top:24px}.frame .cap2{color:#dbe7f0;font-size:12.5px;font-weight:600;padding:10px 6px 4px}
+.inside{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.inside>*,.hg>*{min-width:0}
+.ok{list-style:none;padding:0;margin:12px 0 0}.ok li{padding:4px 0 4px 26px;position:relative;font-size:14px}.ok li:before{content:"✓";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:#ecfccb;color:#4d7c0f;font-size:11px;font-weight:700;display:grid;place-items:center}
+.no li:before{content:"✕";background:#e5ebf0;color:#5d7486}
+.gal{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}.gal figure{margin:0;min-width:0;background:#0f2e1f;border-radius:16px;padding:8px}.gal figcaption{color:#fff;padding:10px 6px 4px;font-size:12.5px}.gal figcaption b{display:block;text-transform:uppercase;font-size:13px;margin-bottom:2px}.gal figcaption span{color:#b7c8d6}
+.mods{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mods li{border:1px solid #dfe8ef;border-radius:14px;padding:14px;background:#fff;display:flex;gap:10px;align-items:flex-start}.mods .n{background:#e6f6f4;color:#0f766e;font-weight:800;border-radius:8px;min-width:30px;height:26px;display:grid;place-items:center;font-size:12.5px}.mods b{font-size:14px}.mods span{display:block;color:#5d7486;font-size:12.5px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}.chips span{border:1px solid #d5e0e8;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;background:#fff}
+.offer{background:radial-gradient(90% 80% at 50% 0,#1f4f68 0,#0f2e1f 60%);border-radius:22px;padding:30px 20px;color:#fff;text-align:center;border:1px solid #ffffff1f}
+.offer .badge{margin-bottom:12px}.offer h2{color:#fff}.offer .nm{color:#b7c8d6;font-size:13px;margin-top:14px}.offer .nm s{color:#b7c8d6}
+.big{font-size:clamp(52px,12vw,72px);font-weight:800;line-height:1;margin:6px 0}.offer p{color:#dbe7f0;font-size:13.5px;margin:6px 0 0}
+.cdl{font-size:11px;letter-spacing:.12em;font-weight:700;color:#dbe7f0;margin:16px 0 8px}.cdb{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:18px}.cdb b{background:#0a2016;border:1px solid #ffffff2a;border-radius:8px;min-width:46px;padding:8px 6px;font-size:20px;font-variant-numeric:tabular-nums}
+#lp-form{padding:26px 0 0}#lp-form .cd{display:none}
+.fh{font-weight:700;font-size:16px;margin:8px 0 10px;border-bottom:2px solid #fde2e2;padding-bottom:4px}
+.row{margin-bottom:12px}.row>label{display:none}.row>label.pml{display:block;font-weight:700;font-size:16px;color:#14361f;margin:14px 0 8px}
+input:not([type]),input[type=email]{width:100%;border:1px solid #cfdbe3;background:#f6f9fb;border-radius:8px;padding:12px 13px;font:inherit;font-size:14px}
+.ph{display:flex}.ph span{background:#f6f9fb;border:1px solid #cfdbe3;border-right:0;border-radius:8px 0 0 8px;padding:12px 10px;font-size:14px}.ph input{border-radius:0 8px 8px 0}
+.pm{display:grid;gap:6px}.pmo{display:flex;gap:10px;align-items:center;border:1px solid #cfdbe3;border-radius:8px;padding:10px 12px;font-size:14px;cursor:pointer;background:#fff}.pmo img{height:15px}
+.sum{border:1.5px solid #65a30d;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:13.5px}.sum:before{content:"BUTIRAN PESANAN";display:block;text-decoration:underline;font-size:12.5px;margin-bottom:6px}.sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.sum .tot{border-top:1px solid #d5e0e8;margin-top:4px;padding-top:6px;font-weight:700}
+.bump{display:block;background:#fffbea;border:2px dashed #dc2626;border-radius:6px;padding:14px;margin:6px 0 14px;cursor:pointer;text-align:center}.bump>input{width:20px;height:20px;accent-color:#16a34a;vertical-align:middle}.bump>div{margin-top:6px}.bump .bt{display:inline-block;background:#fde68a;padding:6px 12px;border-radius:4px;font-size:13px;margin-bottom:8px}
+.bump #lp-bname{display:block;background:#fef08a;font-size:14px}.bump p{margin:6px 0 0;font-size:13px;color:#374151}.bump .bp{font-weight:700;text-transform:uppercase;font-size:12.5px}.bump .bp b{background:#fde047;color:#b91c1c;padding:0 4px}.bump .bp s{color:#6b7280}
+.msg{min-height:1em;color:#b91c1c;font-size:14px;margin:10px 0 0}.note{font-size:12px;color:#5d7486;text-align:center;margin:8px 0 0}
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}.proof div{background:#fff;border:1px solid #dfe8ef;border-radius:16px;padding:18px 10px;text-align:center;min-width:0}.proof b{display:block;font-size:clamp(18px,5.2vw,26px);overflow-wrap:anywhere;font-weight:800;color:#65a30d}.proof span{color:#5d7486;font-size:13px}
+.cap{font-size:12px;color:#5d7486;margin-top:10px;text-align:center}
+.dark{background:#0a2a3a;color:#fff}.dark .inside h2{color:#7dd3c8}.dark p{color:#cfdde8;font-size:14px}
+details{border:1px solid #dfe8ef;border-radius:10px;padding:12px 16px;margin-top:10px}summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none}summary:before{content:"▸ ";color:#14361f}details[open] summary:before{content:"▾ "}details p{color:#4b6275;margin:8px 0 0;font-size:14px}
+.fin{background:linear-gradient(160deg,#0f2e1f 0,#1d5c38 55%,#3a9d5d 100%);color:#fff;text-align:center;padding:44px 0}.fin h2{color:#fff}.fin p{color:#dbe7f0;font-size:13.5px}.fin .pr{font-size:26px;font-weight:800;margin:14px 0}.fin .pr s{color:#b7c8d6;font-size:18px;margin-right:8px}.fin .pr b{color:#d9f99d}
+footer{padding:20px;color:#7a8d9c;font-size:12px;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(90deg,#0f2e1f,#2d7a4a);border-top:2px solid #a3e63533}.sticky .in{max-width:690px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.sticky small{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:#b7e4f0}.sticky s{color:#b7c8d6;font-size:13px}.sticky b{color:#d9f99d;font-size:24px;font-weight:800;margin-left:6px}
+@media(max-width:600px){.sticky b{font-size:19px}.sticky .btn{white-space:nowrap;font-size:13px;padding:10px 14px!important}.hg,.inside{grid-template-columns:1fr}.cards,.c2,.mods{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(2){border-right:0}}
+</style></head><body><div class="pg"><section class="hero"><div class="w"><div class="badge">✦ Modul DCS &amp; SCADA 2026</div>
+<div class="hg"><div><h1>Faham sistem kawalan kilang, <span class="ac">dari kad I/O hingga skrin SCADA.</span></h1>
+<p class="sub"><b>Modul Menguasai DCS &amp; SCADA untuk Juruteknik Instrumen Kilang</b>. <b>Seni bina & model Purdue</b>, I/O dan penskalaan, <b>blok fungsi, interlock & SFC</b>, HMI dan <b>pengurusan alarm</b>, Modbus & RS-485, <b>SCADA & historian</b>, redundansi, keselamatan siber dan penyelesaian masalah.</p>
+<ul class="hb"><li>Daripada count mentah kad AI ke unit kejuruteraan, langkah demi langkah</li><li>Interlock dandang dan urutan SFC sterilizer dalam bentuk rajah</li><li>Cara mencari punca bila RTU putus atau paparan DCS lambat</li></ul>
+<a class="btn" href="#pesan">Tempah Sekarang →</a></div>
+<div class="mock"><div class="box"><i>Modul Panduan</i><span>Modul DCS &amp; SCADA</span><i>PDF A4 · 45 halaman · 8 bab · 33 rajah</i></div>
+<div class="lap"><div class="scr"><div class="bar" style="background:#0f5c5c">Modul-DCS-SCADA.pdf</div><div style="padding:4px"><img src="https://kerja.blackocean.id/lp/my-ebook-dcs/p1.jpg" alt="Kulit ebook" style="width:100%;display:block"></div></div></div><div class="base" style="margin-left:22%"></div></div></div>
+<p class="tag">8 BAB • 33 RAJAH • 5 RTU • PDF A4</p></div>
+<div class="stats"><div><b>8 bab</b><span>Asas hingga kajian kes</span></div><div><b>33 rajah</b><span>Skema, graf &amp; jadual</span></div><div><b>5 RTU</b><span>Contoh SCADA lengkap</span></div><div><b>PDF A4</b><span>45 halaman</span></div></div></section><section><div class="w"><div class="ctr"><div class="lab">Pernah alami?</div><h2>Sistem kawalan berjalan, <span class="or">tapi anda tidak pasti kenapa.</span></h2><p class="lead">Ramai juruteknik belajar DCS dan SCADA terus di lapangan, satu masalah pada satu masa, tanpa gambaran keseluruhan sistem.</p></div>
+<div class="cards c2"><div class="card"><div class="ic">✕</div><h3>Bacaan transmitter tidak sama dengan DCS</h3><p>Tidak pasti sama ada masalah di kabel, kad I/O atau penskalaan.</p></div><div class="card"><div class="ic">✕</div><h3>Alarm berbunyi tanpa henti</h3><p>Operator mula mengabaikan alarm kerana terlalu banyak.</p></div><div class="card"><div class="ic">✕</div><h3>Komunikasi RTU putus-putus</h3><p>Tidak tahu mula semak dari mana: kabel, kadar baud atau alamat.</p></div><div class="card"><div class="ic">✕</div><h3>Logik sukar dibaca</h3><p>Interlock dan urutan ditulis orang lain, tiada dokumen yang jelas.</p></div></div></div></section><section class="alt"><div class="w"><div class="ctr"><div class="lab">Aliran pembelajaran</div><h2>Daripada seni bina <span class="or">hingga penyelesaian masalah</span></h2><p class="lead">8 bab dengan satu kes: Kilang Sawit Seri Jaya, dengan DCS loji, dandang, sterilizer dan lima RTU telemetri. Setiap bab diakhiri latihan dan refleksi.</p></div>
+<div class="frame"><img src="https://kerja.blackocean.id/lp/my-ebook-dcs/p3.jpg" alt="Kandungan" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><div class="cap2">Seni bina → I/O &amp; logik → HMI &amp; alarm → Komunikasi &amp; SCADA → Keandalan &amp; kajian kes</div></div></div></section><section><div class="w inside"><div class="frame" style="margin:0"><img src="https://kerja.blackocean.id/lp/my-ebook-dcs/p16.jpg" alt="Bab 3" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"></div><div><div class="lab">Dalam modul</div><h2>Konsep yang jelas, <span class="or">contoh daripada satu kilang</span></h2><p class="lead" style="margin-left:0">Setiap bab dibuka dengan objektif, kemudian penjelasan, contoh pengiraan, kotak nota dan amaran, serta rajah daripada kes yang sama.</p>
+<ul class="ok"><li>33 rajah, graf dan jadual bernombor</li><li>Contoh pengiraan penskalaan, pengundian dan ketersediaan</li><li>Latihan dan refleksi setiap bab, serta kunci jawapan</li><li>Glosari dan senarai rujukan</li></ul></div></div>
+<div class="w"><div class="cards"><div class="card"><div class="ic">🏗</div><h3>Seni bina sistem</h3><p>Komponen DCS, beza DCS/PLC/SCADA, model Purdue.</p></div><div class="card"><div class="ic">🔌</div><h3>I/O &amp; penskalaan</h3><p>Jenis I/O, marshalling, count mentah ke unit kejuruteraan.</p></div><div class="card"><div class="ic">🧩</div><h3>Logik &amp; SFC</h3><p>Kitaran imbasan, IEC 61131-3, interlock, urutan sterilizer.</p></div><div class="card"><div class="ic">🚨</div><h3>HMI &amp; alarm</h3><p>HMI prestasi tinggi, kadar alarm, Pareto bad actors.</p></div><div class="card"><div class="ic">📡</div><h3>Modbus &amp; SCADA</h3><p>Peta daftar, RS-485, masa pengundian, historian, RTU solar.</p></div><div class="card"><div class="ic">🛡</div><h3>Keandalan &amp; siber</h3><p>Redundansi, pembumian, zon IEC 62443, sandaran 3-2-1.</p></div></div></div></section><section class="alt"><div class="w"><div class="ctr"><div class="lab">Pratonton modul</div><h2>Paparan sebenar <span class="or">daripada fail</span></h2><p class="lead">Setiap pratonton ialah gambar halaman sebenar daripada fail PDF yang anda terima.</p></div>
+<div class="gal"><figure><img src="https://kerja.blackocean.id/lp/my-ebook-dcs/p3.jpg" alt="Kandungan" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Kandungan</b><span>Kandungan bernombor halaman: 8 bab dan bahagian pelengkap</span></figcaption></figure><figure><img src="https://kerja.blackocean.id/lp/my-ebook-dcs/p16.jpg" alt="Bab 3" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Bab 3</b><span>Profil tekanan dan langkah SFC kitaran sterilizer</span></figcaption></figure><figure><img src="https://kerja.blackocean.id/lp/my-ebook-dcs/p20.jpg" alt="Bab 4" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Bab 4</b><span>Analisis Pareto alarm dan kitaran hayat alarm</span></figcaption></figure><figure><img src="https://kerja.blackocean.id/lp/my-ebook-dcs/p25.jpg" alt="Bab 5" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Bab 5</b><span>Masa kitaran pengundian Modbus pada kadar baud berbeza</span></figcaption></figure><figure><img src="https://kerja.blackocean.id/lp/my-ebook-dcs/p29.jpg" alt="Bab 6" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Bab 6</b><span>Trafik RTU dan pemampatan data historian</span></figcaption></figure><figure><img src="https://kerja.blackocean.id/lp/my-ebook-dcs/p37.jpg" alt="Bab 8" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Bab 8</b><span>Kajian kes: komunikasi RTU-04 terputus</span></figcaption></figure></div></div></section><section><div class="w"><div class="ctr"><div class="lab">Senarai bab</div><h2>8 bab <span class="or">Modul DCS &amp; SCADA</span></h2></div>
+<ol class="mods"><li><b class="n">01</b><div><b>Seni Bina Sistem Kawalan</b><span>Komponen DCS, DCS/PLC/SCADA, Purdue</span></div></li><li><b class="n">02</b><div><b>I/O, Pengkabelan dan Penskalaan</b><span>Jenis I/O, marshalling, count mentah</span></div></li><li><b class="n">03</b><div><b>Pengaturcaraan, Blok Fungsi dan Logik</b><span>Imbasan, FBD, interlock, SFC</span></div></li><li><b class="n">04</b><div><b>HMI dan Pengurusan Alarm</b><span>HMI prestasi tinggi, Pareto, kitaran hayat</span></div></li><li><b class="n">05</b><div><b>Komunikasi Industri</b><span>Modbus RTU, RS-485, protokol lain</span></div></li><li><b class="n">06</b><div><b>SCADA dan Telemetri</b><span>RTU, laporan kecualian, historian</span></div></li><li><b class="n">07</b><div><b>Kebolehpercayaan dan Keselamatan Siber</b><span>Redundansi, IEC 62443, sandaran</span></div></li><li><b class="n">08</b><div><b>Penyelesaian Masalah dan Kajian Kes</b><span>Pendekatan sistematik, 2 kes</span></div></li></ol></div></section><section class="alt"><div class="w"><div class="ctr"><div class="lab">Untuk siapa</div><h2>Dipakai di bilik kawalan <span class="or">dan untuk belajar</span></h2><p class="lead">Sesuai untuk Juruteknik instrumentasi, Juruteknik DCS/PLC, Jurutera C&amp;I, Penyelia operasi dan Pelajar kejuruteraan.</p></div>
+<div class="chips"><span>Juruteknik instrumentasi</span><span>Juruteknik DCS/PLC</span><span>Jurutera C&amp;I</span><span>Penyelia operasi</span><span>Pelajar kejuruteraan</span></div>
+<div class="cards c2"><div class="card"><h3>Sesuai jika</h3><ul class="ok"><li>Sudah faham asas instrumentasi (4-20 mA, transmitter)</li><li>Mahu gambaran keseluruhan DCS dan SCADA</li><li>Perlukan rujukan yang boleh dibuka di telefon</li></ul></div><div class="card"><h3>Belum sesuai jika</h3><ul class="ok no"><li>Mencari manual DCS jenama tertentu langkah demi langkah</li><li>Perlukan latihan pengaturcaraan PLC secara hands-on</li></ul></div></div></div></section><section id="pesan"><div class="w"><div class="offer"><div class="badge">Modul DCS &amp; SCADA 2026</div>
+<h2>Sekali bayar, <span class="ac">milik anda selamanya</span></h2><div class="nm">Harga asal <s>RM199</s></div><div class="big ac">RM69</div>
+<p>Modul Menguasai DCS &amp; SCADA untuk Juruteknik Instrumen Kilang: 8 bab · 45 halaman, 33 rajah &amp; graf, Kes kilang sawit, Latihan + kunci jawapan.</p>
+<div class="cdl">⏱ TAWARAN TAMAT DALAM</div><div class="cdb"><b class="lp-mm">15</b>:<b class="lp-ss">00</b></div>
+<a class="btn" href="#lp-form">Tempah Sekarang →</a></div>
+
+<form id="lp-form" novalidate data-price="69" data-bump="0">
+  <div class="cd" id="lp-cd"><span>TAWARAN TAMAT DALAM</span><b id="lp-cdt">15:00</b></div>
+  <div class="fh">Lengkapkan Maklumat:</div>
+  <div class="row"><label>Nama penuh</label><input name="name" required autocomplete="name" placeholder="Nama anda"></div>
+  <div class="row"><label>Nombor WhatsApp</label><div class="ph"><span>+60</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="12xxxxxxx"></div></div>
+  <div class="row"><label>E-mel (pautan fail dihantar ke sini)</label><input name="email" required type="email" autocomplete="email" placeholder="nama@email.com"></div>
+  <div class="row"><label class="pml">Kaedah Pembayaran:</label><div id="lp-pm" class="pm"></div></div>
+  <label class="bump" id="lp-bump" style="display:none"><input type="checkbox" id="lp-bumpcb">
+    <div><b class="bt">YA! SAYA MAHU TAMBAH INI</b>
+    <b id="lp-bname"></b>
+    <p></p>
+    <p class="bp">Tambah hanya <b id="lp-bprice">RM0</b> <s>RM0</s> · khas di halaman ini</p></div>
+  </label>
+  <div class="sum"><div><span>Modul DCS &amp; SCADA</span><b id="lp-mprice">RM69</b></div><div id="lp-bline" style="display:none"><span>Tambahan</span><b id="lp-bline-p"></b></div><div class="tot"><span>Jumlah bayaran</span><b id="lp-total">RM69</b></div></div>
+  <button type="submit" class="btn wide" id="lp-submit">Tempah Sekarang →</button>
+  <p class="msg" id="lp-msg" role="status"></p>
+  <p class="note">Pautan muat turun dihantar selepas pembayaran disahkan · produk digital, bukan barang fizikal</p>
+</form></div></section><section class="alt"><div class="w"><div class="ctr"><div class="lab">Contoh daripada modul</div><h2>Begini modul menerangkan <span class="tl">dengan angka</span></h2></div>
+<div class="proof"><div><b>6.7 → 0.9</b><span>Alarm per 10 minit selepas rasionalisasi</span></div><div><b>15.2 → 0.52 MB</b><span>Trafik harian 5 RTU dengan laporan kecualian</span></div><div><b>1201 → 44</b><span>Titik historian selepas pemampatan</span></div><div><b>84 min → &lt; 1 s</b><span>Masa henti setahun (teori) dengan pengawal redundan</span></div></div><p class="cap">Contoh di atas diambil dari Bab 4, 6 dan 7 (kes fiktif Kilang Sawit Seri Jaya). Ikut prosedur pengurusan perubahan sebelum mengubah sistem kawalan sebenar.</p></div></section><section class="dark"><div class="w inside"><div class="frame" style="margin:0;background:#06202d"><img src="https://kerja.blackocean.id/lp/my-ebook-dcs/p20.jpg" alt="Bab 4" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"></div><div><h2>Alarm diukur dengan angka</h2><p>Kadar alarm per 10 minit, tempoh banjir alarm dan taburan keutamaan dibandingkan sebelum dan selepas rasionalisasi, mengikut penanda aras EEMUA 191 dan ISA-18.2.</p><a class="btn" href="#pesan">Tempah Sekarang →</a></div></div></section><section><div class="w"><div class="ctr"><h2>Soalan <span class="tl">lazim</span></h2></div><div style="margin-top:16px"><details><summary>Modul ini sesuai untuk siapa?</summary><p>Untuk juruteknik dan jurutera yang sudah memahami asas instrumentasi dan mahu faham sistem DCS dan SCADA secara menyeluruh.</p></details><details><summary>Adakah ini kursus video?</summary><p>Tidak. Ini modul PDF bergambar dengan latihan dan kunci jawapan.</p></details><details><summary>DCS jenama apa yang digunakan?</summary><p>Prinsipnya umum dan berasaskan piawai seperti IEC 61131-3, ISA-18.2 dan IEC 62443, jadi boleh dipakai untuk pelbagai jenama.</p></details><details><summary>Adakah data daripada loji sebenar?</summary><p>Contoh menggunakan kes fiktif supaya setiap angka boleh diulang dan disemak.</p></details><details><summary>Adakah saya terima buku fizikal?</summary><p>Tidak. Ini fail digital, pautan muat turun dihantar selepas pembayaran disahkan.</p></details><details><summary>Bayar bulanan?</summary><p>Tidak. Sekali bayar, fail milik anda.</p></details></div></div></section><section class="fin"><div class="w"><h2>Sistem kawalan lebih mudah dijaga bila anda faham keseluruhannya.</h2><p>Seni bina, I/O, logik, alarm, Modbus, SCADA, keselamatan siber dan penyelesaian masalah dalam satu modul bergambar.</p><div class="pr"><s>RM199</s><b>RM69</b></div><a class="btn" href="#pesan">Tempah Sekarang →</a></div></section><footer>© 2026 · Modul Menguasai DCS &amp; SCADA untuk Juruteknik Instrumen Kilang</footer></div><div class="sticky"><div class="in"><div><small>HARGA ISTIMEWA</small><s>RM199</s><b>RM69</b></div><a class="btn" href="#pesan" style="padding:11px 18px">Tempah Sekarang →</a></div></div>
+<script>
+(function(){
+function rp(n){return 'RM'+Math.round(+n||0).toLocaleString('en-MY')}
+function q(id){return document.getElementById(id)}
+function start(){
+  var S=window.Scalev, f=q('lp-form'); if(!f) return;
+  var live=!!(S&&S.data&&S.checkout&&S.checkout.createOrder), main=null, bump=null, pms=[];
+  if(live){try{var d=S.data.get()||{}, st=d.store||{}, ps=st.products||[];
+    var vv=function(p){var v=(p.variants||[])[0]||{};return {id:v.uniqueId,price:+v.price||0,name:p.name||p.publicName||''}};
+    if(ps[0]) main=vv(ps[0]); if(ps[1]) bump=vv(ps[1]); pms=st.paymentMethodOptions||[];
+  }catch(e){live=false}}
+  var mprice=main?main.price:+f.dataset.price, bprice=bump?bump.price:+f.dataset.bump;
+  if(main){q('lp-mprice').textContent=rp(mprice)}
+  if(live&&!bump){q('lp-bump').style.display='none'}
+  if(bump){q('lp-bprice').textContent=rp(bprice); if(bump.name) q('lp-bname').textContent=bump.name}
+  if(!pms.length){pms=[{display:'FPX Online Banking',value:'_fpx'},{display:'DuitNow QR',value:'_qr'},{display:'Kad Kredit/Debit',value:'_cc'}]}
+  var box=q('lp-pm'); box.innerHTML='';
+  pms.forEach(function(p,i){var l=document.createElement('label');l.className='pmo';
+    l.innerHTML='<input type="radio" name="pm" value="'+String(p.value).replace(/"/g,'&quot;')+'"'+(i?'':' checked')+'>'+(p.logoUrl?'<img alt="" src="'+p.logoUrl+'">':'')+'<span></span>';
+    l.querySelector('span').textContent=p.display||p.value; box.appendChild(l)});
+  var cb=q('lp-bumpcb');
+  function tot(){var t=mprice+(cb.checked?bprice:0);q('lp-total').textContent=rp(t);var bl=q('lp-bline');bl.style.display=cb.checked?'':'none';q('lp-bline-p').textContent=rp(bprice);
+    document.querySelectorAll('[data-total]').forEach(function(e){e.textContent=rp(t)})}
+  cb.addEventListener('change',tot); tot();
+  // countdown 15 menit per kunjungan
+  var key='lpcd_'+location.pathname, t0=+sessionStorage.getItem(key)||Date.now(); sessionStorage.setItem(key,t0);
+  function tick(){var s=Math.max(0,900-Math.floor((Date.now()-t0)/1000)),m=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);
+    document.querySelectorAll('.lp-cdt,#lp-cdt').forEach(function(e){e.textContent=m});document.querySelectorAll('.lp-mm').forEach(function(e){e.textContent=m.slice(0,2)});document.querySelectorAll('.lp-ss').forEach(function(e){e.textContent=m.slice(3)}); if(s>0) setTimeout(tick,1000)}
+  tick();
+  var busy=false;
+  f.addEventListener('submit',function(ev){ev.preventDefault(); if(busy) return; var msg=q('lp-msg'); msg.textContent='';
+    var fd=new FormData(f), name=(fd.get('name')||'').trim(), ph=(fd.get('phone')||'').replace(/\D/g,''), em=(fd.get('email')||'').trim(), pm=fd.get('pm');
+    if(!name||ph.length<8||!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='Lengkapkan nama, nombor WhatsApp dan e-mel yang sah.';return}
+    ph=ph.replace(/^0+/,'').replace(/^60/,'');
+    if(!live){msg.textContent='Ini halaman pratonton. Borang aktif selepas HTML ditampal di Checkout Flow Scalev (HTML Mode).';return}
+    var items=[{type:'product',variantUniqueId:main.id,quantity:1}]; if(cb.checked&&bump) items.push({type:'product',variantUniqueId:bump.id,quantity:1});
+    busy=true; var b=q('lp-submit'); b.disabled=true; b.textContent='Sedang diproses…';
+    S.checkout.createOrder({customer:{name:name,phone:'+60'+ph,email:em},paymentMethod:pm,items:items}).then(function(o){
+      var u=o&&(o.redirectUrl||o.publicOrderUrl); if(u){try{if(window.top!==window){window.top.location.href=u}else{location.href=u}}catch(e){location.href=u}}
+      else{msg.textContent='Pesanan dibuat. Semak WhatsApp/e-mel anda.'}
+    }).catch(function(e){msg.textContent=(e&&e.message)||'Gagal membuat pesanan.';
+      if(e&&e.orderOutcome==='unknown'){msg.textContent+=' Pesanan mungkin sudah direkodkan, semak WhatsApp/e-mel sebelum cuba lagi.';return}
+      busy=false; b.disabled=false; b.textContent='Tempah Sekarang →'});
+  });
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start)}else{start()}
+})();
+</script>
+</body></html>
