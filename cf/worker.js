@@ -286,8 +286,31 @@ async function native(c, fn, a) {
     case 'getMaster': return master(c);
     case 'saveMaster': return saveMaster(c, a[0], a[1], a[2], a[3]);
     case 'setTokoProd': return setTokoProd(c, a[0], a[1]);
-    case 'migrasiSiklus': err('Data siklus PJ ini sudah di dashboard baru.');
+    case 'migrasiSiklus': return migrasi(c, a[0]);
   }
+}
+const CERMIN = { aksiSiklus: ['formasi', 'evallog'], setWarna: ['formasi', 'evallog'], batalEval: ['formasi', 'evallog'], selesaiPerbaikan: ['formasi', 'evallog'], batalPerbaikan: ['formasi', 'evallog'],
+  setFormasi: ['formasi'], kirimFormasi: ['formasi'], saveScalev: ['ih', 'rtlog'], saveMaster: ['master'], setTokoProd: ['tokoprod'] };
+const KEY = { formasi: 'row', ih: 'row', master: 'row', evallog: 'i', rtlog: 'id' };
+/* Salinan ke Google Sheet (tab FORMASI_<PJ> dst. format sama), jalan di belakang setelah ada perubahan */
+async function cermin(c, tabel) {
+  for (const t of tabel) {
+    let rows = (await c.db.prepare('SELECT ' + TB[t].join(', ') + ' FROM ' + t + ' WHERE pj=?' + (KEY[t] ? ' ORDER BY ' + KEY[t] : '')).bind(c.pj).raw());
+    if (t === 'formasi') { /* baris sheet = nomor row D1 */ const ids = (await c.db.prepare('SELECT row FROM formasi WHERE pj=? ORDER BY row').bind(c.pj).raw()).map(r => r[0]); const out = []; ids.forEach((id, i) => { out[id - 2] = rows[i]; }); rows = Array.from(out, r => r || TB.formasi.map(() => '')); }
+    try { await gasApi(c, 'cerminSiklus', [t, rows]); } catch (e) { console.log('cermin ' + t + ': ' + e.message); }
+  }
+}
+/* Migrasi satu tabel dari sheet ke D1 (menimpa data PJ ini di D1) */
+async function migrasi(c, t) {
+  if (c.peran) err('Hanya PJ.');
+  if (!TB[t]) err('Tabel: formasi, ih, evallog, rtlog, master, tokoprod');
+  const rows = await gasApi(c, 'eksporSiklus', [t]), cols = TB[t], q = [c.db.prepare('DELETE FROM ' + t + ' WHERE pj=?').bind(c.pj)];
+  const withRow = t === 'formasi', cc = (withRow ? ['row'] : []).concat(['pj'], cols), per = Math.max(1, Math.floor(99 / cc.length));
+  const data = rows.map((r, i) => (withRow ? [i + 2] : []).concat([c.pj], cols.map((k, j) => (t === 'rtlog' && j >= 5 && j <= 8) ? parseNum(r[j]) : t === 'evallog' && k === 'baris' ? Number(r[j]) || 0 : String(r[j] == null ? '' : r[j]))))
+    .filter(r => withRow ? String(r[1 + 1 + 4] || '').trim() : true);
+  for (let i = 0; i < data.length; i += per) { const ch = data.slice(i, i + per); q.push(c.db.prepare('INSERT INTO ' + t + ' (' + cc.join(', ') + ') VALUES ' + ch.map(() => '(' + cc.map(() => '?').join(',') + ')').join(',')).bind(...[].concat(...ch))); }
+  await c.db.batch(q);
+  return { tabel: t, n: data.length };
 }
 
 /* ---------- impor / ekspor (Apps Script ↔ D1, wajib kunci X-Key) ---------- */
@@ -306,7 +329,7 @@ async function ekspor(env, pj) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
@@ -330,7 +353,9 @@ export default {
         if (s.store) {
           if ((s.peran === 'admin') || (TOLAK[s.peran] || []).indexOf(a[1]) >= 0) err('Tidak ada akses untuk peran ini.');
           const c = Object.assign({}, s, { db: env.DB });
-          return json({ ok: true, r: await native(c, a[1], a[2] || []) });
+          const out = await native(c, a[1], a[2] || []);
+          if (CERMIN[a[1]]) ctx.waitUntil(cermin(c, CERMIN[a[1]]));
+          return json({ ok: true, r: out });
         }
       }
       return json(await gas(b.fn, a));
