@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS sesi (k TEXT PRIMARY KEY, data TEXT, exp INTEGER);
+CREATE TABLE IF NOT EXISTS formasi (row INTEGER PRIMARY KEY AUTOINCREMENT, pj TEXT NOT NULL, fid TEXT, tab TEXT, toko TEXT, wl TEXT, produk TEXT, harga TEXT, upsell TEXT, bundle TEXT, ket TEXT, pixel TEXT, halaman TEXT, konten TEXT, lp TEXT, link_produk TEXT, status TEXT, warna TEXT, tag TEXT, masuk TEXT, kategori TEXT, diubah TEXT, oleh TEXT, anggaran TEXT, catatan TEXT);
+CREATE INDEX IF NOT EXISTS formasi_pj ON formasi(pj);
+CREATE TABLE IF NOT EXISTS ih (row INTEGER PRIMARY KEY AUTOINCREMENT, pj TEXT NOT NULL, tanggal TEXT, tab TEXT, bm TEXT, scalev TEXT, toko TEXT, wl TEXT, top_wl TEXT, urut TEXT, rt09 TEXT, rt13 TEXT, rt16 TEXT, final TEXT, sisa TEXT, top TEXT, diubah TEXT, oleh TEXT, iklan TEXT, jam_iklan TEXT, oleh_iklan TEXT);
+CREATE INDEX IF NOT EXISTS ih_pj ON ih(pj, tanggal);
+CREATE TABLE IF NOT EXISTS evallog (i INTEGER PRIMARY KEY AUTOINCREMENT, pj TEXT NOT NULL, tgl TEXT, jam TEXT, tab TEXT, baris INTEGER, produk TEXT, dari TEXT, ke TEXT, oleh TEXT);
+CREATE INDEX IF NOT EXISTS evallog_pj ON evallog(pj);
+CREATE TABLE IF NOT EXISTS rtlog (id INTEGER PRIMARY KEY AUTOINCREMENT, pj TEXT NOT NULL, tgl TEXT, jam TEXT, slot TEXT, tab TEXT, wl TEXT, rt REAL, fin REAL, sisa REAL, top REAL, oleh TEXT);
+CREATE INDEX IF NOT EXISTS rtlog_pj ON rtlog(pj, tgl);
+CREATE TABLE IF NOT EXISTS master (row INTEGER PRIMARY KEY AUTOINCREMENT, pj TEXT NOT NULL, jenis TEXT, nama TEXT, induk TEXT, kode TEXT);
+CREATE INDEX IF NOT EXISTS master_pj ON master(pj);
+CREATE TABLE IF NOT EXISTS tokoprod (pj TEXT NOT NULL, id TEXT NOT NULL, toko TEXT, PRIMARY KEY (pj, id));
