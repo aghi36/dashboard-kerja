@@ -655,7 +655,8 @@ function vKeu(j){ S.keu=S.keu||{}; if(S.kb==null){ S.kb=BLN[new Date().getMonth(
   var d=S.keu[j], k=j+'|'+S.ku+'|'+S.kb+'|'+S.ky;
   var right=(d&&d.units&&d.units.length>1?'<select style="width:auto" onchange="S.ku=Number(this.value);S.keu={};vKeu(\''+j+'\')">'+d.units.map(function(u,i){ return '<option value="'+i+'"'+(i===S.ku?' selected':'')+'>'+esc(u)+'</option>'; }).join('')+'</select>':'')+
     '<select style="width:auto" onchange="S.kb=this.value;S.keu={};vKeu(\''+j+'\')">'+BLN.map(function(b){ return '<option'+(b===S.kb?' selected':'')+'>'+b+'</option>'; }).join('')+'</select><input type="number" style="width:90px" value="'+S.ky+'" onchange="S.ky=Number(this.value);S.keu={};vKeu(\''+j+'\')"><button class="btn s g" title="Muat ulang" onclick="S.keu={};vKeu(\''+j+'\')">⟳</button>';
-  var h=topbar(KEUJ[j],d&&d.tab?esc(d.tab)+(d.tulis?'':' · hanya dibaca'):'',right);
+  var uji=d&&d.units&&d.units.length===1&&/^UJI/.test(d.units[0]);
+  var h=topbar(KEUJ[j],d&&d.tab?esc(d.tab)+(uji?' · <span class="pill wr">Mode uji · salinan</span>':'')+(d.tulis?'':' · hanya dibaca'):'',right);
   if(!d||d.k!==k){ M(h+'<div class="loading">Memuat…</div>'); call('getKeu',j,S.ku,S.kb,S.ky).then(function(r){ r.k=k; S.keu[j]=r; if(S.tab===({cf:'cashflow',db:'data',pc:'petty'})[j]) vKeu(j); }); return; }
   if(!d.tab){ M(h+'<div class="card empty">Tab '+KEUJ[j]+' '+esc(S.kb)+' '+S.ky+' tidak ada di sheet keuangan.</div>'); return; }
   S.kj=j; var tb='<div class="tw kf">'+keuTabel(j,d)+'</div>';
