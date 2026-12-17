@@ -3,6 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="utf-8">
+<link rel="icon" type="image/png" href="https://kerja.blackocean.id/favicon.png">
 <style>
   :root{--ff:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fs-h1:24px;--fs-h2:16px;--fs-body:14px;--fs-sm:12px;--fs-num:22px;--fw-reg:400;--fw-med:500;--fw-semi:600}
   th,.stb th,.pr.h{text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
@@ -37,7 +38,7 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
   .app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
   aside{background:var(--side);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:hidden}
   .brand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px}
-  .logo{width:34px;height:34px;border-radius:9px;background:var(--acc);color:var(--on);font-weight:var(--fw-semi);display:grid;place-items:center;font-size:17px}
+  .logo{width:34px;height:34px;border-radius:9px;object-fit:cover;flex:none;background:var(--acc);color:var(--on);font-weight:var(--fw-semi);display:grid;place-items:center;font-size:17px}
   .brand b{font-size:var(--fs-h2);line-height:1.2}.brand small{display:block;color:var(--acc);font-size:var(--fs-sm)}
   .nv{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--mut);font:inherit;font-size:var(--fs-body);padding:9px 12px;border-radius:9px;cursor:pointer;text-align:left}
   .nv:hover{background:var(--card)}
@@ -332,7 +333,7 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
   <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" onclick="tkTutup()">Batal</button><button class="btn p" onclick="tkOk()">Masuk Produksi</button></div>
 </div></div>
 <div class="login" id="login"><div class="box">
-  <div class="brand"><div class="logo">S</div><div><b>Dashboard Kerja</b><small>Masuk dengan kode akses riset</small></div></div>
+  <div class="brand"><img class="logo" src="https://kerja.blackocean.id/logo.png" alt=""><div><b>Dashboard Kerja</b><small>Masuk dengan kode akses riset</small></div></div>
   <label>Kode akses</label><input id="lgKode" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
   <button class="btn p w" style="margin-top:18px" id="lgBtn" onclick="doLogin()">Masuk</button>
   <div class="err" id="lgErr"></div>
@@ -711,7 +712,7 @@ function nameOf(p){ return p['Nama di Scalev']||p['Nama produk']; }
 
 /* ---------- sidebar ---------- */
 function renderSide(){
-  var c=counts(), ps=S.ses&&S.ses.role==='pusat', pr=peran(), h='<div class="brand"><div class="logo">S</div><div><b>Dashboard Kerja</b><small>'+(ps?'Pusat':esc(S.cfg.unit||'')+(pr?' · '+esc(S.ses.nama):''))+' · <a onclick="logout()">Keluar</a></small></div></div>';
+  var c=counts(), ps=S.ses&&S.ses.role==='pusat', pr=peran(), h='<div class="brand"><img class="logo" src="https://kerja.blackocean.id/logo.png" alt=""><div><b>Dashboard Kerja</b><small>'+(ps?'Pusat':esc(S.cfg.unit||'')+(pr?' · '+esc(S.ses.nama):''))+' · <a onclick="logout()">Keluar</a></small></div></div>';
   if(ps) h+='<select class="pjsel" title="Lihat dashboard PJ" onchange="pilihPJ(this.value)">'+S.ses.daftar.map(function(n){ return '<option'+(n===S.cfg.unit?' selected':'')+'>'+esc(n)+'</option>'; }).join('')+'</select>';
   var m=S.mini;
   if(pr==='subpj') h+='<div class="mini lk" title="Tidak ada akses"><div class="l">Margin 🔒</div><div class="v">***</div><div class="g3"><div><small>Omzet</small>***</div><div><small>Iklan</small>***</div><div><small>ROAS</small>***</div></div></div>';
