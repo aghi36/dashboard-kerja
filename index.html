@@ -664,8 +664,8 @@ function vKeu(j){ S.keu=S.keu||{}; if(S.kb==null){ S.kb=BLN[new Date().getMonth(
   M(h+keuKartu(j,d)+'<div class="card kcd">'+tb+'</div>'); fitKeu(); }
 /* Tabel keuangan: kalau boleh tulis, sel langsung bisa diketik seperti sheet */
 function keuTabel(j,d){ var E={}, dl=''; d.edit.forEach(function(x){ E[x]=1; });
-  if(d.tulis) d.edit.forEach(function(i){ var u={}, n=0, num=0; d.rows.forEach(function(r){ var v=String(r.v[i]||'').trim(); if(!v) return; if(/^[-\d.,\sRp]+$/.test(v)) num++; if(!u[v]){ u[v]=1; n++; } });
-    if(n&&n<=40&&num<n/2) dl+='<datalist id="kdl'+i+'">'+Object.keys(u).sort().map(function(v){ return '<option value="'+esc(v)+'">'; }).join('')+'</datalist>'; });
+  if(d.tulis) d.edit.forEach(function(i){ var u={}, n=0, num=0, tot=0; d.rows.forEach(function(r){ var v=String(r.v[i]||'').trim(); if(!v) return; tot++; if(/^[-\d.,\sRp]+$/.test(v)) num++; if(!u[v]){ u[v]=1; n++; } });
+    if(n&&n<=20&&tot>=n*3&&num<tot/2) dl+='<datalist id="kdl'+i+'">'+Object.keys(u).sort().map(function(v){ return '<option value="'+esc(v)+'">'; }).join('')+'</datalist>'; });
   return dl+'<table class="stb kt'+(d.tulis?' ke':'')+'"><tr>'+d.head.map(function(x){ return '<th>'+esc(x)+'</th>'; }).join('')+'</tr>'+d.rows.map(function(r){ return keuBaris(d,r,E); }).join('')+'</table>'; }
 function keuBaris(d,r,E){ return '<tr id="kr'+r.r+'" data-r="'+r.r+'">'+r.v.map(function(v,i){ return '<td>'+(d.tulis&&E[i]?'<input data-j="'+i+'" data-o="'+esc(v)+'" value="'+esc(v)+'"'+' list="kdl'+i+'"'+' autocomplete="off">':esc(v))+'</td>'; }).join('')+'</tr>'; }
 /* Antrean simpan: tiap pindah sel, perubahan dikirim di belakang (tanpa memuat ulang tabel) */
