@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modul Instrumentasi Industri dari Asas hingga Mahir</title><meta name="description" content="Modul Instrumentasi Industri dari Asas hingga Mahir: 8 bab · 49 halaman, 37 rajah &amp; graf.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eaf0f6;color:#2e1450;font:15.5px/1.6 Outfit,system-ui,sans-serif;padding-bottom:86px}
+.pg{max-width:690px;margin:0 auto;background:#fff;box-shadow:0 0 30px rgba(18,48,74,.08)}.w{padding:0 18px}section{padding:56px 0}
+h1,h2,h3{margin:0;line-height:1.1;text-transform:uppercase}h1{font-size:clamp(34px,6.6vw,46px);font-weight:800;color:#fff}h2{font-size:clamp(21px,3.6vw,25px);font-weight:800;color:#2e1450}h3{font-size:14px;font-weight:600;color:#12374b}
+.ac{background:linear-gradient(90deg,#f9a8d4,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}.or{color:#db2777}.tl{color:#9333ea}
+.lab{color:#db2777;font-weight:700;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.ctr{text-align:center}.lead{color:#4b6275;margin:12px auto 0;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#fbcfe8,#f472b6);color:#1f2937;font-weight:700;text-decoration:none;border:0;border-radius:12px;padding:13px 24px;font-size:15px;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(245,158,11,.35);text-transform:uppercase}
+.btn.wide{width:100%}.btn:disabled{opacity:.6}
+.hero{background:radial-gradient(90% 70% at 85% 25%,#4a1f6e 0,#2a1145 55%,#1d0b31 100%);color:#fff;padding:26px 0 0}
+.badge{display:inline-block;border:1px solid #ffffff55;border-radius:999px;padding:5px 12px;font-size:11px;letter-spacing:.08em;font-weight:700;margin-bottom:16px;text-transform:uppercase}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:10px;align-items:end}
+.sub{color:#dbe7f0;margin:16px 0 10px}.sub b{color:#fff}
+.hb{list-style:none;padding:0;margin:0 0 18px}.hb li{position:relative;padding:4px 0 4px 20px;font-size:13.5px;color:#cfdde8}.hb li:before{content:"";position:absolute;left:4px;top:12px;width:6px;height:6px;border-radius:50%;background:#ec4899}
+.mock{position:relative;padding-bottom:22px}.box{position:absolute;left:0;bottom:22px;width:38%;height:62%;border-radius:4px;background:linear-gradient(160deg,#1c4a66,#1d0b31);border:1px solid #f9a8d466;box-shadow:8px 8px 0 #081627,0 18px 30px rgba(0,0,0,.45);padding:8px;color:#fff;font-weight:800;text-transform:uppercase;font-size:12px;line-height:1.05;display:flex;flex-direction:column;justify-content:space-between;z-index:2}.box i{font-style:normal;color:#f9a8d4;font-size:9.5px}
+.lap{margin-left:24%;background:#0b1f33;border-radius:10px;padding:6px;border:1px solid #ffffff2a}.lap .scr{background:#fff;border-radius:6px;overflow:hidden}.lap .bar{background:#217346;color:#fff;font:10.5px Arial;padding:4px 8px}.lap .base{height:8px;background:#1d3550;border-radius:0 0 8px 8px;margin:0 -12px}
+.tag{font-size:10px;letter-spacing:.18em;color:#7dd3c8;text-align:right;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e3eaf0;border-bottom:1px solid #e3eaf0;margin-top:26px}.stats div{text-align:center;padding:12px 4px;border-right:1px solid #e3eaf0}.stats div:last-child{border:0}.stats b{display:block;font-size:12.5px;text-transform:uppercase;color:#2e1450}.stats span{font-size:11.5px;color:#5d7486}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.card{border:1px solid #dfe8ef;border-radius:18px;padding:20px 18px;background:#fff;box-shadow:0 8px 20px rgba(18,48,74,.05)}.card .ic{font-size:20px;margin-bottom:12px}.card p{margin:8px 0 0;color:#4b6275;font-size:13.5px}
+.c2{grid-template-columns:repeat(2,1fr)}
+.alt{background:#f3f7fa}
+.frame{background:#2a1145;border-radius:18px;padding:10px;box-shadow:0 18px 40px rgba(13,37,64,.25);margin-top:24px}.frame .cap2{color:#dbe7f0;font-size:12.5px;font-weight:600;padding:10px 6px 4px}
+.inside{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.inside>*,.hg>*{min-width:0}
+.ok{list-style:none;padding:0;margin:12px 0 0}.ok li{padding:4px 0 4px 26px;position:relative;font-size:14px}.ok li:before{content:"✓";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:#fce7f3;color:#be185d;font-size:11px;font-weight:700;display:grid;place-items:center}
+.no li:before{content:"✕";background:#e5ebf0;color:#5d7486}
+.gal{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}.gal figure{margin:0;min-width:0;background:#2a1145;border-radius:16px;padding:8px}.gal figcaption{color:#fff;padding:10px 6px 4px;font-size:12.5px}.gal figcaption b{display:block;text-transform:uppercase;font-size:13px;margin-bottom:2px}.gal figcaption span{color:#b7c8d6}
+.mods{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mods li{border:1px solid #dfe8ef;border-radius:14px;padding:14px;background:#fff;display:flex;gap:10px;align-items:flex-start}.mods .n{background:#e6f6f4;color:#0f766e;font-weight:800;border-radius:8px;min-width:30px;height:26px;display:grid;place-items:center;font-size:12.5px}.mods b{font-size:14px}.mods span{display:block;color:#5d7486;font-size:12.5px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}.chips span{border:1px solid #d5e0e8;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;background:#fff}
+.offer{background:radial-gradient(90% 80% at 50% 0,#1f4f68 0,#2a1145 60%);border-radius:22px;padding:30px 20px;color:#fff;text-align:center;border:1px solid #ffffff1f}
+.offer .badge{margin-bottom:12px}.offer h2{color:#fff}.offer .nm{color:#b7c8d6;font-size:13px;margin-top:14px}.offer .nm s{color:#b7c8d6}
+.big{font-size:clamp(52px,12vw,72px);font-weight:800;line-height:1;margin:6px 0}.offer p{color:#dbe7f0;font-size:13.5px;margin:6px 0 0}
+.cdl{font-size:11px;letter-spacing:.12em;font-weight:700;color:#dbe7f0;margin:16px 0 8px}.cdb{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:18px}.cdb b{background:#1d0b31;border:1px solid #ffffff2a;border-radius:8px;min-width:46px;padding:8px 6px;font-size:20px;font-variant-numeric:tabular-nums}
+#lp-form{padding:26px 0 0}#lp-form .cd{display:none}
+.fh{font-weight:700;font-size:16px;margin:8px 0 10px;border-bottom:2px solid #fde2e2;padding-bottom:4px}
+.row{margin-bottom:12px}.row>label{display:none}.row>label.pml{display:block;font-weight:700;font-size:16px;color:#2e1450;margin:14px 0 8px}
+input:not([type]),input[type=email]{width:100%;border:1px solid #cfdbe3;background:#f6f9fb;border-radius:8px;padding:12px 13px;font:inherit;font-size:14px}
+.ph{display:flex}.ph span{background:#f6f9fb;border:1px solid #cfdbe3;border-right:0;border-radius:8px 0 0 8px;padding:12px 10px;font-size:14px}.ph input{border-radius:0 8px 8px 0}
+.pm{display:grid;gap:6px}.pmo{display:flex;gap:10px;align-items:center;border:1px solid #cfdbe3;border-radius:8px;padding:10px 12px;font-size:14px;cursor:pointer;background:#fff}.pmo img{height:15px}
+.sum{border:1.5px solid #a855f7;border-radius:8px;padding:12px 14px;margin:14px 0;font-size:13.5px}.sum:before{content:"BUTIRAN PESANAN";display:block;text-decoration:underline;font-size:12.5px;margin-bottom:6px}.sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.sum .tot{border-top:1px solid #d5e0e8;margin-top:4px;padding-top:6px;font-weight:700}
+.bump{display:block;background:#fffbea;border:2px dashed #dc2626;border-radius:6px;padding:14px;margin:6px 0 14px;cursor:pointer;text-align:center}.bump>input{width:20px;height:20px;accent-color:#16a34a;vertical-align:middle}.bump>div{margin-top:6px}.bump .bt{display:inline-block;background:#fde68a;padding:6px 12px;border-radius:4px;font-size:13px;margin-bottom:8px}
+.bump #lp-bname{display:block;background:#fef08a;font-size:14px}.bump p{margin:6px 0 0;font-size:13px;color:#374151}.bump .bp{font-weight:700;text-transform:uppercase;font-size:12.5px}.bump .bp b{background:#fde047;color:#b91c1c;padding:0 4px}.bump .bp s{color:#6b7280}
+.msg{min-height:1em;color:#b91c1c;font-size:14px;margin:10px 0 0}.note{font-size:12px;color:#5d7486;text-align:center;margin:8px 0 0}
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}.proof div{background:#fff;border:1px solid #dfe8ef;border-radius:16px;padding:18px 10px;text-align:center;min-width:0}.proof b{display:block;font-size:clamp(18px,5.2vw,26px);overflow-wrap:anywhere;font-weight:800;color:#db2777}.proof span{color:#5d7486;font-size:13px}
+.cap{font-size:12px;color:#5d7486;margin-top:10px;text-align:center}
+.dark{background:#0a2a3a;color:#fff}.dark .inside h2{color:#7dd3c8}.dark p{color:#cfdde8;font-size:14px}
+details{border:1px solid #dfe8ef;border-radius:10px;padding:12px 16px;margin-top:10px}summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none}summary:before{content:"▸ ";color:#2e1450}details[open] summary:before{content:"▾ "}details p{color:#4b6275;margin:8px 0 0;font-size:14px}
+.fin{background:linear-gradient(160deg,#2a1145 0,#4c1d6b 55%,#9333ea 100%);color:#fff;text-align:center;padding:44px 0}.fin h2{color:#fff}.fin p{color:#dbe7f0;font-size:13.5px}.fin .pr{font-size:26px;font-weight:800;margin:14px 0}.fin .pr s{color:#b7c8d6;font-size:18px;margin-right:8px}.fin .pr b{color:#f9a8d4}
+footer{padding:20px;color:#7a8d9c;font-size:12px;text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(90deg,#2a1145,#6b2a8a);border-top:2px solid #f472b633}.sticky .in{max-width:690px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.sticky small{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:700;color:#b7e4f0}.sticky s{color:#b7c8d6;font-size:13px}.sticky b{color:#f9a8d4;font-size:24px;font-weight:800;margin-left:6px}
+@media(max-width:600px){.sticky b{font-size:19px}.sticky .btn{white-space:nowrap;font-size:13px;padding:10px 14px!important}.hg,.inside{grid-template-columns:1fr}.cards,.c2,.mods{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats div:nth-child(2){border-right:0}}
+</style></head><body><div class="pg"><section class="hero"><div class="w"><div class="badge">✦ Modul Instrumentasi Industri 2026</div>
+<div class="hg"><div><h1>Faham instrumen kilang, <span class="ac">dari isyarat 4–20 mA hingga injap kawalan.</span></h1>
+<p class="sub"><b>Modul Instrumentasi Industri dari Asas hingga Mahir</b>. <b>4–20 mA & ketepatan</b>, pengukuran <b>tekanan, suhu, aliran dan aras</b>, <b>injap kawalan</b>, gelung kawalan dan P&amp;ID, kawasan berbahaya, <b>kalibrasi</b> dan cara mencari punca kerosakan.</p>
+<ul class="hb"><li>Kira nilai proses daripada arus mA, langkah demi langkah</li><li>Pilih meter aliran, kaedah aras dan injap yang sesuai untuk setiap aplikasi</li><li>Cari punca isyarat 4–20 mA yang salah secara sistematik</li></ul>
+<a class="btn" href="#pesan">Tempah Sekarang →</a></div>
+<div class="mock"><div class="box"><i>Modul Panduan</i><span>Modul Instrumentasi Industri</span><i>PDF A4 · 49 halaman · 8 bab · 37 rajah</i></div>
+<div class="lap"><div class="scr"><div class="bar" style="background:#7a3b8f">Modul-Instrumentasi-Industri.pdf</div><div style="padding:4px"><img src="https://kerja.blackocean.id/lp/my-ebook-instrumentasi/p1.jpg" alt="Kulit ebook" style="width:100%;display:block"></div></div></div><div class="base" style="margin-left:22%"></div></div></div>
+<p class="tag">8 BAB • 37 RAJAH • 4 PEMBOLEH UBAH • PDF A4</p></div>
+<div class="stats"><div><b>8 bab</b><span>Asas hingga kajian kes</span></div><div><b>37 rajah</b><span>Skema, graf &amp; jadual</span></div><div><b>4 pemboleh ubah</b><span>Tekanan · suhu · aliran · aras</span></div><div><b>PDF A4</b><span>49 halaman</span></div></div></section><section><div class="w"><div class="ctr"><div class="lab">Pernah alami?</div><h2>Baru masuk bidang instrumentasi, <span class="or">tapi tak tahu mula dari mana.</span></h2><p class="lead">Ramai juruteknik belajar instrumen satu demi satu di lapangan, tanpa gambaran menyeluruh tentang cara semua instrumen saling berkait.</p></div>
+<div class="cards c2"><div class="card"><div class="ic">✕</div><h3>Tak pasti cara membaca mA</h3><p>Sukar menukar arus kepada nilai tekanan atau suhu dengan yakin.</p></div><div class="card"><div class="ic">✕</div><h3>Keliru dengan transmitter DP</h3><p>Manifold, kaki basah dan julat songsang nampak rumit.</p></div><div class="card"><div class="ic">✕</div><h3>Bacaan DCS tak sama dengan lapangan</h3><p>Tidak tahu sama ada masalah di sensor, kabel atau julat.</p></div><div class="card"><div class="ic">✕</div><h3>Takut salah langkah</h3><p>Risau menggerakkan injap proses atau bekerja di kawasan berbahaya.</p></div></div></div></section><section class="alt"><div class="w"><div class="ctr"><div class="lab">Aliran pembelajaran</div><h2>Daripada asas isyarat <span class="or">hingga penyelesaian masalah</span></h2><p class="lead">8 bab dengan satu kes: Kilang Sawit Seri Jaya, dengan dandang stim, sterilizer, tangki CPO dan loji biogas. Setiap bab diakhiri latihan dan refleksi.</p></div>
+<div class="frame"><img src="https://kerja.blackocean.id/lp/my-ebook-instrumentasi/p3.jpg" alt="Kandungan" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><div class="cap2">Asas isyarat → Tekanan &amp; suhu → Aliran &amp; aras → Injap &amp; gelung → Keselamatan &amp; kajian kes</div></div></div></section><section><div class="w inside"><div class="frame" style="margin:0"><img src="https://kerja.blackocean.id/lp/my-ebook-instrumentasi/p7.jpg" alt="Bab 1" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"></div><div><div class="lab">Dalam modul</div><h2>Konsep yang jelas, <span class="or">contoh daripada satu kilang</span></h2><p class="lead" style="margin-left:0">Setiap bab dibuka dengan objektif, kemudian penjelasan, contoh pengiraan, kotak nota dan amaran, serta rajah daripada kes yang sama.</p>
+<ul class="ok"><li>37 rajah, graf dan jadual bernombor</li><li>Contoh pengiraan mA, tekanan, Pt100, aliran dan aras</li><li>Latihan dan refleksi setiap bab, serta kunci jawapan</li><li>Glosari dan senarai rujukan</li></ul></div></div>
+<div class="w"><div class="cards"><div class="card"><div class="ic">📶</div><h3>Isyarat &amp; ketepatan</h3><p>4–20 mA, NAMUR NE 43, HART, julat, %FS, tag ISA-5.1.</p></div><div class="card"><div class="ic">🔩</div><h3>Tekanan</h3><p>Mutlak/tolok/beza, manifold tiga injap, P = ρgh, pemasangan.</p></div><div class="card"><div class="ic">🌡</div><h3>Suhu</h3><p>Termokopel &amp; CJC, Pt100, sambungan 2/3/4 wayar, thermowell.</p></div><div class="card"><div class="ic">💧</div><h3>Aliran &amp; aras</h3><p>Orifis &amp; punca kuasa dua, magmeter, radar, kaki basah.</p></div><div class="card"><div class="ic">🔧</div><h3>Injap &amp; gelung</h3><p>Ciri injap, kedudukan gagal, PID, mod pengawal, P&amp;ID.</p></div><div class="card"><div class="ic">🛡</div><h3>Keselamatan &amp; kalibrasi</h3><p>Zon berbahaya, IS, kalibrasi 5 titik, punca masalah mA.</p></div></div></div></section><section class="alt"><div class="w"><div class="ctr"><div class="lab">Pratonton modul</div><h2>Paparan sebenar <span class="or">daripada fail</span></h2><p class="lead">Setiap pratonton ialah gambar halaman sebenar daripada fail PDF yang anda terima.</p></div>
+<div class="gal"><figure><img src="https://kerja.blackocean.id/lp/my-ebook-instrumentasi/p3.jpg" alt="Kandungan" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Kandungan</b><span>Kandungan bernombor halaman: 8 bab dan bahagian pelengkap</span></figcaption></figure><figure><img src="https://kerja.blackocean.id/lp/my-ebook-instrumentasi/p7.jpg" alt="Bab 1" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Bab 1</b><span>Isyarat 4–20 mA dan contoh pengiraan</span></figcaption></figure><figure><img src="https://kerja.blackocean.id/lp/my-ebook-instrumentasi/p12.jpg" alt="Bab 2" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Bab 2</b><span>Manifold tiga injap dan langkah mengasingkan transmitter</span></figcaption></figure><figure><img src="https://kerja.blackocean.id/lp/my-ebook-instrumentasi/p18.jpg" alt="Bab 3" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Bab 3</b><span>Sambungan RTD dan ralat rintangan kabel</span></figcaption></figure><figure><img src="https://kerja.blackocean.id/lp/my-ebook-instrumentasi/p27.jpg" alt="Bab 5" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Bab 5</b><span>Aras DP dengan kaki basah dan kesan ketumpatan</span></figcaption></figure><figure><img src="https://kerja.blackocean.id/lp/my-ebook-instrumentasi/p41.jpg" alt="Bab 8" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"><figcaption><b>Bab 8</b><span>Kajian kes: bacaan aras dram LT-120</span></figcaption></figure></div></div></section><section><div class="w"><div class="ctr"><div class="lab">Senarai bab</div><h2>8 bab <span class="or">Modul Instrumentasi Industri</span></h2></div>
+<ol class="mods"><li><b class="n">01</b><div><b>Asas Instrumentasi dan Isyarat</b><span>Gelung, 4–20 mA, ketepatan, tag</span></div></li><li><b class="n">02</b><div><b>Pengukuran Tekanan</b><span>Jenis tekanan, manifold, hidrostatik</span></div></li><li><b class="n">03</b><div><b>Pengukuran Suhu</b><span>Termokopel, Pt100, 2/3/4 wayar</span></div></li><li><b class="n">04</b><div><b>Pengukuran Aliran</b><span>Orifis, turndown, pemilihan meter</span></div></li><li><b class="n">05</b><div><b>Pengukuran Aras</b><span>DP &amp; kaki basah, radar, suis aras</span></div></li><li><b class="n">06</b><div><b>Injap Kawalan dan Penggerak</b><span>Ciri injap, gagal selamat, melekat</span></div></li><li><b class="n">07</b><div><b>Gelung Kawalan dan P&amp;ID</b><span>On/off vs PID, mod, simbol</span></div></li><li><b class="n">08</b><div><b>Keselamatan, Kalibrasi dan Kajian Kes</b><span>Zon, IS, kalibrasi, kes LT-120</span></div></li></ol></div></section><section class="alt"><div class="w"><div class="ctr"><div class="lab">Untuk siapa</div><h2>Dipakai di lapangan <span class="or">dan untuk belajar</span></h2><p class="lead">Sesuai untuk Juruteknik instrumentasi baharu, Juruteknik elektrik, Pelajar kejuruteraan, Pelatih kilang dan Penyelia penyelenggaraan.</p></div>
+<div class="chips"><span>Juruteknik instrumentasi baharu</span><span>Juruteknik elektrik</span><span>Pelajar kejuruteraan</span><span>Pelatih kilang</span><span>Penyelia penyelenggaraan</span></div>
+<div class="cards c2"><div class="card"><h3>Sesuai jika</h3><ul class="ok"><li>Sudah tahu asas elektrik (voltan, arus, rintangan)</li><li>Mahu gambaran menyeluruh instrumentasi proses</li><li>Perlukan rujukan yang boleh dibuka di telefon</li></ul></div><div class="card"><h3>Belum sesuai jika</h3><ul class="ok no"><li>Mencari manual model transmitter tertentu</li><li>Perlukan penalaan PID atau DCS secara mendalam</li></ul></div></div></div></section><section id="pesan"><div class="w"><div class="offer"><div class="badge">Modul Instrumentasi Industri 2026</div>
+<h2>Sekali bayar, <span class="ac">milik anda selamanya</span></h2><div class="nm">Harga asal <s>RM199</s></div><div class="big ac">RM69</div>
+<p>Modul Instrumentasi Industri dari Asas hingga Mahir: 8 bab · 49 halaman, 37 rajah &amp; graf, Kes kilang sawit, Latihan + kunci jawapan.</p>
+<div class="cdl">⏱ TAWARAN TAMAT DALAM</div><div class="cdb"><b class="lp-mm">15</b>:<b class="lp-ss">00</b></div>
+<a class="btn" href="#lp-form">Tempah Sekarang →</a></div>
+
+<form id="lp-form" novalidate data-price="69" data-bump="0">
+  <div class="cd" id="lp-cd"><span>TAWARAN TAMAT DALAM</span><b id="lp-cdt">15:00</b></div>
+  <div class="fh">Lengkapkan Maklumat:</div>
+  <div class="row"><label>Nama penuh</label><input name="name" required autocomplete="name" placeholder="Nama anda"></div>
+  <div class="row"><label>Nombor WhatsApp</label><div class="ph"><span>+60</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="12xxxxxxx"></div></div>
+  <div class="row"><label>E-mel (pautan fail dihantar ke sini)</label><input name="email" required type="email" autocomplete="email" placeholder="nama@email.com"></div>
+  <div class="row"><label class="pml">Kaedah Pembayaran:</label><div id="lp-pm" class="pm"></div></div>
+  <label class="bump" id="lp-bump" style="display:none"><input type="checkbox" id="lp-bumpcb">
+    <div><b class="bt">YA! SAYA MAHU TAMBAH INI</b>
+    <b id="lp-bname"></b>
+    <p></p>
+    <p class="bp">Tambah hanya <b id="lp-bprice">RM0</b> <s>RM0</s> · khas di halaman ini</p></div>
+  </label>
+  <div class="sum"><div><span>Modul Instrumentasi Industri</span><b id="lp-mprice">RM69</b></div><div id="lp-bline" style="display:none"><span>Tambahan</span><b id="lp-bline-p"></b></div><div class="tot"><span>Jumlah bayaran</span><b id="lp-total">RM69</b></div></div>
+  <button type="submit" class="btn wide" id="lp-submit">Tempah Sekarang →</button>
+  <p class="msg" id="lp-msg" role="status"></p>
+  <p class="note">Pautan muat turun dihantar selepas pembayaran disahkan · produk digital, bukan barang fizikal</p>
+</form></div></section><section class="alt"><div class="w"><div class="ctr"><div class="lab">Contoh daripada modul</div><h2>Begini modul menerangkan <span class="tl">dengan angka</span></h2></div>
+<div class="proof"><div><b>10.4 mA → 10 bar(g)</b><span>Penukaran arus kepada tekanan, PT-201</span></div><div><b>138.51 Ω</b><span>Rintangan Pt100 pada 100 °C</span></div><div><b>≈ 17.9 °C</b><span>Ralat RTD 2 wayar, kabel 100 m</span></div><div><b>6.25 kPa → 50%</b><span>ΔP 25% julat bersamaan aliran 50%</span></div></div><p class="cap">Contoh di atas diambil dari Bab 1, 3 dan 4 (kes fiktif Kilang Sawit Seri Jaya). Sentiasa rujuk manual pengeluar dan prosedur keselamatan tempat kerja anda.</p></div></section><section class="dark"><div class="w inside"><div class="frame" style="margin:0;background:#06202d"><img src="https://kerja.blackocean.id/lp/my-ebook-instrumentasi/p12.jpg" alt="Bab 2" loading="lazy" style="width:100%;display:block;border-radius:6px;background:#fff"></div><div><h2>Setiap formula disertai contoh</h2><p>Daripada penukaran mA, P = ρgh, Pt100 hingga punca kuasa dua orifis, setiap formula ditunjukkan dengan angka daripada kes kilang yang sama.</p><a class="btn" href="#pesan">Tempah Sekarang →</a></div></div></section><section><div class="w"><div class="ctr"><h2>Soalan <span class="tl">lazim</span></h2></div><div style="margin-top:16px"><details><summary>Modul ini sesuai untuk siapa?</summary><p>Untuk juruteknik baharu, juruteknik elektrik, pelajar dan pelatih yang mahu faham instrumentasi proses dari asas.</p></details><details><summary>Adakah ini kursus video?</summary><p>Tidak. Ini modul PDF bergambar dengan latihan dan kunci jawapan.</p></details><details><summary>Perlukah saya ada latar belakang instrumentasi?</summary><p>Tidak. Cukup dengan asas elektrik seperti voltan, arus dan rintangan.</p></details><details><summary>Adakah data daripada loji sebenar?</summary><p>Contoh menggunakan kes fiktif supaya setiap angka boleh diulang dan disemak.</p></details><details><summary>Adakah saya terima buku fizikal?</summary><p>Tidak. Ini fail digital, pautan muat turun dihantar selepas pembayaran disahkan.</p></details><details><summary>Bayar bulanan?</summary><p>Tidak. Sekali bayar, fail milik anda.</p></details></div></div></section><section class="fin"><div class="w"><h2>Instrumen lebih mudah dijaga bila anda faham cara ia berfungsi.</h2><p>Isyarat, tekanan, suhu, aliran, aras, injap, gelung kawalan, keselamatan dan kalibrasi dalam satu modul bergambar.</p><div class="pr"><s>RM199</s><b>RM69</b></div><a class="btn" href="#pesan">Tempah Sekarang →</a></div></section><footer>© 2026 · Modul Instrumentasi Industri dari Asas hingga Mahir</footer></div><div class="sticky"><div class="in"><div><small>HARGA ISTIMEWA</small><s>RM199</s><b>RM69</b></div><a class="btn" href="#pesan" style="padding:11px 18px">Tempah Sekarang →</a></div></div>
+<script>
+(function(){
+function rp(n){return 'RM'+Math.round(+n||0).toLocaleString('en-MY')}
+function q(id){return document.getElementById(id)}
+function start(){
+  var S=window.Scalev, f=q('lp-form'); if(!f) return;
+  var live=!!(S&&S.data&&S.checkout&&S.checkout.createOrder), main=null, bump=null, pms=[];
+  if(live){try{var d=S.data.get()||{}, st=d.store||{}, ps=st.products||[];
+    var vv=function(p){var v=(p.variants||[])[0]||{};return {id:v.uniqueId,price:+v.price||0,name:p.name||p.publicName||''}};
+    if(ps[0]) main=vv(ps[0]); if(ps[1]) bump=vv(ps[1]); pms=st.paymentMethodOptions||[];
+  }catch(e){live=false}}
+  var mprice=main?main.price:+f.dataset.price, bprice=bump?bump.price:+f.dataset.bump;
+  if(main){q('lp-mprice').textContent=rp(mprice)}
+  if(live&&!bump){q('lp-bump').style.display='none'}
+  if(bump){q('lp-bprice').textContent=rp(bprice); if(bump.name) q('lp-bname').textContent=bump.name}
+  if(!pms.length){pms=[{display:'FPX Online Banking',value:'_fpx'},{display:'DuitNow QR',value:'_qr'},{display:'Kad Kredit/Debit',value:'_cc'}]}
+  var box=q('lp-pm'); box.innerHTML='';
+  pms.forEach(function(p,i){var l=document.createElement('label');l.className='pmo';
+    l.innerHTML='<input type="radio" name="pm" value="'+String(p.value).replace(/"/g,'&quot;')+'"'+(i?'':' checked')+'>'+(p.logoUrl?'<img alt="" src="'+p.logoUrl+'">':'')+'<span></span>';
+    l.querySelector('span').textContent=p.display||p.value; box.appendChild(l)});
+  var cb=q('lp-bumpcb');
+  function tot(){var t=mprice+(cb.checked?bprice:0);q('lp-total').textContent=rp(t);var bl=q('lp-bline');bl.style.display=cb.checked?'':'none';q('lp-bline-p').textContent=rp(bprice);
+    document.querySelectorAll('[data-total]').forEach(function(e){e.textContent=rp(t)})}
+  cb.addEventListener('change',tot); tot();
+  // countdown 15 menit per kunjungan
+  var key='lpcd_'+location.pathname, t0=+sessionStorage.getItem(key)||Date.now(); sessionStorage.setItem(key,t0);
+  function tick(){var s=Math.max(0,900-Math.floor((Date.now()-t0)/1000)),m=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);
+    document.querySelectorAll('.lp-cdt,#lp-cdt').forEach(function(e){e.textContent=m});document.querySelectorAll('.lp-mm').forEach(function(e){e.textContent=m.slice(0,2)});document.querySelectorAll('.lp-ss').forEach(function(e){e.textContent=m.slice(3)}); if(s>0) setTimeout(tick,1000)}
+  tick();
+  var busy=false;
+  f.addEventListener('submit',function(ev){ev.preventDefault(); if(busy) return; var msg=q('lp-msg'); msg.textContent='';
+    var fd=new FormData(f), name=(fd.get('name')||'').trim(), ph=(fd.get('phone')||'').replace(/\D/g,''), em=(fd.get('email')||'').trim(), pm=fd.get('pm');
+    if(!name||ph.length<8||!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='Lengkapkan nama, nombor WhatsApp dan e-mel yang sah.';return}
+    ph=ph.replace(/^0+/,'').replace(/^60/,'');
+    if(!live){msg.textContent='Ini halaman pratonton. Borang aktif selepas HTML ditampal di Checkout Flow Scalev (HTML Mode).';return}
+    var items=[{type:'product',variantUniqueId:main.id,quantity:1}]; if(cb.checked&&bump) items.push({type:'product',variantUniqueId:bump.id,quantity:1});
+    busy=true; var b=q('lp-submit'); b.disabled=true; b.textContent='Sedang diproses…';
+    S.checkout.createOrder({customer:{name:name,phone:'+60'+ph,email:em},paymentMethod:pm,items:items}).then(function(o){
+      var u=o&&(o.redirectUrl||o.publicOrderUrl); if(u){try{if(window.top!==window){window.top.location.href=u}else{location.href=u}}catch(e){location.href=u}}
+      else{msg.textContent='Pesanan dibuat. Semak WhatsApp/e-mel anda.'}
+    }).catch(function(e){msg.textContent=(e&&e.message)||'Gagal membuat pesanan.';
+      if(e&&e.orderOutcome==='unknown'){msg.textContent+=' Pesanan mungkin sudah direkodkan, semak WhatsApp/e-mel sebelum cuba lagi.';return}
+      busy=false; b.disabled=false; b.textContent='Tempah Sekarang →'});
+  });
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start)}else{start()}
+})();
+</script>
+</body></html>
