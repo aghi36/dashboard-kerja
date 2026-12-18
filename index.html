@@ -305,6 +305,7 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
 .mst{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}.msth{display:flex;align-items:center;gap:10px}.msn{font-weight:var(--fw-semi);min-width:140px}.ml2{color:var(--mut);font-size:var(--fs-sm)}.mss{height:30px;width:auto;font-size:var(--fs-sm);padding:0 8px}.msx{color:var(--mut);font-size:var(--fs-sm);cursor:pointer}.msx:hover{color:var(--bad)}
 #cfgKeuL a{margin-right:10px}
 .pl{display:inline-block;padding:2px 9px;border-radius:20px;font-size:var(--fs-sm);background:var(--card2)}.pl.g{color:var(--acc)}.pl.rd{color:var(--bad)}.pl.m{color:var(--mut)}
+.din{display:inline-flex;gap:6px;align-items:center}
 .skl{display:flex;flex-direction:column;gap:6px;width:100%}.skr{display:flex;align-items:center;gap:8px}.skr input{height:30px;font-size:var(--fs-sm)}.skr .msx{margin-left:4px}
 .dfx{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;justify-content:center;align-items:flex-start;padding:28px 12px}
 .wz{width:min(900px,100%);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.wh{padding:16px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.wh h2{margin:0;font-size:var(--fs-h2);font-weight:var(--fw-semi)}.wh .pj{color:var(--mut);font-size:var(--fs-sm)}
@@ -521,7 +522,7 @@ function dfxOff(){ var e=document.getElementById('dfx'); if(e) e.style.display='
 function dWz(body,last){ var st=DST.map(function(x,i){ return '<div class="'+(i===S.ds?'on':(i<S.ds?'ok':''))+'"><i>'+(i<S.ds?'✓':(i+1))+'</i>'+x+'</div>'; }).join('');
   return '<div class="wz"><div class="wh"><h2>Pendaftaran</h2><span class="pj">PJ '+esc((S.ses&&S.ses.pj)||'')+'</span><span class="sp" style="flex:1"></span><a class="msx" onclick="logout()">Keluar</a></div><div class="wst">'+st+'</div><div class="wc">'+body+'</div>'+
     '<div class="wf"><button class="btn"'+(S.ds?'':' style="visibility:hidden"')+' onclick="dKe(-1)">‹ Kembali</button><button class="btn p" id="dNext" onclick="dKe(1)">'+(last?'Selesai, mulai kerja':'Lanjut ›')+'</button></div></div>'; }
-function dIn(j,ind,ph,w){ S.dI.push([j,ind||'']); var i=S.dI.length-1; return '<input data-k="'+esc(j+'|'+(ind||''))+'" placeholder="+ '+ph+'"'+(w?' style="width:'+w+'px"':'')+' onkeydown="if(event.key===\'Enter\')dAdd('+i+',this.value)">'; }
+function dIn(j,ind,ph,w){ S.dI.push([j,ind||'']); var i=S.dI.length-1; return '<span class="din"><input data-i="'+i+'" data-k="'+esc(j+'|'+(ind||''))+'" placeholder="'+ph+'"'+(w?' style="width:'+w+'px"':'')+' onkeydown="if(event.key===\'Enter\')dAdd('+i+',this.value)"><button class="btn s" onclick="dAdd('+i+',this.previousSibling.value)">+ Tambah</button></span>'; }
 function dChip(j,n,ind){ S.dL.push([j,n,ind||'']); return '<span class="mc">'+esc(n)+' <a title="Hapus" onclick="dDel('+(S.dL.length-1)+')">×</a></span>'; }
 function vDaftar(){ var e=document.getElementById('dfx'); e.style.display='flex'; document.getElementById('side').innerHTML=''; document.getElementById('main').innerHTML='';
   if(peran()){ e.innerHTML='<div class="wz"><div class="wh"><h2>Pendaftaran belum selesai</h2></div><div class="wc" style="min-height:0;padding:18px 24px">Minta PJ masuk dan menyelesaikan pendaftaran dulu.</div><div class="wf"><span></span><button class="btn" onclick="logout()">Keluar</button></div></div>'; return; }
@@ -563,6 +564,8 @@ function dCek(){ var m=S.dm, t;
   if(S.ds===3&&!m.halaman.length) return 'Isi minimal 1 halaman';
   return ''; }
 function dKe(d){ if(d<0){ S.ds=Math.max(0,S.ds-1); return vDaftar(); }
+  var pend=[].filter.call(document.querySelectorAll('#dfx input[data-i]'),function(x){ return x.value.trim(); })[0];
+  if(pend){ var a=S.dI[Number(pend.getAttribute('data-i'))]; return dSave('tambah',a[0],pend.value.trim(),a[1]).then(function(){ dKe(1); }); }
   var er=dCek(); if(er) return toast(er); var b=document.getElementById('dNext'); b.disabled=true;
   if(S.ds===0) return call('saveConfig',{pajak:Number(S.df.pajak)||0,folderPJ:String(S.df.folder||'').trim()}).then(function(c){ S.cfg=c; S.ds=1; vDaftar(); },function(){ b.disabled=false; });
   if(S.ds<3){ S.ds++; return vDaftar(); }
