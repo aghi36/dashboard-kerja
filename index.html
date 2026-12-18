@@ -915,7 +915,7 @@ function vPusat(){ if(S.kb==null){ S.kb=BLN[new Date().getMonth()]; S.ky=new Dat
 function pOn(i){ var a=(S.pOff||[])[i]; if(!a) return; callPJ(a[0],'setSheetOff',a[1],false).then(function(r){ S.pck[a[0]]=r; toast('Sheet dicek lagi'); vPusat(); },function(e){ toast('Gagal: '+(e.message||e)); }); }
 function pAcc(i){ var x=S.pL[i]; if(!x) return; callPJ(x.pj,'accPaksa').then(function(r){ S.pusat=r; delete S.pck[x.pj]; toast(x.pj+' di-ACC'); vPusat(); },function(e){ toast('Gagal: '+(e.message||e)); }); }
 function pKunci(i,v){ var x=S.pL[i]; if(!x) return; callPJ(x.pj,'setKunci',!!v).then(function(r){ S.pusat=r; toast(x.pj+(v?' dikunci':' dibuka')); vPusat(); },function(e){ toast('Gagal: '+(e.message||e)); }); }
-function bisaAdmin(){ var p=peran(); return !p||p==='admin'; }
+function bisaAdmin(){ var p=peran(); return (!p&&!(S.ses&&S.ses.peran==='tim'))||p==='admin'; }
 function waLink(o){ var hp=String(o.hp||'').replace(/[^0-9]/g,''); if(hp.indexOf('0')===0) hp='62'+hp.slice(1); var t='Halo '+(o.nama||'Kak')+', pesanan '+o.id+' senilai '+rp(o.total)+' belum selesai dibayar. Ada yang bisa kami bantu?'; return 'https://wa.me/'+hp+'?text='+encodeURIComponent(t); }
 function vPending(){ var h=topbar('Pending Order','Belum dibayar, 7 hari terakhir','<button class="btn s g" title="Muat ulang" onclick="S.pend=null;S.sk=null;S.pf=1;vPending()">⟳</button>');
   if(!S.pend&&S.sk===0) S.pend={keys:0,orders:[]};
@@ -1183,8 +1183,8 @@ function itemOf(ds,o){
 function pbtn(ds,o){ var cl=o['Diklaim']; if(cl) return '<span class="pill mut" title="Sudah diambil '+esc(cl)+'">🔒 Terkunci</span>'; S.pkl.push(itemOf(ds,o)); return '<button class="btn s p" onclick="event.stopPropagation();pilihB('+(S.pkl.length-1)+')">Pilih</button>'; }
 function pilihB(i){ var it=S.pkl[i]; if(!it) return; tkPilih('',function(tk){ it.toko=tk; toast('Memasukkan…'); call('pilihProduk',it).then(setPK); }); }
 function rsel(key,label,vals){ var q=S.rq; return '<select onchange="S.rq.'+key+'=this.value;S.rq.page=0;drawBank()"><option value="">'+label+'</option>'+vals.map(function(o){ var v=typeof o==='object'?o[0]:o, t=typeof o==='object'?o[1]:o; return '<option value="'+esc(v)+'"'+(String(q[key])===String(v)?' selected':'')+'>'+esc(t)+'</option>'; }).join('')+'</select>'; }
-function peran(){ return (S.ses&&S.ses.peran)||''; }
-function bisaRiset(){ return !peran(); }
+function peran(){ var p=(S.ses&&S.ses.peran)||''; return p==='tim'?'':p; }   /* Tim = seperti PJ, tanpa Admin & Riset */
+function bisaRiset(){ return !peran()&&!(S.ses&&S.ses.peran==='tim'); }
 function bisaMargin(){ var p=peran(); return !p||p==='admin'; }
 function bisaTab(t){ var p=peran(); if(t==='pusat'||t==='plr') return !!(S.ses&&S.ses.role==='pusat'); if(ADMV[t]) return bisaAdmin(); if(p==='admin') return t==='margin'; if(t==='riset') return bisaRiset(); if(t==='margin') return bisaMargin(); return true; }
 function tabAwal(){ return peran()==='admin'?'margin':'progres'; }
