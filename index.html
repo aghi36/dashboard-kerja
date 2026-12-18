@@ -100,7 +100,7 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
 .pr.pk.wa{grid-template-columns:22px minmax(0,1.6fr) repeat(3,minmax(0,.75fr)) 280px}
 .pr .acts{display:flex;gap:6px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
 .pr .full{grid-column:1/-1}
-.pr.dn{opacity:.6}.evh .nm1{color:#22c55e}.evt{cursor:default}
+.pr.dn{opacity:.6}.mnc{font-size:11px;color:var(--acc);margin-left:4px;cursor:pointer}.mnc.kos{color:var(--mut)}.mns{height:24px;font-size:11px;width:auto;margin-left:4px}.evh .nm1{color:#22c55e}.evt{cursor:default}
 .pr .meta .nmw{display:inline}
 @media (max-width:1000px){.pr.pk.wa{grid-template-columns:1fr 1fr}.pr .acts{grid-column:1/-1;justify-content:flex-start}}
   .fxn{font-size:var(--fs-sm);margin-bottom:4px}.fxn a{color:var(--mut)}
@@ -269,8 +269,8 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
   .aq{padding:3px 10px;border-radius:7px;gap:5px}
   .qb{gap:4px}
   .wx .pr>:nth-child(2){left:30px}
-  .wx .pr.pk.pz{grid-template-columns:22px 250px 125px 155px 125px 170px 140px 150px 150px 110px}
-  .wx.wb .pr.pk.pz{grid-template-columns:22px 250px 125px 155px 125px 150px 170px 140px 150px 150px 110px}
+  .wx .pr.pk.pz{grid-template-columns:22px 250px 125px 155px 125px 120px 170px 140px 150px 150px 110px}
+  .wx.wb .pr.pk.pz{grid-template-columns:22px 250px 125px 155px 125px 150px 120px 170px 140px 150px 150px 110px}
   .wx.ws .pr.pk.pz{grid-template-columns:22px 260px 100px 100px 100px 140px 170px 115px 120px 140px 170px 120px 200px 240px}
   .fxt{display:flex;align-items:center;gap:8px;margin:0 0 8px}.fxt select{width:auto;min-width:180px}
   #tkModal label{display:block;margin:10px 0 4px;font-size:var(--fs-sm);color:var(--mut)}
@@ -467,9 +467,14 @@ function rpn(v){ return v?Math.round(v).toLocaleString('id-ID'):'0'; }
 
 /* Daftar BM, Toko, WL, Pixel, Halaman (diatur di Pengaturan) */
 function MS(){ return (S.sik&&S.sik.master)||{bm:[],toko:[],wl:[],pixel:[],halaman:[]}; }
+function ncPendek(n){ return String(n||'').split(/,| &/)[0].trim(); }
+function ncList(m){ var L=(m.klaster||[]).map(function(k){ return k.k; }); (m.niche||[]).forEach(function(x){ if(L.indexOf(x.nama)<0) L.push(x.nama); }); return L; }
+function ncOf(nama,m){ var n=' '+String(nama||'').toLowerCase()+' ', b='', bs=0; (m.klaster||[]).forEach(function(x){ var sc=0; x.kw.forEach(function(w){ if(n.indexOf(w)>=0) sc++; }); if(sc>bs){ bs=sc; b=x.k; } }); return b; }
+function ncAuto(){ var m=MS(); if(S._na||!S.sik||ro()||!m.pixel.some(function(p){ return !p.niche; })) return; S._na=1; call('nicheAuto').then(function(r){ if(S.sik&&r&&r.master){ S.sik.master=r.master; if(r.isi&&S.tab==='progres') vProg(); } }); }
 function msNm(x){ return x.nama; }
 function msChip(j,x,ind){ S.msL.push([j,x.nama,ind||'']); var i=S.msL.length-1, k=j+'|'+x.nama+'|'+(ind||''), q=S.msq===k;
-  return '<span class="mc'+(q?' q':'')+'">'+esc(x.nama)+(q?' <a onclick="msDel('+i+')">Hapus</a> <a onclick="S.msq=null;msRender()">Batal</a>':' <a title="Hapus" onclick="msQ('+i+')">×</a>')+'</span>'; }
+  var nc=j!=='pixel'?'':S.mnq===k?' <select class="mns" onchange="msNc('+i+',this.value)"><option value="">Niche…</option>'+ncList(MS()).map(function(n){ return '<option'+(n===x.niche?' selected':'')+' value="'+esc(n)+'">'+esc(ncPendek(n))+'</option>'; }).join('')+'</select>':' <a class="mnc'+(x.niche?'':' kos')+'" title="'+esc(x.niche||'Atur niche')+'" onclick="S.mnq=\''+esc(k)+'\';msRender()">'+esc(x.niche?ncPendek(x.niche):'niche?')+'</a>';
+  return '<span class="mc'+(q?' q':'')+'">'+esc(x.nama)+nc+(q?' <a onclick="msDel('+i+')">Hapus</a> <a onclick="S.msq=null;msRender()">Batal</a>':' <a title="Hapus" onclick="msQ('+i+')">×</a>')+'</span>'; }
 function msQ(i){ var a=S.msL[i]; S.msq=a.join('|'); msRender(); }
 function msIn(j,ind,ph){ S.msI.push([j,ind||'']); var i=S.msI.length-1; return '<span class="din"><input data-ms="'+i+'" placeholder="+ '+ph+'" onkeydown="if(event.key===\'Enter\')msAdd('+i+',this.value)"><button class="btn s" onclick="msAdd('+i+',this.previousSibling.value)">+ Tambah</button></span>'; }
 function msPending(){ var L=[]; document.querySelectorAll('#cfgMsBm input[data-ms],#cfgMsHl input[data-ms]').forEach(function(e){ var a=S.msI&&S.msI[+e.getAttribute('data-ms')], v=e.value.trim(); if(a&&v) L.push([a[0],v,a[1]]); }); return L; }
@@ -497,6 +502,7 @@ function msRender(){ var ids=['cfgMsBm','cfgMsHl']; if(!document.getElementById(
 function msSheet(i,v){ var a=S.msL[i]; if(!a) return; msSave('sheet','toko',a[1],a[2],v).then(function(){ toast('Sheet toko disimpan'); }); }
 function msSave(a,j,n,ind,sh){ return call('saveMaster',a,j,n,ind,sh||'').then(function(m){ if(S.sik){ S.sik.master=m; try{ localStorage.setItem(sikKey(),JSON.stringify(S.sik)); }catch(e){} } S.msq=null; msRender(); return m; }); }
 function msAdd(i,v){ var a=S.msI[i]; v=String(v||'').trim(); if(!v||!a) return; msSave('tambah',a[0],v,a[1]).then(function(){ toast('Ditambahkan'); loadSik(0,1); }); }
+function msNc(i,v){ var a=S.msL[i]; if(!a) return; S.mnq=null; call('setNiche',a[1],a[2],v,true).then(function(m){ if(S.sik){ S.sik.master=m; try{ localStorage.setItem(sikKey(),JSON.stringify(S.sik)); }catch(e){} } msRender(); toast('Niche disimpan'); }); }
 function msDel(i){ var a=S.msL[i]; if(!a) return; msSave('hapus',a[0],a[1],a[2]).then(function(){ toast('Dihapus'); loadSik(0,1); }); }
 function msAddBM(){ var b=document.getElementById('msBm').value.trim(), t=document.getElementById('msTk').value.trim(), sh=document.getElementById('msSh').value; if(!b||!t) return toast('Isi BM dan Toko');
   msSave('tambah','bm',b,'').then(function(){ return msSave('tambah','toko',t,b,sh); }).then(function(){ toast('BM & toko ditambahkan'); loadSik(0,1).then(msRender); }); }
@@ -613,7 +619,8 @@ function impRender(){ var e=document.getElementById('cfgImp'); if(!e) return; S.
     '<textarea class="ipt" placeholder="Tempel baris dari sheet di sini" oninput="S.imp.txt=this.value;S.imp.res=null;impBtn()">'+esc(I.txt)+'</textarea>'+
     '<div class="row" style="gap:8px;align-items:center"><button class="btn" id="impCek" onclick="impJalan(1)">Cek</button><button class="btn p" id="impGo" onclick="impJalan(0)">Impor</button><span class="meta" id="impInfo"></span></div>';
   if(r){ h+='<div class="ipw"><table class="ipr" style="width:100%"><tr><td class="meta">#</td><td class="meta">Hasil</td>'+C.map(function(c){ return '<td class="meta">'+esc(c)+'</td>'; }).join('')+'</tr>'+
-    R.slice(0,300).map(function(x,i){ var er=r.hasil[i]; return '<tr><td class="meta">'+(i+1)+'</td><td class="'+(er?'e':'o')+'">'+(er?esc(er):'✓')+'</td>'+C.map(function(c,k){ return '<td>'+esc(x[k]||'')+'</td>'; }).join('')+'</tr>'; }).join('')+'</table></div>'; }
+    (function(){ var ix=R.map(function(x,i){ return i; }), er=ix.filter(function(i){ return r.hasil[i]; }), ok=ix.filter(function(i){ return !r.hasil[i]; }), sh=er.concat(ok.slice(0,Math.max(0,300-er.length)));
+      return sh.map(function(i){ var x=R[i], e=r.hasil[i]; return '<tr><td class="meta">'+(i+1)+'</td><td class="'+(e?'e':'o')+'">'+(e?esc(e):'✓')+'</td>'+C.map(function(c,k){ return '<td>'+esc(x[k]||'')+'</td>'; }).join('')+'</tr>'; }).join('')+(sh.length<R.length?'<tr><td></td><td class="meta" colspan="'+(C.length+1)+'">… '+(R.length-sh.length)+' baris benar lainnya tidak ditampilkan, tetap ikut diimpor</td></tr>':''); })()+'</table></div>'; }
   e.innerHTML=h; impBtn(); }
 function impBtn(){ var I=S.imp, n=impRows().length, g=document.getElementById('impGo'), c=document.getElementById('impCek'), t=document.getElementById('impInfo'); if(!g) return;
   c.disabled=!n; g.disabled=!(I.res&&I.res.ok); g.textContent=I.res&&I.res.ok?'Impor '+I.res.ok+' produk':'Impor';
@@ -1175,7 +1182,7 @@ function setRk(k){ S.rk=k; S.op=null; ['fmt','kl','cek','arah','kat','pasar'].fo
 function ckBox(p){ return '<label class="ck"><input type="checkbox" '+(S.ck[p.ID]?'checked':'')+' onchange="ckOne(\''+esc(p.ID)+'\',this.checked)"></label>'; }
 function progItems(){ return S.pipe.map(function(p,i){return {p:p,i:i,n:nDone(p)};}).filter(function(x){ return !isMeta(x.p) && qOk(nameOf(x.p)+' '+x.p.ID); })
     .sort(function(a,b){ return b.n-a.n; }); }
-function vProg(){
+function vProg(){ ncAuto();
   var items=progItems(), tabs=null, bt=false;
   if(S.sik&&S.sik.master){ var tn=MS().toko.map(msNm), cnt={}; items.forEach(function(x){ var t=tpOf(x.p)||TBL; cnt[t]=(cnt[t]||0)+1; }); if(cnt[TBL]) tn.push(TBL);
     if(tn.indexOf(S.ptk)<0) S.ptk=tn.filter(function(t){ return cnt[t]; })[0]||tn[0];
@@ -1188,7 +1195,7 @@ function vProg(){
   if(!S.sik||S.sikC||!S.sik.master) loadSik(0,S.sik&&!S.sik.master?1:0);
   if(!items.length) h+='<div class="empty">Belum ada produk'+(tabs?' di toko ini':'')+'. Pilih dari tab Riset.</div>';
   else {
-    h+=bulkBar(items)+'<div class="wx'+(bt?' wb':'')+'"><div class="pr h pk pz"><span></span><span>Nama produk</span><span>Produk</span><span>LP</span><span>Konten</span>'+(bt?'<span>Toko</span>':'')+'<span>Pixel</span><span>WL</span><span>Halaman</span><span>Upsell</span><span></span></div>';
+    h+=bulkBar(items)+'<div class="wx'+(bt?' wb':'')+'"><div class="pr h pk pz"><span></span><span>Nama produk</span><span>Produk</span><span>LP</span><span>Konten</span>'+(bt?'<span>Toko</span>':'')+'<span>Niche</span><span>Pixel</span><span>WL</span><span>Halaman</span><span>Upsell</span><span></span></div>';
     var lim=S.all?items.length:30;
     items.slice(0,lim).forEach(function(x){
       var p=x.p, pr=num(p['Harga jual']), op=S.open===p.ID;
@@ -1283,16 +1290,25 @@ function tpOf(p){ if(!S.sik) return ''; var t='';
 function setTP(id,v){ if(ro()) return; toast('Menyimpan toko…'); call('setTokoProd',id,v).then(function(m){ S.sik.tokoProd=m; var o=ksOf(id); o.wl=''; ksPut(id,o); vProg(); toast('Masuk '+(v||TBL)); }); }
 function ksOf(id){ if(!S.ks){ try{ S.ks=JSON.parse(lsGet(ksKey())||'{}')||{}; }catch(e){ S.ks={}; } } return S.ks[id]||{}; }
 function ksPut(id,o){ ksOf(id); S.ks[id]=o; lsSet(ksKey(),JSON.stringify(S.ks)); }
-function ksSet(id,k,v){ if(k==='tk') return setTP(id,v); var o=ksOf(id); o[k]=v; ksPut(id,o); vProg(); }
+function ksSet(id,k,v){ if(k==='tk') return setTP(id,v); var o=ksOf(id); o[k]=v; ksPut(id,o); vProg(); if(k==='px'&&v) ncBelajar(id,v); }
+function ncBelajar(id,v){ var m=MS(), p=S.pipe.filter(function(x){ return x.ID===id; })[0], tk=p?tpOf(p):'', t=m.toko.filter(function(x){ return x.nama===tk; })[0], o=ksOf(id), nc=o.nc||(p?ncOf(nameOf(p),m):''), px=m.pixel.filter(function(x){ return x.nama===v&&(!t||x.induk===t.induk); })[0];
+  if(!nc||!px||px.niche) return; px.niche=nc; call('setNiche',px.nama,px.induk,nc,false).then(function(r){ if(S.sik) S.sik.master=r; }); }
 function ksUp(id,i,v){ var o=ksOf(id); o.up=v; ksPut(id,o); var b=document.getElementById('ksb'+i); if(b) b.disabled=!ksOk(S.pipe[i]); }
 function ksOk(p){ var o=ksOf(p.ID); return !!(S.sik&&tpOf(p)&&o.px&&o.wl&&o.hl); }
 function upBuka(id){ S.upO=S.upO||{}; S.upO[id]=1; vProg(); setTimeout(function(){ var e=document.querySelector('input.up[data-id="'+id+'"]'); if(e) e.focus(); },0); }
 function ksSel(id,k,opts,v,dis){ return '<select'+(dis?' disabled':'')+' onchange="ksSet(\''+esc(id)+'\',\''+k+'\',this.value)"><option value="">Pilih…</option>'+opts.map(function(o){ return '<option'+(o===v?' selected':'')+' value="'+esc(o)+'">'+esc(o)+'</option>'; }).join('')+'</select>'; }
-function pxBM(m,tk,v){ var t=m.toko.filter(function(x){ return x.nama===tk; })[0], L=t?m.pixel.filter(function(p){ return p.induk===t.induk; }):[]; L=(L.length?L:m.pixel).map(msNm); if(v&&L.indexOf(v)<0) L.unshift(v); return L; }
-function setCells(p,i,bt){ var L=(bt?['Toko']:[]).concat(['Pixel','WL','Halaman','Upsell']);
+function ncSel(id,v,dis){ if(S.ncAdd===id) return '<span class="din"><input id="ncIn" placeholder="Niche baru" onkeydown="if(event.key===\'Enter\')ncTambah(\''+esc(id)+'\',this.value);if(event.key===\'Escape\'){S.ncAdd=null;vProg();}"><button class="btn s p" onclick="ncTambah(\''+esc(id)+'\',document.getElementById(\'ncIn\').value)">OK</button></span>';
+  return '<select'+(dis?' disabled':'')+' title="'+esc(v)+'" onchange="ncSet(\''+esc(id)+'\',this.value)"><option value="">Pilih…</option>'+ncList(MS()).map(function(n){ return '<option'+(n===v?' selected':'')+' value="'+esc(n)+'" title="'+esc(n)+'">'+esc(ncPendek(n))+'</option>'; }).join('')+'<option value="__add">+ Tambah niche</option></select>'; }
+function ncSet(id,v){ if(v==='__add'){ S.ncAdd=id; vProg(); setTimeout(function(){ var e=document.getElementById('ncIn'); if(e) e.focus(); },0); return; } var o=ksOf(id); o.nc=v; ksPut(id,o); vProg(); }
+function ncTambah(id,v){ v=String(v||'').trim(); if(!v) return; call('tambahNiche',v).then(function(m){ if(S.sik) S.sik.master=m; S.ncAdd=null; var o=ksOf(id); o.nc=v; ksPut(id,o); vProg(); toast('Niche ditambahkan'); }); }
+function pxSel(id,m,tk,v,nc,dis){ var L=pxBM(m,tk,'',1), a=nc?L.filter(function(p){ return p.niche===nc; }):[], b=L.filter(function(p){ return a.indexOf(p)<0; }), op=function(p){ return '<option'+(p.nama===v?' selected':'')+' value="'+esc(p.nama)+'">'+esc(p.nama)+'</option>'; };
+  var h='<select'+(dis?' disabled':'')+' onchange="ksSet(\''+esc(id)+'\',\'px\',this.value)"><option value="">Pilih…</option>'+(v&&!L.some(function(p){ return p.nama===v; })?'<option selected value="'+esc(v)+'">'+esc(v)+'</option>':'')+a.map(op).join('');
+  if(a.length&&b.length) h+='<option disabled>── lainnya ──</option>'; return h+b.map(op).join('')+'</select>'; }
+function pxBM(m,tk,v,obj){ if(obj){ var t0=m.toko.filter(function(x){ return x.nama===tk; })[0], L0=t0?m.pixel.filter(function(p){ return p.induk===t0.induk; }):[]; return L0.length?L0:m.pixel; } var t=m.toko.filter(function(x){ return x.nama===tk; })[0], L=t?m.pixel.filter(function(p){ return p.induk===t.induk; }):[]; L=(L.length?L:m.pixel).map(msNm); if(v&&L.indexOf(v)<0) L.unshift(v); return L; }
+function setCells(p,i,bt){ var L=(bt?['Toko']:[]).concat(['Niche','Pixel','WL','Halaman','Upsell']);
   if(isFX(p)||!S.sik) return L.map(function(l){ return '<div><span class="ml">'+l+'</span><span class="meta">'+(S.sik?'—':'…')+'</span></div>'; }).join('');
-  var m=MS(), o=ksOf(p.ID), id=p.ID, dis=ro(), tk=tpOf(p);
-  var c=[ksSel(id,'px',pxBM(m,tk,o.px),o.px,dis), ksSel(id,'wl',m.wl.filter(function(x){return x.induk===tk;}).map(msNm),o.wl,dis||!tk), ksSel(id,'hl',m.halaman.map(msNm),o.hl,dis),
+  var m=MS(), o=ksOf(p.ID), id=p.ID, dis=ro(), tk=tpOf(p), nc=o.nc||ncOf(nameOf(p),m);
+  var c=[ncSel(id,nc,dis), pxSel(id,m,tk,o.px,nc,dis), ksSel(id,'wl',m.wl.filter(function(x){return x.induk===tk;}).map(msNm),o.wl,dis||!tk), ksSel(id,'hl',m.halaman.map(msNm),o.hl,dis),
     (o.up||(S.upO&&S.upO[id])?'<input class="up" data-id="'+esc(id)+'"'+(dis?' disabled':'')+' value="'+esc(o.up||'')+'" oninput="ksUp(\''+esc(id)+'\','+i+',this.value)">':(dis?'<span class="meta">—</span>':'<button class="upb" onclick="upBuka(\''+esc(id)+'\')">+ Upsell</button>'))];
   if(bt) c.unshift(ksSel(id,'tk',m.toko.map(msNm),tk,dis));
   return c.map(function(x,j){ return '<div><span class="ml">'+L[j]+'</span>'+x+'</div>'; }).join(''); }
