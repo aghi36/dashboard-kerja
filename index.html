@@ -100,7 +100,7 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
 .pr.pk.wa{grid-template-columns:22px minmax(0,1.6fr) repeat(3,minmax(0,.75fr)) 280px}
 .pr .acts{display:flex;gap:6px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
 .pr .full{grid-column:1/-1}
-.pr.dn{opacity:.6}
+.pr.dn{opacity:.6}.evh .nm1{color:#22c55e}.evt{cursor:default}
 .pr .meta .nmw{display:inline}
 @media (max-width:1000px){.pr.pk.wa{grid-template-columns:1fr 1fr}.pr .acts{grid-column:1/-1;justify-content:flex-start}}
   .fxn{font-size:var(--fs-sm);margin-bottom:4px}.fxn a{color:var(--mut)}
@@ -437,6 +437,7 @@ function nmEdit(e){ var w=nmW(e), n=w.getAttribute('data-n'), f=w.querySelector(
   f.innerHTML='<input maxlength="60" value="'+esc(pendek(n))+'" onkeydown="if(event.key===\'Enter\')nmSave(this)"><button class="btn p s" onclick="nmSave(this)">Simpan</button> <a onclick="render()">Batal</a>'; var i=f.querySelector('input'); i.focus(); i.select(); }
 function nmSave(e){ var w=nmW(e), n=w.getAttribute('data-n'), v=w.querySelector('.nmf input').value.trim(); if(v===autoPendek(n)) v='';
   call('setAlias',n,v).then(function(m){ S.alias=m||{}; try{ var k=initKey(), c=JSON.parse(localStorage.getItem(k)||'null'); if(c){ c.alias=S.alias; lsSet(k,JSON.stringify(c)); } }catch(x){} render(); toast('Nama pendek tersimpan'); }); }
+function fxDone(){ var m={}, L=FXB.reduce(function(o,b){ o[b[0]]=b[1]; return o; },{}); S.pipe.forEach(function(p){ if(isFX(p)&&p['Status Meta']==='Formasi'){ var f=fxOf(p)||{}; m[String(p['Nama produk']).trim().toLowerCase()]=(f.b||[]).map(function(k){ return L[k]||k; }); } }); return m; }
 function dpb(t,x,m){ return !!(m||fxMap())[t.tab+'|'+String(x.nama).trim().toLowerCase()]; }
 var FXB=[['produk','Produk'],['lp','LP'],['konten','Konten'],['harga','Harga / Penawaran']];
 function tglSec(sec){ var m=String(sec||'').match(/TGL\s*(\d{1,2})/i); if(!m) return null; var n=new Date(), d=new Date(n.getFullYear(),n.getMonth(),Number(m[1])); if(d>n) d.setMonth(d.getMonth()-1); return d; }
@@ -643,7 +644,7 @@ function scDo(aksi,keys){ keys=keys||scSel(); if(!keys.length) return; var list=
   S.scq=0; S.hq=null; S.offq=null; toast(aksi==='m'?'Memindahkan…':'Menyimpan…');
   call('aksiSiklus',tab,list,aksi).then(function(r){ sikApply(r); S.sc={}; if(aksi==='m') loadSik(0,1); render(); toast(aksi==='selesai'?list.length+' produk pindah ke Evaluasi':aksi==='m'?list.length+' produk ke Produk Off':list.length+' produk Lanjut'); }); }
 function srow(key,cls,name,meta,cols,act,extra){ S.sc=S.sc||{}; var on=S.sc[key];
-  return '<div class="pr pk '+(cls==='pz'?'':'wa ')+(cls||'')+(on?' on':'')+'"><label class="ck"><input type="checkbox" '+(on?'checked':'')+(ro()||cls==='dn'?' disabled':'')+' onchange="scOne(\''+esc(key)+'\',this.checked)"></label><div><div class="nm">'+nmx(name)+'</div><div class="meta">'+meta+'</div></div>'+
+  return '<div class="pr pk '+(cls==='pz'?'':'wa ')+(cls||'')+(on?' on':'')+'"><label class="ck"><input type="checkbox" '+(on?'checked':'')+(ro()||/\b(dn|evk)\b/.test(cls||'')?' disabled':'')+' onchange="scOne(\''+esc(key)+'\',this.checked)"></label><div><div class="nm">'+nmx(name)+'</div><div class="meta">'+meta+'</div></div>'+
     cols.map(function(c){ return '<div><span class="ml">'+c[0]+'</span>'+c[1]+'</div>'; }).join('')+'<div class="acts">'+act+'</div>'+(extra?'<div class="full">'+extra+'</div>':'')+'</div>'; }
 function sheadZ(L){ return '<div class="pr h pk pz"><span></span><span>Nama produk</span>'+L.map(function(x){ return '<span>'+x+'</span>'; }).join('')+'<span></span></div>'; }
 function shead(a,b,c){ return '<div class="pr h pk wa"><span></span><span>Nama produk</span><span>'+a+'</span><span>'+b+'</span><span>'+c+'</span><span></span></div>'; }
@@ -709,11 +710,12 @@ function vEval(){ var F=S.sik.formasi, fm=fxMap(), t=F[Math.min(S.tk||0,F.length
   if(!blm.length) h+='<div class="empty">✓ Semua produk '+esc(t.toko)+' sudah dinilai hari ini.</div>';
   blm.concat(sdh).forEach(function(e){ var x=e.x, key=t.tab+'|'+x.row, f=finWL(x.wl,t.toko), o=omz(x.nama), w=wlS[String(x.wl||'').trim().toLowerCase()]||{n:1,ok:o.kemarin};
     var ro2=f.fin?w.ok/f.fin:0, rc=!f.fin?'':ro2>=1.5?'cg':ro2>=1?'cy':'cr';
-    var lab=e.l?' · <span class="lbx lv" title="'+esc(e.l.oleh+' · '+e.l.jam)+'">Lanjut · '+(e.d?'hari ini':esc(e.l.tgl.slice(8)+'/'+e.l.tgl.slice(5,7)))+'</span>':'';
-    var act=e.d?(bisa?'<button class="btn s g" onclick="batalEv('+e.d.i+')">Batalkan</button>':''):!bisa?'':S.offq===key?'<span class="kbq">Pindah ke Produk Off?</span> <button class="btn s d" onclick="warna(\''+esc(key)+'\',\'m\')">Ya</button><button class="btn s g" onclick="S.offq=null;render()">Batal</button>':
+    var lab=e.l&&!e.d?' · <span class="lbx lv" title="'+esc(e.l.oleh+' · '+e.l.jam)+'">Lanjut · '+esc(e.l.tgl.slice(8)+'/'+e.l.tgl.slice(5,7))+'</span>':'';
+    if(x.warna==='p'){ var fd=fxDone()[String(x.nama).trim().toLowerCase()]; lab+=' · <span class="lbx fx"'+(fd&&fd.length?' title="Diganti: '+esc(fd.join(', '))+'"':'')+'>Diperbaiki</span>'; }
+    var act=e.d?'<span class="lbx lv evt" title="'+esc(e.d.oleh+' · '+e.d.jam)+'">✓ Lanjut</span>'+(bisa&&peran()!=='adv'?' <a class="msx" onclick="batalEv('+e.d.i+')">Ubah</a>':''):!bisa?'':S.offq===key?'<span class="kbq">Pindah ke Produk Off?</span> <button class="btn s d" onclick="warna(\''+esc(key)+'\',\'m\')">Ya</button><button class="btn s g" onclick="S.offq=null;render()">Batal</button>':
       S.kq===key?'':'<span class="evb"><button onclick="warna(\''+esc(key)+'\',\'h\')">Lanjut</button><button onclick="S.kq=\''+esc(key)+'\';S.offq=null;render()">Perbaiki</button><button onclick="S.offq=\''+esc(key)+'\';S.kq=null;render()">Off</button></span>';
     var ik=f.fin?'<span'+(w.n>1?' title="Iklan WL '+esc(x.wl)+' ('+w.n+' produk)"':'')+'>'+rs(f.fin)+'</span>'+(f.sem?' <span class="lbx" title="Final kemarin belum diisi, dihitung dari iklan terakhir kemarin">sementara</span>':''):'<span class="meta" title="Final iklan kemarin belum diisi di Iklan Harian">belum diisi</span>';
-    h+=srow(key,e.d?'dn':'',x.nama,esc(x.wl||'—')+lab,[['Iklan kemarin',ik],['Omzet kemarin',rs(o.kemarin)],['ROAS kemarin','<b class="'+rc+'"'+(w.n>1?' title="ROAS WL '+esc(x.wl)+'"':'')+'>'+roas(w.ok,f.fin)+'</b>']],act,S.kq===key&&!e.d?fxPanel(key):''); });
+    h+=srow(key,(e.d?'evk ':'')+(e.d||x.warna==='h'?'evh':''),x.nama,esc(x.wl||'—')+lab,[['Iklan kemarin',ik],['Omzet kemarin',rs(o.kemarin)],['ROAS kemarin','<b class="'+rc+'"'+(w.n>1?' title="ROAS WL '+esc(x.wl)+'"':'')+'>'+roas(w.ok,f.fin)+'</b>']],act,S.kq===key&&!e.d?fxPanel(key):''); });
   h+='</div>';
   var EH=(S.sik.evalHari||[]).filter(function(e){return e.tgl===S.sik.today&&e.tab===t.tab&&(e.ke==='k'||e.ke==='m');}).reverse(), KE={k:'Perbaiki → Produksi',m:'Off → Produk Off'};
   if(EH.length) h+='<h2 class="shd">Dipindah hari ini</h2><div class="card sk"><table class="stb">'+EH.map(function(e){ return '<tr><td>'+nmx(e.nama)+'</td><td class="meta">'+esc(KE[e.ke])+'</td><td class="meta">'+esc(e.oleh)+' · '+esc(e.jam)+'</td><td class="r">'+(bisa&&(e.ke!=='m'||S.sik.store)?'<button class="btn s g" onclick="batalEv('+e.i+')">Batalkan</button>':'')+'</td></tr>'; }).join('')+'</table></div>';
@@ -1243,7 +1245,7 @@ function lpLinks(v){ var u=String(v||'').trim(), m=u.match(/\/lp\/([^\/\s?#]+)\/
   return {v:u,h:h,n:'LP-'+m[1]+(m[2]?'-'+m[2]:'')+'.html'}; }
 function todo(p){ return QK.filter(function(q){ return (isFX(p)?!p[q[0]]:(q[0]==='Link LP'?!lpLinks(p[q[0]]):!p[q[0]])) && !qst(p[q[1]]); }); }
 function selesaiFX(i){ var p=S.pipe[i]; if(ro()) return toast('Sheet siklus iklan masih baca saja'); toast('Menulis ke Formasi…');
-  call('selesaiPerbaikan',p.ID).then(function(r){ S.pipe=r.pipeline; if(S.sik){ var om=S.sik.omzet; S.sik.formasi=r.formasi; S.sik.omzet=om; S.sik.evalHari=r.evalHari; } render(); toast('Kembali ke Setting'); }); }
+  call('selesaiPerbaikan',p.ID).then(function(r){ S.pipe=r.pipeline; if(S.sik){ var om=S.sik.omzet; S.sik.formasi=r.formasi; S.sik.omzet=om; S.sik.evalHari=r.evalHari; } render(); toast((fxOf(p)||{}).t?'Kembali ke Setting (toko baru)':'Kembali ke Evaluasi'); }); }
 function proses(i){ var p=S.pipe[i]; if(!todo(p).length) return; S.busy='q'+i; vProg();
   call('antre',[p.ID],{proses:true}).then(function(r){ S.pipe=r; S.busy=null; render(); toast('Masuk antrean Claude: '+nameOf(p).slice(0,40)); },function(){ S.busy=null; vProg(); }); }
 /* aksi massal (centang) */
