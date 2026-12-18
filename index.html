@@ -371,7 +371,7 @@ if(typeof google==='undefined'||!google.script){ window.google={script:{}}; Obje
 function call(fn){ var a=[].slice.call(arguments,1); return new Promise(function(res,rej){ google.script.run.withSuccessHandler(res).withFailureHandler(function(e){ var m=e.message||String(e); if(/SESI_HABIS/.test(m)){ logout(); toast('Sesi habis, silakan masuk lagi'); } else toast('Gagal: '+m); rej(e); }).api(S.tok,fn,a,S.view||''); }); }
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
-function showLogin(){ document.getElementById('login').style.display='flex'; document.getElementById('side').innerHTML=''; M(''); setTimeout(function(){ document.getElementById('lgKode').focus(); },50); }
+function showLogin(){ dfxOff(); document.getElementById('login').style.display='flex'; document.getElementById('side').innerHTML=''; M(''); setTimeout(function(){ document.getElementById('lgKode').focus(); },50); }
 function doLogin(){
   var k=document.getElementById('lgKode').value.trim(), b=document.getElementById('lgBtn'), er=document.getElementById('lgErr');
   if(!k){ er.textContent='Isi kode akses.'; return; }
@@ -382,7 +382,7 @@ function doLogin(){
     document.getElementById('login').style.display='none'; init(); })
   .withFailureHandler(function(e){ b.disabled=false; b.textContent='Masuk'; er.textContent=(e.message||String(e)).replace(/^Error:\s*/,''); }).login(k);
 }
-function logout(){ S.tok=null; S.ses=null; S.view=''; lsSet('dk-tok',null); lsSet('dk-ses',null); lsSet('dk-view',null); try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('dk-init|')===0||k.indexOf('dk-rs|')===0||k.indexOf('dk-sik|')===0) localStorage.removeItem(k); }); }catch(e){} showLogin(); }
+function logout(){ S.tok=null; S.ses=null; S.acc=null; S._aL=0; S.view=''; lsSet('dk-tok',null); lsSet('dk-ses',null); lsSet('dk-view',null); try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('dk-init|')===0||k.indexOf('dk-rs|')===0||k.indexOf('dk-sik|')===0) localStorage.removeItem(k); }); }catch(e){} showLogin(); }
 function pilihPJ(v){ S.view=v; lsSet('dk-view',v); S.tab='progres'; init(); }
 function toast(t){ var e=document.getElementById('toast'); e.textContent=t; e.style.display='block'; clearTimeout(e._t); e._t=setTimeout(function(){e.style.display='none';},2800); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -514,7 +514,7 @@ function vAcc(){ var e=document.getElementById('dfx'); e.style.display='flex'; d
   if(S.cfg.kunci){ e.innerHTML=head('Akses dibatasi','Hubungi Pusat.'); return; }
   if(peran()){ e.innerHTML=head('Menunggu ACC','Minta PJ melengkapi sheet keuangan dulu.'); return; }
   if(!S.keuL&&!S._kL){ S._kL=1; call('getKeuList').then(function(l){ S.keuL=l||[]; S._kL=0; if(needAcc()) vAcc(); },function(){ S._kL=0; }); }
-  if(!S.acc&&!S._aL){ S._aL=1; call('cekAcc').then(function(r){ S._aL=0; S.acc=r.cek; S.cfg=r.config; if(!needAcc()){ toast('ACC otomatis, selamat bekerja'); lsSet(initKey(),null); init(); } else vAcc(); },function(){ S._aL=0; }); }
+  if(!S.acc&&!S._aL){ S._aL=1; call('cekAcc').then(function(r){ S._aL=0; if(!S.tok) return; S.acc=r.cek; S.cfg=r.config; if(!needAcc()){ toast('ACC otomatis, selamat bekerja'); lsSet(initKey(),null); init(); } else vAcc(); },function(){ S._aL=0; }); }
   var tb=S.acc?'<table class="ipr" style="width:100%">'+S.acc.map(function(x){ return '<tr><td><b>'+esc(x.unit)+'</b></td><td class="'+(x.ok?'o':'e')+'">'+(x.ok?(x.off?'Off':'✓'):'✗ '+esc(x.msg))+'</td></tr>'; }).join('')+'</table>':'<div class="meta" style="padding:8px 0">Memeriksa sheet…</div>';
   e.innerHTML=head('Menunggu ACC','<div class="ipw" style="max-height:none;margin:4px 0 16px">'+tb+'</div><div class="cr" style="border:0"><span class="cl">Sheet keuangan</span><div class="cv" style="flex:1">'+skEd()+'</div></div>',
     '<span></span><button class="btn p"'+(S._aL?' disabled':'')+' onclick="S.acc=null;vAcc()">Cek ulang</button>'); }
