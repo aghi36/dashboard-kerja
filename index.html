@@ -634,8 +634,24 @@ function kirimF(tab){ var it=S.ren.filter(function(r){return r.tab===tab;}); if(
   toast('Menulis ke sheet…'); call('kirimFormasi',tab,it).then(function(r){ S.sik.formasi=r.formasi; S.ren=S.ren.filter(function(x){return x.tab!==tab;}); render(); toast('Formasi baru tertulis di '+tab); }); }
 
 /* ---------- menu Admin ---------- */
-var ADM=[['cashflow','Cashflow'],['data','Data'],['petty','Petty Cash'],['pending','Pending Order'],['tarik','Withdraw MY']];
-var ADMV={cashflow:function(){vKeu('cf');},data:function(){vKeu('db');},petty:function(){vKeu('pc');},pending:function(){vPending();},tarik:function(){vTarik();}};
+var ADM=[['lr','Laba Rugi & Neraca']];
+var ADMV={lr:function(){vLR();}};
+/* Laba Rugi & Neraca: gabungan semua sheet unit PJ, hanya dibaca (admin mengisi di sheet) */
+function rj(v){ v=Number(v)||0; return (v<0?'-':'')+'Rp'+rs(Math.abs(v)); }
+function vLR(){ S.lr=S.lr||{}; if(S.kb==null){ S.kb=BLN[new Date().getMonth()]; S.ky=new Date().getFullYear(); }
+  var k=S.kb+'|'+S.ky, d=S.lr[k];
+  var right='<select style="width:auto" onchange="S.kb=this.value;vLR()">'+BLN.map(function(b){ return '<option'+(b===S.kb?' selected':'')+'>'+b+'</option>'; }).join('')+'</select><input type="number" style="width:90px" value="'+S.ky+'" onchange="S.ky=Number(this.value);vLR()"><button class="btn s g" title="Muat ulang" onclick="S.lr={};vLR()">⟳</button>';
+  var h=topbar('Laba Rugi &amp; Neraca',d?(d.units.length?'Gabungan '+esc(d.units.join(', '))+' · ':'')+esc(S.kb)+' '+S.ky+' · hanya dibaca':'',right);
+  if(!d){ M(h+'<div class="loading">Memuat…</div>'); call('getLR',S.kb,S.ky).then(function(r){ S.lr[k]=r; if(S.tab==='lr') vLR(); }); return; }
+  if(!d.units.length){ M(h+'<div class="card empty">Tab Petty Cash '+esc(S.kb)+' '+S.ky+' tidak ada di sheet keuangan.</div>'); return; }
+  var G='var(--acc)', R='var(--bad)', pot=function(v){ return d.hari?Math.round(v*d.dim/d.hari):0; };
+  var kp=function(l,v){ var c=v<0?R:G; return '<div class="kpi"><div class="l" style="font-weight:var(--fw-semi)">'+l+'</div><div class="v" style="color:'+c+';font-weight:var(--fw-semi)">'+rj(v)+'</div>'+(d.hari&&d.hari<d.dim?'<div class="l" style="margin-top:6px">Potensi '+d.dim+' '+esc(S.kb)+' <b style="color:'+(pot(v)<0?R:G)+';font-weight:var(--fw-semi)">'+rj(pot(v))+'</b></div>':'')+'</div>'; };
+  var L=d.lr, O=L.omzet, pc=function(v){ return O?(v/O*100).toFixed(1).replace('.',',')+'%':''; };
+  var row=function(l,v,b,c){ var st=(c?'color:'+c+';':'')+(b?'font-weight:var(--fw-semi)':''); return '<tr><td style="'+(b?'font-weight:var(--fw-semi)':'')+'">'+l+'</td><td class="r pp"'+(c?' style="color:'+c+'"':'')+'>'+pc(v)+'</td><td class="r" style="'+st+'">'+rj(v)+'</td></tr>'; };
+  var lr='<table class="pst">'+row('Omzet',O,1)+row('COGS',L.cogs)+row('Laba Kotor',L.lk,1)+row('Marketing',L.mkt)+row('OPR',L.opr)+row('Laba Bersih',L.lb,1,L.lb<0?R:G)+'</table>';
+  var r2=function(l,v,b,c){ return '<tr><td style="'+(b?'font-weight:var(--fw-semi)':'')+'">'+esc(l)+'</td><td class="r" style="'+(c?'color:'+c+';':'')+(b?'font-weight:var(--fw-semi)':'')+'">'+rj(v)+'</td></tr>'; };
+  var N=d.nr, nr='<table class="pst"><tr class="psh"><td colspan="2">Aset</td></tr>'+N.aset.filter(function(x){ return x.v; }).map(function(x){ return r2(x.l,x.v); }).join('')+r2('Jumlah',N.asetJ,1)+'<tr class="psh"><td colspan="2">Kewajiban &amp; Modal</td></tr>'+N.kw.filter(function(x){ return x.v; }).map(function(x){ return r2(x.l,x.v); }).join('')+r2('Jumlah',N.kwJ,1)+'<tr class="psh"><td colspan="2"></td></tr>'+r2('Selisih',N.sel,1,N.sel<0?R:G)+'</table>';
+  M(h+'<div class="kpis kk" style="--n:5">'+kp('Laba Bersih',L.lb)+kp('PS PJ',d.ps.PJ||0)+kp('PS DIR',d.ps.DIR||0)+kp('PS VISI',d.ps.VISI||0)+kp('PS KAS',d.ps.KAS||0)+'</div><div class="pcg" style="grid-template-columns:1fr 1fr"><div class="card kcd"><div class="pct"><button class="on">Laba Rugi</button></div><div class="pcs">'+lr+'</div></div><div class="card kcd"><div class="pct"><button class="on">Neraca</button></div><div class="pcs">'+nr+'</div></div></div>'); }
 function bisaAdmin(){ var p=peran(); return !p||p==='admin'; }
 function waLink(o){ var hp=String(o.hp||'').replace(/[^0-9]/g,''); if(hp.indexOf('0')===0) hp='62'+hp.slice(1); var t='Halo '+(o.nama||'Kak')+', pesanan '+o.id+' senilai '+rp(o.total)+' belum selesai dibayar. Ada yang bisa kami bantu?'; return 'https://wa.me/'+hp+'?text='+encodeURIComponent(t); }
 function vPending(){ var h=topbar('Pending Order','Belum dibayar, 7 hari terakhir','<button class="btn s g" title="Muat ulang" onclick="S.pend=null;S.sk=null;S.pf=1;vPending()">⟳</button>');
