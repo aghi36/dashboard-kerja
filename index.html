@@ -367,6 +367,14 @@ var BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Juli','Agt','Sept','Okt','Nov','
 
 /* Di luar Apps Script (hosting sendiri): google.script.run diganti fetch ke API web app. */
 var API_URL='https://script.google.com/macros/s/AKfycbwFx9CIDauVv9vbj1jSq8VeL60DJPxQ8DhXiIJCl5nNN5kroYbA5n7EcIxm4TPyjCs/exec';
+/* Server: ?srv=cf = Cloudflare (uji per PJ), ?srv=gas = Apps Script. Pilihan disimpan; ganti server = data lokal dibersihkan. */
+var SRV=(function(){ var q=(location.search.match(/[?&]srv=(cf|gas)\b/)||[])[1]; try{ if(q){ if((localStorage.getItem('dk-srv')||'gas')!==q) Object.keys(localStorage).forEach(function(k){ if(/^dk-/.test(k)) localStorage.removeItem(k); }); localStorage.setItem('dk-srv',q); } return localStorage.getItem('dk-srv')||'gas'; }catch(e){ return q||'gas'; } })();
+var CF_URL='https://dashboard-kerja.guratbumi1.workers.dev'; if(SRV==='cf') API_URL=CF_URL+'/api';
+function rtMulai(){ if(SRV!=='cf'||window.__ws) return; var ws; try{ ws=new WebSocket(CF_URL.replace(/^http/,'ws')+'/ws'); }catch(e){ return; } window.__ws=ws;
+  var pg=setInterval(function(){ try{ ws.send('ping'); }catch(e){} },45000);
+  ws.onmessage=function(e){ var m; try{ m=JSON.parse(e.data); }catch(x){ return; } if(m&&m.t==='ubah') rtSegar(); };
+  ws.onclose=function(){ clearInterval(pg); window.__ws=null; setTimeout(rtMulai,5000); }; }
+var rtT=null; function rtSegar(){ clearTimeout(rtT); rtT=setTimeout(function(){ var a=document.activeElement; if(!S||!S.tok||S.ihE||S.ed||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))) return rtSegar(); if(SIKV[S.tab]||S.tab==='progres') loadSik(false,true); },800); }
 if(typeof google==='undefined'||!google.script){ window.google={script:{}}; Object.defineProperty(google.script,'run',{get:function(){ var ok=function(){},ng=function(){}, o={withSuccessHandler:function(f){ok=f;return o;},withFailureHandler:function(f){ng=f;return o;}};
   ['login','api'].forEach(function(fn){ o[fn]=function(){ var args=[].slice.call(arguments); fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json();}).then(function(j){ if(j.ok) ok(j.r); else ng(new Error(j.e)); }).catch(function(e){ ng(new Error('Koneksi gagal: '+(e.message||e))); }); }; });
   return o; }}); }
@@ -1487,7 +1495,7 @@ function init(){
   });
 }
 (function(){ S.man={}; S.tok=lsGet('dk-tok'); try{ S.ses=JSON.parse(lsGet('dk-ses')||'null'); }catch(e){ S.ses=null; } S.view=(S.ses&&S.ses.role==='pusat'&&lsGet('dk-view'))||'';
-  if(S.tok&&S.ses) init(); else showLogin(); })();
+  if(S.tok&&S.ses) init(); else showLogin(); rtMulai(); })();
 </script>
 </body>
 </html>
