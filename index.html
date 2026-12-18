@@ -270,12 +270,20 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
   .aq{padding:3px 10px;border-radius:7px;gap:5px}
   .qb{gap:4px}
   .wx .pr>:nth-child(2){left:30px}
-  .wx .pr.pk.pz{grid-template-columns:22px 250px 125px 155px 125px 120px 170px 140px 150px 150px 110px}
-  .wx.wb .pr.pk.pz{grid-template-columns:22px 250px 125px 155px 125px 150px 120px 170px 140px 150px 150px 110px}
+  .wx .pr.pk.pz{grid-template-columns:22px 250px 125px 155px 125px 120px 170px 140px 150px 150px 110px 44px}
+  .wx.wb .pr.pk.pz{grid-template-columns:22px 250px 125px 155px 125px 150px 120px 170px 140px 150px 150px 110px 44px}
   .wx.ws .pr.pk.pz{grid-template-columns:22px 260px 100px 100px 100px 140px 170px 115px 120px 140px 170px 120px 200px 240px}
+  .xb{width:30px;height:30px;padding:0;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font-size:16px;line-height:1}.xb:hover,.xb.on{border-color:var(--bad);color:var(--bad)}
+  .xc{display:flex;justify-content:center;align-items:center}
+  .xmn{position:fixed;z-index:60;min-width:150px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 10px 28px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:2px}
+  .xmn button{font:inherit;font-size:var(--fs-body);text-align:left;height:34px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}.xmn button:hover{background:var(--line)}.xmn .xo{color:var(--bad)}
+  .xmn .xq{font-size:var(--fs-sm);color:var(--mut);padding:4px 8px 2px}.xmn .xy{display:flex;gap:6px;padding:4px}.xmn .xy button{flex:1;text-align:center;background:var(--line)}.xmn .xy button.d{background:var(--bad);color:#fff}
+  .pill.run{background:rgba(34,197,94,.18);color:#22c55e;font-size:var(--fs-sm)}
+  .btn.xm{background:transparent;border:1px solid #eab308;color:#eab308}.btn.xo{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+  .pr.pk.wa.ev4{grid-template-columns:22px minmax(0,1.6fr) repeat(3,minmax(0,.75fr)) 110px 240px}
   .fxt{display:flex;align-items:center;gap:8px;margin:0 0 8px}.fxt select{width:auto;min-width:180px}
   #tkModal label{display:block;margin:10px 0 4px;font-size:var(--fs-sm);color:var(--mut)}
-  @media (max-width:1000px){.wx .pr.pk.pz,.wx.wb .pr.pk.pz,.wx.ws .pr.pk.pz{grid-template-columns:1fr 1fr;width:auto}}
+  @media (max-width:1000px){.wx .pr.pk.pz,.wx.wb .pr.pk.pz,.wx.ws .pr.pk.pz,.pr.pk.wa.ev4{grid-template-columns:1fr 1fr;width:auto}}
 
   /* revisi batch 2 */
   .grp{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;font:inherit;font-size:var(--fs-sm);letter-spacing:.08em;color:var(--ink);font-weight:var(--fw-semi);padding:12px 10px 4px;text-transform:uppercase;cursor:pointer;text-align:left}
@@ -422,7 +430,7 @@ document.addEventListener('click',function(e){ var c=e.target.closest&&e.target.
 function M(h){ var w=document.querySelector('#main .wx'), sl=w?w.scrollLeft:0, st=w?w.scrollTop:0, same=S._mt===S.tab; document.getElementById('main').innerHTML=h; if(!same&&S.srt) delete S.srt[S._mt]; S._mt=S.tab; srtMark(); srtApply(); if(w&&same){ var n=document.querySelector('#main .wx'); if(n){ n.scrollLeft=sl; n.scrollTop=st; } } }
 
 /* ---------- siklus iklan (baca/tulis tab Formasi & SCALEV sheet PJ) ---------- */
-var SIK=[['formasi','Setting'],['harian','Iklan Harian'],['evren','Evaluasi'],['off','Produk Off']];
+var SIK=[['formasi','Setting'],['harian','Iklan Harian'],['evren','Running & Evaluasi'],['off','Produk Off']];
 var SIKV={formasi:function(){vFormasi();},harian:function(){vHarian();},evren:function(){vEvRen();},off:function(){vOff();}};
 var SLOT=['09:00','13:00','16:00'];
 function sikBadge(t){ var d=S.sik; if(!d) return '';
@@ -645,7 +653,7 @@ function faseS(t,x,fm){ if(x.warna==='k'||dpb(t,x,fm)) return ''; if(S.sik.store
 function setItems(t,fm){ return t.items.filter(function(x){ return faseS(t,x,fm)==='s'; }); }
 function evKey(tab,nama){ return tab+'|'+String(nama||'').trim().toLowerCase(); }
 function evLast(){ var m={}; ((S.sik&&S.sik.evalHari)||[]).forEach(function(e){ if(e.ke==='h') m[evKey(e.tab,e.nama)]=e; }); return m; }
-function evItems(t,fm){ var L=evLast(), td=S.sik.today; return t.items.filter(function(x){ return faseS(t,x,fm)==='j'; }).map(function(x){ var e=L[evKey(t.tab,x.nama)]; return {x:x,l:e,d:e&&e.tgl===td?e:null}; }); }
+function evItems(t,fm){ return t.items.filter(function(x){ return faseS(t,x,fm)==='j'; }).map(function(x){ return {x:x,l:null,d:null}; }); }
 function itOf(key){ var i=key.lastIndexOf('|'), tab=key.slice(0,i), row=Number(key.slice(i+1)), t=S.sik.formasi.filter(function(x){return x.tab===tab;})[0]; return t&&t.items.filter(function(x){return x.row===row;})[0]; }
 function sikApply(r){ var om=S.sik.omzet; if(r.formasi) S.sik.formasi=r.formasi; if(r.off) S.sik.off=r.off; S.sik.omzet=om; if(r.evalHari) S.sik.evalHari=r.evalHari; if(r.pipeline) S.pipe=r.pipeline; }
 function scOne(k,v){ S.sc=S.sc||{}; if(v) S.sc[k]=1; else delete S.sc[k]; S.scq=0; render(); }
@@ -680,8 +688,7 @@ function vFormasi(){ if(!sikGate('Setting')) return; var F=S.sik.formasi; S.lk=[
   h+=scBar('<button class="btn p s" onclick="scDo(\'selesai\')"'+(st?'':' disabled title="Hanya di mode data dashboard"')+'>Selesai setting ('+scSel().length+')</button><button class="btn s" onclick="S.scq=1;render()">Off</button>')+'<div class="wx ws">'+sheadZ(['Produk','LP','Konten','BM','Pixel','Toko','WL','Halaman','Upsell','Anggaran','Catatan']);
   its.forEach(function(x){ var key=t.tab+'|'+x.row, up=x.upsell||x.bundle;
     var meta=[(x.warna==='p'?'<span class="lbx fx">Selesai diperbaiki</span>':'<span class="lbx">Baru</span>')+(x.tag?' <span class="lbx">'+esc(x.tag)+'</span>':'')].filter(String).join(' · ');
-    var act=!bisa?'<button class="btn s" disabled title="Sheet masih baca saja">Selesai setting</button>':S.kq===key?'':S.hq===key?'<button class="btn s d" onclick="S.hq=null;warna(\''+esc(key)+'\',\'m\')">Off</button><button class="btn s wr" onclick="S.hq=null;S.kq=\''+esc(key)+'\';render()">Perbaiki</button><button class="btn s g" onclick="S.hq=null;render()">Cancel</button>':
-      (st?'<button class="btn s g" title="Ubah isian" onclick="S.ed=\''+esc(key)+'\';S.hq=null;S.kq=null;render()">✎</button>':'')+'<button class="btn p s" '+(st?'onclick="scDo(\'selesai\',[\''+esc(key)+'\'])"':'disabled title="Hanya di mode data dashboard"')+'>Selesai setting</button><button class="btn s g" onclick="S.hq=\''+esc(key)+'\';S.kq=null;render()">Hapus</button>';
+    var act=!bisa?'<button class="btn s" disabled title="Sheet masih baca saja">Selesai setting</button>':S.kq===key?'':(st?'<button class="btn s g" title="Ubah isian" onclick="S.ed=\''+esc(key)+'\';S.hq=null;S.kq=null;render()">✎</button>':'')+'<button class="btn p s" '+(st?'onclick="scDo(\'selesai\',[\''+esc(key)+'\'])"':'disabled title="Hanya di mode data dashboard"')+'>Selesai setting</button>'+(st?xBtn('s',key):'');
     var ex=S.kq===key?fxPanel(key):(S.ed===key&&st?edPanel(key,x):'');
     var tx=function(v){ return v?esc(v):'<span class="meta">—</span>'; };
     h+=srow(key,'pz',x.nama,meta,[['Produk',bk(x.produk||pf[String(x.nama).trim().toLowerCase()],key)],['LP',bk(x.lp,key)],['Konten',bk(x.drive,key)],['BM',tx(bmT)],['Pixel',tx(x.pixel)],['Toko',tx(t.toko)],['WL',tx(x.wl)],['Halaman',tx(x.halaman)],['Upsell',up?nmx(up):tx('')],['Anggaran',fIn(key,'anggaran',x.anggaran?rpn(numId(x.anggaran)):'',st&&bisa,'Rp/hari')],['Catatan',fIn(key,'catatan',x.catatan||'',st&&bisa,'')]],act,ex); });
@@ -757,18 +764,17 @@ function vEval(){ var F=S.sik.formasi, fm=fxMap(), t=F[Math.min(S.tk||0,F.length
   S.scKeys=blm.map(function(e){ return t.tab+'|'+e.x.row; });
   var h='<div class="card sk">';
   if(!E.length) return h+'<div class="empty">Belum ada produk jalan di '+esc(t.toko)+'.</div></div>';
-  h+=scBar('<button class="btn p s" onclick="scDo(\'h\')">Lanjut ('+scSel().length+')</button><button class="btn s" onclick="S.scq=1;render()">Off</button>')+shead('Iklan kemarin','Omzet kemarin','ROAS kemarin');
-  if(!blm.length) h+='<div class="empty">✓ Semua produk '+esc(t.toko)+' sudah dinilai hari ini.</div>';
+  h+=scBar('<button class="btn s xo" onclick="S.scq=1;render()">Off ('+scSel().length+')</button>')+'<div class="pr h pk wa ev4"><span></span><span>Nama produk</span><span>Iklan kemarin</span><span>Omzet kemarin</span><span>ROAS kemarin</span><span>Status</span><span></span></div>';
   blm.concat(sdh).forEach(function(e){ var x=e.x, key=t.tab+'|'+x.row, f=finWL(x.wl,t.toko), o=omz(x.nama), w=wlS[String(x.wl||'').trim().toLowerCase()]||{n:1,ok:o.kemarin};
     var ro2=f.fin?w.ok/f.fin:0, rc=!f.fin?'':ro2>=1.5?'cg':ro2>=1?'cy':'cr';
     var lab=e.l&&!e.d?' · <span class="lbx lv" title="'+esc(e.l.oleh+' · '+e.l.jam)+'">Lanjut · '+esc(e.l.tgl.slice(8)+'/'+e.l.tgl.slice(5,7))+'</span>':'';
     if(x.warna==='p'){ var fd=fxDone()[String(x.nama).trim().toLowerCase()]; lab+=' · <span class="lbx fx"'+(fd&&fd.length?' title="Diganti: '+esc(fd.join(', '))+'"':'')+'>Diperbaiki</span>'; }
-    var act=e.d?'<span class="lbx lv evt" title="'+esc(e.d.oleh+' · '+e.d.jam)+'">✓ Lanjut</span>'+(bisa&&peran()!=='adv'?' <a class="msx" onclick="batalEv('+e.d.i+')">Ubah</a>':''):!bisa?'':S.offq===key?'<span class="kbq">Pindah ke Produk Off?</span> <button class="btn s d" onclick="warna(\''+esc(key)+'\',\'m\')">Ya</button><button class="btn s g" onclick="S.offq=null;render()">Batal</button>':
-      S.kq===key?'':'<span class="evb"><button onclick="warna(\''+esc(key)+'\',\'h\')">Lanjut</button><button onclick="S.kq=\''+esc(key)+'\';S.offq=null;render()">Perbaiki</button><button onclick="S.offq=\''+esc(key)+'\';S.kq=null;render()">Off</button></span>';
+    var act=!bisa?'':S.offq===key?'<span class="kbq">Pindah ke Produk Off?</span> <button class="btn s d" onclick="warna(\''+esc(key)+'\',\'m\')">Ya</button><button class="btn s g" onclick="S.offq=null;render()">Batal</button>':
+      S.kq===key?'':'<button class="btn s xm" onclick="S.kq=\''+esc(key)+'\';S.offq=null;render()">Maintenance</button><button class="btn s xo" onclick="S.offq=\''+esc(key)+'\';S.kq=null;render()">Off</button>';
     var ik=f.fin?'<span'+(w.n>1?' title="Iklan WL '+esc(x.wl)+' ('+w.n+' produk)"':'')+'>'+rs(f.fin)+'</span>'+(f.sem?' <span class="lbx" title="Final kemarin belum diisi, dihitung dari iklan terakhir kemarin">sementara</span>':''):'<span class="meta" title="Final iklan kemarin belum diisi di Iklan Harian">belum diisi</span>';
-    h+=srow(key,(e.d?'evk ':'')+(e.d||x.warna==='h'?'evh':''),x.nama,esc(x.wl||'—')+lab,[['Iklan kemarin',ik],['Omzet kemarin',rs(o.kemarin)],['ROAS kemarin','<b class="'+rc+'"'+(w.n>1?' title="ROAS WL '+esc(x.wl)+'"':'')+'>'+roas(w.ok,f.fin)+'</b>']],act,S.kq===key&&!e.d?fxPanel(key):''); });
+    h+=srow(key,'ev4',x.nama,esc(x.wl||'—')+lab,[['Iklan kemarin',ik],['Omzet kemarin',rs(o.kemarin)],['ROAS kemarin','<b class="'+rc+'"'+(w.n>1?' title="ROAS WL '+esc(x.wl)+'"':'')+'>'+roas(w.ok,f.fin)+'</b>'],['Status','<span class="pill run">Running</span>']],act,S.kq===key?fxPanel(key):''); });
   h+='</div>';
-  var EH=(S.sik.evalHari||[]).filter(function(e){return e.tgl===S.sik.today&&e.tab===t.tab&&(e.ke==='k'||e.ke==='m');}).reverse(), KE={k:'Perbaiki → Produksi',m:'Off → Produk Off'};
+  var EH=(S.sik.evalHari||[]).filter(function(e){return e.tgl===S.sik.today&&e.tab===t.tab&&(e.ke==='k'||e.ke==='m');}).reverse(), KE={k:'Maintenance → Produksi',m:'Off → Produk Off'};
   if(EH.length) h+='<h2 class="shd">Dipindah hari ini</h2><div class="card sk"><table class="stb">'+EH.map(function(e){ return '<tr><td>'+nmx(e.nama)+'</td><td class="meta">'+esc(KE[e.ke])+'</td><td class="meta">'+esc(e.oleh)+' · '+esc(e.jam)+'</td><td class="r">'+(bisa&&(e.ke!=='m'||S.sik.store)?'<button class="btn s g" onclick="batalEv('+e.i+')">Batalkan</button>':'')+'</td></tr>'; }).join('')+'</table></div>';
   return h; }
 function warna(key,w){ var i=key.lastIndexOf('|'), tab=key.slice(0,i), row=Number(key.slice(i+1)), t=S.sik.formasi.filter(function(x){return x.tab===tab;})[0], it=t&&t.items.filter(function(x){return x.row===row;})[0]; if(!it) return;
@@ -814,9 +820,9 @@ function kirimFX(key){ var b=[].slice.call(document.querySelectorAll('.fxb:check
   call('setWarna',tab,row,it.nama,'k',{b:b,c:c,wl:it.wl,t:tk}).then(function(r){ var om=S.sik.omzet; S.sik.formasi=r.formasi; S.sik.omzet=om; S.sik.evalHari=r.evalHari; if(r.pipeline) S.pipe=r.pipeline; render(); toast('Masuk ke Produksi 🔧'); }); }
 function saran(x,f,ok){ if(!f.fin) return null; var r=ok/f.fin; return r>=1.5?['lv','Lanjut']:r>=1?['wr','Perbaiki']:['mut','Off']; }
 function batalEv(i){ toast('Membatalkan…'); call('batalEval',i).then(function(r){ var om=S.sik.omzet; S.sik.formasi=r.formasi; if(r.off) S.sik.off=r.off; S.sik.omzet=om; S.sik.evalHari=r.evalHari; if(r.pipeline) S.pipe=r.pipeline; render(); toast('Dibatalkan'); }); }
-function vEvRen(){ if(!sikGate('Evaluasi',1)) return; var F=S.sik.formasi;
-  if(!F.length){ M(sikTop('Evaluasi')+'<div class="card empty">Tidak ada tab Formasi.</div>'); return; }
-  var t=F[Math.min(S.tk||0,F.length-1)]; var fm=fxMap(), nb=function(x){ return evItems(x,fm).filter(function(e){return !e.d;}).length; }; M(sikTop('Evaluasi',nb(t)+' belum dinilai hari ini')+tokoChips(F,function(x){return x.toko+' '+nb(x);})+vEval()); }
+function vEvRen(){ var TT='Running &amp; Evaluasi'; if(!sikGate(TT,1)) return; var F=S.sik.formasi;
+  if(!F.length){ M(sikTop(TT)+'<div class="card empty">Tidak ada tab Formasi.</div>'); return; }
+  var t=F[Math.min(S.tk||0,F.length-1)]; var fm=fxMap(), nb=function(x){ return evItems(x,fm).length; }; M(sikTop(TT,nb(t)+' running')+tokoChips(F,function(x){return x.toko+' '+nb(x);})+vEval()); }
 function tambahRen(id){ var p=S.pipe.filter(function(x){return x.ID===id;})[0]; S.pick=null; if(!p) return render(); var F=S.sik.formasi, t=F[Math.min(S.tk||0,F.length-1)];
   S.ren.push({id:p.ID,tab:t.tab,wl:'',nama:nameOf(p),harga:p['Harga jual']||'',upsell:'',pixel:'',halaman:'',drive:p['Link konten']||'',lp:p['Link LP']||'',produk:p['Link produk']&&p['Link produk']!=='TETAP'?p['Link produk']:''}); render(); }
 function kirimF(tab){ var it=S.ren.filter(function(r){return r.tab===tab;}); if(it.some(function(r){return !r.wl.trim();})) return toast('Isi WL dulu');
@@ -1028,7 +1034,7 @@ var TAB3=[['riset','Riset'],['progres','Produksi']];
 var LK=[['Link produk','Produk'],['Link LP','LP'],['Link konten','Konten']];
 function isMeta(p){ return !!(p['Nama campaign']||(p['Status Meta']&&p['Status Meta']!=='Belum')); }
 function nDone(p){ return LK.filter(function(l){return !!p[l[0]];}).length; }
-function inPipe(){ var m={}; S.pipe.forEach(function(p){m[p.ID]=1;}); return m; }
+function inPipe(){ var m={}; S.pipe.forEach(function(p){m[p.ID]=1;}); (S.dihapus||[]).forEach(function(id){m[id]=1;}); return m; }
 function kandOpen(){ var m=inPipe(); return S.kand.filter(function(k){return !m[k.ID];}); }
 function idCol(k){ return k==='turunan'?'ID Turunan':'ID'; }
 function bankAvail(k){ var d=S.riset[k]; if(!d) return null; var m=inPipe(), c=d.cols, iId=c.indexOf(idCol(k)), iK=c.indexOf('Diklaim');
@@ -1103,6 +1109,23 @@ function setPK(r){ S.pipe=r.pipeline; S.kand=r.kandidat; if(S.sik&&r.tokoProd) S
 function pilihK(id){ var k=S.kand.filter(function(x){return x.ID===id;})[0]; if(!k) return;
   tkPilih('',function(tk){ toast('Memasukkan…'); call('pilihProduk',{ID:k.ID,nama:k['Nama produk'],format:k.Format,pasar:k.Pasar,sumber:k.Sumber,skor:k.Skor,alasan:k.Alasan,toko:tk}).then(setPK); }); }
 function fxSt(p){ var t=S.sik&&S.sik.formasi.filter(function(f){return f.tab===p['ID Induk'];})[0], x=t&&t.items.filter(function(i){return String(i.nama).trim().toLowerCase()===String(p['Nama produk']).trim().toLowerCase();})[0]; return x&&x.st==='Setting'?'Setting':''; }
+/* Menu × (Produksi & Setting): ↩ Riset / 🗑 Hapus / Off; perbaikan: ↩ Batalkan / Off */
+var XL={riset:['↩ Riset','Kembalikan ke Riset?'],hapus:['🗑','Hapus produk ini?'],off:['⏻ Off','Pindah ke Produk Off?'],batal:['↩ Batalkan','Batalkan perbaikan?']};
+function xBtn(k,key,fx){ if(ro()&&k==='s') return ''; return '<button class="xb" title="Kembalikan / Hapus / Off" onclick="xMenu(event,\''+k+'\',\''+esc(key)+'\','+(fx?1:0)+')">×</button>'; }
+function xTutup(){ var m=document.getElementById('xmn'); if(m) m.remove(); document.querySelectorAll('.xb.on').forEach(function(b){ b.classList.remove('on'); }); }
+function xMenu(ev,k,key,fx){ ev.stopPropagation(); var b=ev.currentTarget, buka=b.classList.contains('on'); xTutup(); if(buka) return; b.classList.add('on');
+  var m=document.createElement('div'); m.id='xmn'; m.className='xmn'; m._t=Date.now(); m.onclick=function(e){ e.stopPropagation(); }; document.body.appendChild(m);
+  var isi=function(q){ m.innerHTML=q?'<div class="xq">'+XL[q][1]+'</div><div class="xy"><button class="d">Ya</button><button>Batal</button></div>':(fx?['batal','off']:['riset','hapus','off']).map(function(a){ return '<button data-a="'+a+'"'+(a==='off'?' class="xo"':'')+(a==='hapus'?' title="Hapus"':'')+'>'+XL[a][0]+'</button>'; }).join('');
+    if(q){ var bs=m.querySelectorAll('.xy button'); bs[0].onclick=function(){ xTutup(); xDo(k,key,q); }; bs[1].onclick=function(){ isi(null); }; }
+    else m.querySelectorAll('button[data-a]').forEach(function(x){ x.onclick=function(){ isi(x.getAttribute('data-a')); }; });
+    var r=b.getBoundingClientRect(), w=m.offsetWidth, h=m.offsetHeight; m.style.left=Math.max(8,r.right-w)+'px'; m.style.top=(r.bottom+4+h>innerHeight?Math.max(8,r.top-4-h):r.bottom+4)+'px'; };
+  isi(null); }
+document.addEventListener('click',function(){ xTutup(); }); window.addEventListener('scroll',function(){ var m=document.getElementById('xmn'); if(m&&Date.now()-m._t>400) xTutup(); },true); window.addEventListener('resize',function(){ xTutup(); });
+function xDo(k,key,aksi){ var o; if(k==='p') o={id:key}; else { var x=itOf(key); if(!x) return; o={tab:key.slice(0,key.lastIndexOf('|')),row:x.row,nama:x.nama}; }
+  toast(aksi==='off'?'Memindahkan…':aksi==='batal'?'Membatalkan…':aksi==='hapus'?'Menghapus…':'Mengembalikan…');
+  call('xProduk',o,aksi).then(function(r){ if(r.pipeline) S.pipe=r.pipeline; if(r.kandidat) S.kand=r.kandidat; if(r.dihapus) S.dihapus=r.dihapus; if(S.sik) sikApply(r); delete S.ck[o.id];
+    if(aksi==='riset'){ S.riset={}; S.rp={}; loadBank('turunan'); loadBank('eksternal'); loadBank('sumber'); }
+    render(); toast(aksi==='riset'?'Kembali ke Riset':aksi==='hapus'?'Dihapus':aksi==='batal'?'Perbaikan dibatalkan':'Dipindah ke Produk Off'); }); }
 function batalFX(i){ var p=S.pipe[i]; if(!p) return; S.kb=null; toast('Membatalkan…'); call('batalPerbaikan',p.ID).then(function(r){ S.pipe=r.pipeline; if(S.sik){ sikApply(r); } render(); toast('Perbaikan dibatalkan'); }); }
 function kembalikan(i){ var p=S.pipe[i]; if(!p) return; toast('Mengembalikan…'); call('kembalikanRiset',p.ID).then(function(r){ S.pipe=r.pipeline; S.kand=r.kandidat||S.kand; S.kb=null; S.riset={}; S.rp={}; loadBank('turunan'); loadBank('eksternal'); loadBank('sumber'); render(); toast('Kembali ke Riset'); }); }
 function hapusK(id){ if(!confirm('Hapus '+id+' dari kandidat?')) return; call('hapusKandidat',id).then(function(k){ S.kand=k; render(); toast('Kandidat dihapus'); }); }
@@ -1238,12 +1261,12 @@ function vProg(){ ncAuto();
   if(!S.sik||S.sikC||!S.sik.master) loadSik(0,S.sik&&!S.sik.master?1:0);
   if(!items.length) h+='<div class="empty">Belum ada produk'+(tabs?' di toko ini':'')+'. Pilih dari tab Riset.</div>';
   else {
-    h+=bulkBar(items)+'<div class="wx'+(bt?' wb':'')+'"><div class="pr h pk pz"><span></span><span>Nama produk</span><span>Produk</span><span>LP</span><span>Konten</span>'+(bt?'<span>Toko</span>':'')+'<span>Niche</span><span>Pixel</span><span>WL</span><span>Halaman</span><span>Upsell</span><span></span></div>';
+    h+=bulkBar(items)+'<div class="wx'+(bt?' wb':'')+'"><div class="pr h pk pz"><span></span><span>Nama produk</span><span>Produk</span><span>LP</span><span>Konten</span>'+(bt?'<span>Toko</span>':'')+'<span>Niche</span><span>Pixel</span><span>WL</span><span>Halaman</span><span>Upsell</span><span></span><span></span></div>';
     var lim=S.all?items.length:30;
     items.slice(0,lim).forEach(function(x){
       var p=x.p, pr=num(p['Harga jual']), op=S.open===p.ID;
       var fx=fxOf(p), lab=fx?'<span class="lbx fx" title="'+esc((fx.c?fx.c+' · ':'')+(p['ID Induk']||'')+(fx.wl?' · '+fx.wl:''))+'">🔧 Perbaikan: '+esc(fx.b.map(function(k){ return (FXB.filter(function(q){return q[0]===k;})[0]||[k,k])[1]; }).join(', '))+'</span>'+infoEv(nameOf(p)):'<span class="lbx">Baru</span>';
-      h+='<div class="pr pk pz'+(S.ck[p.ID]?' on':'')+'" id="r'+x.i+'">'+ckBox(p)+'<div><div class="nm">'+nmx(nameOf(p))+'</div><div class="meta">'+lab+' · '+(pr?'<span class="prc">'+rp(pr)+'</span> · ':'')+'<a href="#" onclick="S.open='+(op?'null':'\''+esc(p.ID)+'\'')+';vProg();return false">'+(op?'Tutup':'Edit')+'</a>'+(fx?(S.kb===p.ID?' · <span class="kbq">Batalkan perbaikan? Produk kembali ke '+(fxSt(p)||'Evaluasi')+'.</span> <a href="#" class="kby" onclick="batalFX('+x.i+');return false">Ya</a> · <a href="#" onclick="S.kb=null;vProg();return false">Tidak</a>':' · <a href="#" class="kb" title="Batalkan perbaikan" onclick="S.kb=\''+esc(p.ID)+'\';vProg();return false">Batalkan</a>'):S.kb===p.ID?' · <span class="kbq">Kembalikan ke Riset?</span> <a href="#" class="kby" onclick="kembalikan('+x.i+');return false">Ya</a> · <a href="#" onclick="S.kb=null;vProg();return false">Batal</a>':' · <a href="#" class="kb" title="Kembalikan ke Riset" onclick="S.kb=\''+esc(p.ID)+'\';vProg();return false">↩ Riset</a>')+'</div></div>';
+      h+='<div class="pr pk pz'+(S.ck[p.ID]?' on':'')+'" id="r'+x.i+'">'+ckBox(p)+'<div><div class="nm">'+nmx(nameOf(p))+'</div><div class="meta">'+lab+' · '+(pr?'<span class="prc">'+rp(pr)+'</span> · ':'')+'<a href="#" onclick="S.open='+(op?'null':'\''+esc(p.ID)+'\'')+';vProg();return false">'+(op?'Tutup':'Edit')+'</a></div></div>';
       h+='<div><span class="ml">Produk</span>'+prodCell(x.i)+'</div>';
       h+='<div><span class="ml">LP</span>'+lpCell(x.i)+'</div>';
       h+='<div><span class="ml">Konten</span>'+kontenCell(x.i)+'</div>'+setCells(p,x.i,bt);
@@ -1254,6 +1277,7 @@ function vProg(){ ncAuto();
       else if(S.busy==='q'+x.i) h+='<div><button class="btn w" disabled><span class="spn"></span>Memproses…</button><div class="cnt">'+x.n+'/3</div></div>';
       else if(todo(p).length) h+='<div><button class="btn p w" title="Claude membuat '+todo(p).map(function(q){ return q[0].replace('Link ',''); }).join(', ')+'" onclick="proses('+x.i+')">Proses</button><div class="cnt">'+x.n+'/3</div></div>';
       else h+='<div><button class="btn w" disabled title="Sedang di antrean Claude">Di antrean</button><div class="cnt">'+x.n+'/3</div></div>';
+      h+='<div class="xc">'+xBtn('p',p.ID,fx)+'</div>';
       if(op) h+=detail(x.i);
       h+='</div>';
     });
@@ -1474,7 +1498,7 @@ function saveCfg(){
 
 function muatMargin(b){ b=b||[]; if(b.length){ S.mb=b[b.length-1]; S.my=new Date().getFullYear(); call('getMargin',S.mb,S.my).then(function(d){ S.margin=d; setMini(d); try{ var k=initKey(), x=JSON.parse(lsGet(k)||'null'); if(x){ x.mini=S.mini; lsSet(k,JSON.stringify(x)); } }catch(e){} if(S.tab==='margin') vMargin(); else render(); }); } }
 function initKey(){ return 'dk-init|'+((S.ses&&S.ses.pj)||'')+'|'+(S.view||'')+'|'+peran(); }
-function pakaiInit(r){ if(r.ses) S.sk=r.ses.sk; S.cfg=r.config; S.cfg.bulanList=r.bulan; S.pipe=r.pipeline; S.kand=r.kandidat||[]; S.meta=r.meta; S.alias=r.alias||{}; }
+function pakaiInit(r){ if(r.ses) S.sk=r.ses.sk; S.cfg=r.config; S.cfg.bulanList=r.bulan; S.pipe=r.pipeline; S.kand=r.kandidat||[]; S.meta=r.meta; S.alias=r.alias||{}; S.dihapus=r.dihapus||[]; }
 function init(){
   S.sik=null; S.sikP=null; S.ren=[]; S.pend=null; S.kas=null; S.tarik=null;
   S.riset={}; S.rp={}; S.pipe=[]; S.kand=[]; S.margin=null; S.mini=null; S.konten=null; S.mb=null; S.man={}; S.open=null; S.edit=null; S.km=null; S.em=null; S.q='';
