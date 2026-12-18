@@ -658,7 +658,7 @@ function impRender(){ var e=document.getElementById('cfgImp'); if(!e) return; S.
   if(r&&I.j==='jalan'){ var K=impKurang(); if(K.L.length) h+='<div class="row" style="gap:8px;align-items:center;margin-top:8px"><button class="btn p" id="impTambah" onclick="impTambah()">Tambahkan yang belum ada</button><span class="meta">'+[[K.n.pixel,'pixel'],[K.n.wl,'WL'],[K.n.halaman,'halaman']].filter(function(x){ return x[0]; }).map(function(x){ return x[0]+' '+x[1]; }).join(' · ')+'</span></div>'; }
   e.innerHTML=h; impBtn(); }
 /* Pixel/WL/Halaman di data impor yang belum terdaftar: pixel → BM pemilik toko baris itu, WL → toko itu, halaman → umum */
-function impKurang(){ var I=S.imp, R=impRows(), r=I.res, m=MS(), L=[], seen={}, n={pixel:0,wl:0,halaman:0}, nw=function(v){ return String(v||'').trim().replace(/\s+/g,' ').toLowerCase(); };
+function impKurang(){ var I=S.imp, R=impRows(), r=I.res, m=S.dm||MS(), L=[], seen={}, n={pixel:0,wl:0,halaman:0}, nw=function(v){ return String(v||'').trim().replace(/\s+/g,' ').toLowerCase(); };
   if(!r) return {L:L,n:n};
   R.forEach(function(x,i){ var e=r.hasil[i]||''; if(!e) return; var t=m.toko.filter(function(q){ return nw(q.nama)===nw(x[0]); })[0]; if(!t) return;
     var add=function(j,nama,ind){ nama=String(nama||'').trim().replace(/\s+/g,' '); var k=j+'|'+nw(nama)+'|'+nw(ind); if(!nama||seen[k]) return; seen[k]=1; L.push([j,nama,ind]); n[j]++; };
