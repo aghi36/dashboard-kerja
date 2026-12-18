@@ -241,6 +241,7 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
   .mc{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-sm);background:var(--card2);border-radius:7px;padding:3px 8px}.mc a{cursor:pointer;color:var(--mut)}.mc.q{background:rgba(239,83,80,.18)}.mc.q a{color:var(--bad)}.mc.q{color:var(--bad)}
   .msr input{height:30px;width:150px;font-size:var(--fs-sm)}.msn{display:flex;gap:6px;margin-top:10px}.msn input{height:34px}
   #cfgModal .box{max-height:90vh;overflow:auto;width:min(720px,94vw)}
+  .tmb{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}.tmb.off{opacity:.55}.tmh{display:flex;align-items:center;gap:10px}.tmh .sp{flex:1}.tmh .kd{font-family:monospace;user-select:all;color:var(--ink)}.tmc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.tmc label,.tma{display:flex;align-items:center;gap:6px;font-size:var(--fs-sm);cursor:pointer}.tmb input[type=checkbox]{width:16px;height:16px;margin:0}.tmn{display:flex;gap:8px;margin-top:12px}.tmn input{flex:1}
   @media (max-width:1000px){.wx{max-height:none;overflow:visible}.wx .pr.pk.pz,.wx.ws .pr.pk.pz{grid-template-columns:1fr 1fr;width:auto}.wx .pr>:nth-child(1),.wx .pr>:nth-child(2){position:static}}
   /* mockup compact 17 Des */
   :root{--fs-h1:20px;--fs-h2:14px;--fs-body:13px;--fs-sm:11px;--fs-num:18px}
@@ -342,6 +343,7 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
     <section data-p="bm"><h3>BM, Toko &amp; WL</h3><div id="cfgMsBm"></div></section>
     <section data-p="halaman"><h3>Halaman</h3><div id="cfgMsHl"></div></section>
     <section data-p="impor"><h3>Impor produk</h3><div id="cfgImp"></div></section>
+    <section data-p="tim"><h3>Tim</h3><div id="cfgTim"></div></section>
   </div></div>
   <div class="cfgf"><button class="btn" onclick="closeCfg()">Batal</button><button class="btn p" onclick="saveCfg()">Simpan</button></div>
 </div></div>
@@ -500,9 +502,9 @@ function msChip(j,x,ind){ S.msL.push([j,x.nama,ind||'']); var i=S.msL.length-1, 
 function msQ(i){ var a=S.msL[i]; S.msq=a.join('|'); msRender(); }
 function msIn(j,ind,ph){ S.msI.push([j,ind||'']); var i=S.msI.length-1; return '<span class="din"><input data-ms="'+i+'" placeholder="+ '+ph+'" onkeydown="if(event.key===\'Enter\')msAdd('+i+',this.value)"><button class="btn s" onclick="msAdd('+i+',this.previousSibling.value)">+ Tambah</button></span>'; }
 function msPending(){ var L=[]; document.querySelectorAll('#cfgMsBm input[data-ms],#cfgMsHl input[data-ms]').forEach(function(e){ var a=S.msI&&S.msI[+e.getAttribute('data-ms')], v=e.value.trim(); if(a&&v) L.push([a[0],v,a[1]]); }); return L; }
-var CFGP=[['umum','Umum'],['bm','BM, Toko & WL'],['halaman','Halaman'],['impor','Impor produk']];
-function cfgP(){ return CFGP.filter(function(x){ return x[0]!=='impor'||(S.cfg.store&&peran()!=='adv'); }); }
-function cfgPane(p){ S.cfgP=p; document.getElementById('cfgNav').innerHTML=cfgP().map(function(x){ return '<button class="'+(x[0]===p?'on':'')+'" onclick="cfgPane(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('');
+var CFGP=[['umum','Umum'],['bm','BM, Toko & WL'],['halaman','Halaman'],['impor','Impor produk'],['tim','Tim']];
+function cfgP(){ return CFGP.filter(function(x){ return x[0]==='tim'?!!(S.ses&&S.ses.kelola):x[0]!=='impor'||(S.cfg.store&&peran()!=='adv'); }); }
+function cfgPane(p){ S.cfgP=p; if(p==='tim'&&!S.tim) timMuat(); document.getElementById('cfgNav').innerHTML=cfgP().map(function(x){ return '<button class="'+(x[0]===p?'on':'')+'" onclick="cfgPane(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('');
   [].forEach.call(document.querySelectorAll('#cfgModal section[data-p]'),function(e){ e.style.display=e.getAttribute('data-p')===p?'':'none'; }); }
 function msShSel(v,on){ var L=(S.keuL||[]).map(function(u){ return u.unit; }); if(v&&L.indexOf(v)<0) L.push(v);
   return '<select class="mss" '+on+'><option value="">—</option>'+L.map(function(u){ return '<option'+(u===v?' selected':'')+'>'+esc(u)+'</option>'; }).join('')+'</select>'; }
@@ -528,6 +530,21 @@ function msNc(i,v){ var a=S.msL[i]; if(!a) return; S.mnq=null; call('setNiche',a
 function msDel(i){ var a=S.msL[i]; if(!a) return; msSave('hapus',a[0],a[1],a[2]).then(function(){ toast('Dihapus'); loadSik(0,1); }); }
 function msAddBM(){ var b=document.getElementById('msBm').value.trim(), t=document.getElementById('msTk').value.trim(), sh=document.getElementById('msSh').value; if(!b||!t) return toast('Isi BM dan Toko');
   msSave('tambah','bm',b,'').then(function(){ return msSave('tambah','toko',t,b,sh); }).then(function(){ toast('BM & toko ditambahkan'); loadSik(0,1).then(msRender); }); }
+/* ---------- Pengaturan › Tim: centang menu per anggota (hanya Full Akses) ---------- */
+var MENUL=[['progres','Produksi'],['formasi','Setting'],['harian','Iklan Harian'],['evren','Running'],['off','Produk Off'],['riset','Riset'],['margin','Margin'],['admin','Admin'],['pengaturan','Pengaturan']];
+function timMuat(){ S.tim=null; timRender(); call('getTim').then(function(L){ S.tim=L||[]; timRender(); }); }
+function timRender(){ var el=document.getElementById('cfgTim'); if(!el) return;
+  if(!S.tim){ el.innerHTML='<div class="meta" style="padding:12px 0">Memuat…</div>'; return; }
+  var h=S.tim.length?'':'<div class="meta" style="padding:8px 0">Belum ada anggota.</div>';
+  S.tim.forEach(function(a,i){ h+='<div class="tmb'+(a.aktif?'':' off')+'"><div class="tmh"><b>'+esc(a.nama)+'</b>'+(a.kode?'<span class="meta">Kode <span class="kd">'+esc(a.kode)+'</span></span>':'')+'<span class="sp"></span><label class="tma"><input type="checkbox" '+(a.aktif?'checked':'')+' onchange="timAktif('+i+',this.checked)"> Aktif</label></div><div class="tmc">'+
+    MENUL.map(function(m){ return '<label><input type="checkbox" '+(a.menu.indexOf(m[0])>=0?'checked':'')+' onchange="timSet('+i+',\''+m[0]+'\',this.checked)"> '+m[1]+'</label>'; }).join('')+'</div></div>'; });
+  h+='<div class="tmn"><input id="tmNama" placeholder="Nama anggota baru" onkeydown="if(event.key===\'Enter\')timTambah()"><button class="btn s p" onclick="timTambah()">+ Anggota</button></div>';
+  el.innerHTML=h; }
+function timSimpan(o,msg){ return call('saveTim',o).then(function(L){ S.tim=L; timRender(); toast(msg); },function(){ timMuat(); }); }
+function timSet(i,k,v){ var a=S.tim[i]; if(!a) return; var m=a.menu.filter(function(x){ return x!==k; }); if(v) m.push(k); if(!m.length){ toast('Centang minimal satu menu'); return timRender(); } a.menu=m; timSimpan({nama:a.nama,aktif:a.aktif,menu:m},'Akses '+a.nama+' disimpan'); }
+function timAktif(i,v){ var a=S.tim[i]; if(!a) return; a.aktif=v; timSimpan({nama:a.nama,aktif:v,menu:a.menu},a.nama+(v?' diaktifkan':' dinonaktifkan')); }
+function timTambah(){ var n=document.getElementById('tmNama').value.trim(); if(!n) return toast('Isi nama');
+  timSimpan({nama:n,aktif:true,baru:true,menu:['progres','formasi','harian','evren','off']},n+' ditambahkan · kode akses muncul di bawah namanya'); }
 /* ---------- Pendaftaran PJ (sekali di awal, wajib sebelum dashboard dipakai) ---------- */
 var DST=['Unit & folder','BM & Pixel','Toko & WL','Halaman'];
 function needDaftar(){ return !!(S.ses&&S.ses.role!=='pusat'&&S.cfg&&!S.cfg.terdaftar&&peran()!=='admin'); }
@@ -924,7 +941,7 @@ function vPusat(){ if(S.kb==null){ S.kb=BLN[new Date().getMonth()]; S.ky=new Dat
 function pOn(i){ var a=(S.pOff||[])[i]; if(!a) return; callPJ(a[0],'setSheetOff',a[1],false).then(function(r){ S.pck[a[0]]=r; toast('Sheet dicek lagi'); vPusat(); },function(e){ toast('Gagal: '+(e.message||e)); }); }
 function pAcc(i){ var x=S.pL[i]; if(!x) return; callPJ(x.pj,'accPaksa').then(function(r){ S.pusat=r; delete S.pck[x.pj]; toast(x.pj+' di-ACC'); vPusat(); },function(e){ toast('Gagal: '+(e.message||e)); }); }
 function pKunci(i,v){ var x=S.pL[i]; if(!x) return; callPJ(x.pj,'setKunci',!!v).then(function(r){ S.pusat=r; toast(x.pj+(v?' dikunci':' dibuka')); vPusat(); },function(e){ toast('Gagal: '+(e.message||e)); }); }
-function bisaAdmin(){ var p=peran(); return (!p&&!(S.ses&&S.ses.peran==='tim'))||p==='admin'; }
+function bisaAdmin(){ if(S.ses&&S.ses.menu) return mOk('admin'); var p=peran(); return (!p&&!(S.ses&&S.ses.peran==='tim'))||p==='admin'; }
 function waLink(o){ var hp=String(o.hp||'').replace(/[^0-9]/g,''); if(hp.indexOf('0')===0) hp='62'+hp.slice(1); var t='Halo '+(o.nama||'Kak')+', pesanan '+o.id+' senilai '+rp(o.total)+' belum selesai dibayar. Ada yang bisa kami bantu?'; return 'https://wa.me/'+hp+'?text='+encodeURIComponent(t); }
 function vPending(){ var h=topbar('Pending Order','Belum dibayar, 7 hari terakhir','<button class="btn s g" title="Muat ulang" onclick="S.pend=null;S.sk=null;S.pf=1;vPending()">⟳</button>');
   if(!S.pend&&S.sk===0) S.pend={keys:0,orders:[]};
@@ -1106,16 +1123,16 @@ function renderSide(){
   if(ps) h+='<select class="pjsel" title="Lihat dashboard PJ" onchange="pilihPJ(this.value)">'+S.ses.daftar.map(function(n){ return '<option'+(n===S.cfg.unit?' selected':'')+'>'+esc(n)+'</option>'; }).join('')+'</select>';
   var m=S.mini;
   if(pr==='subpj') h+='<div class="mini lk" title="Tidak ada akses"><div class="l">Margin 🔒</div><div class="v">***</div><div class="g3"><div><small>Omzet</small>***</div><div><small>Iklan</small>***</div><div><small>ROAS</small>***</div></div></div>';
-  else if(pr!=='adv') h+='<div class="mini'+(S.tab==='margin'?' on':'')+'" onclick="go(\'margin\')" title="Buka Laporan Margin">'+(m?'<div class="l">Margin</div><div class="v '+(m.margin<0?'neg':'')+'">'+rp(m.margin)+'</div><div class="g3"><div><small>Omzet</small>'+rs(m.omzet)+'</div><div><small>Iklan</small>'+rs(m.iklan)+'</div><div><small>ROAS</small>'+(m.iklan?(m.omzet/m.iklan).toFixed(2)+'x':'—')+'</div></div>':'<div class="l">Margin</div><div class="v">—</div><div class="g3"><div><small>Omzet</small>—</div><div><small>Iklan</small>—</div><div><small>ROAS</small>—</div></div>')+'</div>';
+  else if(pr!=='adv'&&mOk('margin')) h+='<div class="mini'+(S.tab==='margin'?' on':'')+'" onclick="go(\'margin\')" title="Buka Laporan Margin">'+(m?'<div class="l">Margin</div><div class="v '+(m.margin<0?'neg':'')+'">'+rp(m.margin)+'</div><div class="g3"><div><small>Omzet</small>'+rs(m.omzet)+'</div><div><small>Iklan</small>'+rs(m.iklan)+'</div><div><small>ROAS</small>'+(m.iklan?(m.omzet/m.iklan).toFixed(2)+'x':'—')+'</div></div>':'<div class="l">Margin</div><div class="v">—</div><div class="g3"><div><small>Omzet</small>—</div><div><small>Iklan</small>—</div><div><small>ROAS</small>—</div></div>')+'</div>';
   var G=grpOpen(), grp=function(k,l,tabs){ var on=tabs.indexOf(S.tab)>=0; h+='<button class="grp'+(on?' on':'')+'" onclick="grpTog(\''+k+'\')">'+l+'<span class="ar">'+(G[k]?'▾':'▸')+'</span></button>'; return !!G[k]; };
   var adm=function(){ if(!bisaAdmin()) return; if(grp('adm','Admin',ADM.map(function(x){return x[0];}))) ADM.forEach(function(x){ h+='<button class="nv bar'+(S.tab===x[0]?' on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'; }); };
-  var foot=function(){ h+='<div class="side-foot">'+(S.sdm?'<div class="sdm" id="sdm">'+(S.keuL?(S.keuL.length?S.keuL.map(function(u){ return '<a target="_blank" href="'+esc(u.url)+'" onclick="S.sdm=0;renderSide()">'+esc(u.unit)+' ↗</a>'; }).join(''):'<div class="meta" style="padding:6px 10px">Belum ada sheet keuangan</div>'):'<div class="meta" style="padding:6px 10px">Memuat…</div>')+'</div>':'')+(pr&&pr!=='admin'?'':'<button class="nv" onclick="sheetData()">Sheet data</button>')+(pr==='adv'||pr==='admin'?'':'<button class="nv" onclick="openCfg()">⚙ Pengaturan</button>')+'</div>'; };
+  var foot=function(){ h+='<div class="side-foot">'+(S.sdm?'<div class="sdm" id="sdm">'+(S.keuL?(S.keuL.length?S.keuL.map(function(u){ return '<a target="_blank" href="'+esc(u.url)+'" onclick="S.sdm=0;renderSide()">'+esc(u.unit)+' ↗</a>'; }).join(''):'<div class="meta" style="padding:6px 10px">Belum ada sheet keuangan</div>'):'<div class="meta" style="padding:6px 10px">Memuat…</div>')+'</div>':'')+(pr&&pr!=='admin'||!mOk('admin')?'':'<button class="nv" onclick="sheetData()">Sheet data</button>')+(pr==='adv'||pr==='admin'||!mOk('pengaturan')?'':'<button class="nv" onclick="openCfg()">⚙ Pengaturan</button>')+'</div>'; };
   if(ps&&grp('pusat','Pusat',['pusat','plr'])) [['pusat','Ringkasan PJ'],['plr','Laba Rugi & Neraca']].forEach(function(x){ h+='<button class="nv bar'+(S.tab===x[0]?' on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'</button>'; });
   if(pr==='admin'){ adm(); foot(); document.getElementById('side').innerHTML=h; return; }
   var nvT=function(x){ h+='<button class="nv bar'+(S.tab===x[0]?' on':'')+(c[x[0]]?'':' zero')+'" onclick="go(\''+x[0]+'\')">'+x[1]+'<span class="c">'+c[x[0]]+'</span></button>'; };
   if(grp('utama','Menu Utama',['progres'].concat(SIK.map(function(x){return x[0];})))){
-    TAB3.forEach(function(x){ if(x[0]!=='riset') nvT(x); });
-    SIK.forEach(function(x,i){ var b=sikBadge(x[0]); h+='<button class="nv bar'+(S.tab===x[0]?' on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+(b!==''?'<span class="c">'+b+'</span>':'')+'</button>'; }); }
+    TAB3.forEach(function(x){ if(x[0]!=='riset'&&mOk(x[0])) nvT(x); });
+    SIK.forEach(function(x,i){ if(!mOk(x[0])) return; var b=sikBadge(x[0]); h+='<button class="nv bar'+(S.tab===x[0]?' on':'')+'" onclick="go(\''+x[0]+'\')">'+x[1]+(b!==''?'<span class="c">'+b+'</span>':'')+'</button>'; }); }
   if((bisaRiset()||pr==='subpj')&&grp('rnd','RnD',['riset'])) TAB3.forEach(function(x){ if(x[0]!=='riset') return; if(!bisaRiset()){ if(pr==='subpj') h+='<button class="nv bar zero" onclick="toast(\'Riset tidak bisa dibuka untuk peran ini\')">Riset 🔒<span class="c">***</span></button>'; return; } nvT(x); });
   adm(); foot();
   document.getElementById('side').innerHTML=h;
@@ -1192,11 +1209,12 @@ function itemOf(ds,o){
 function pbtn(ds,o){ var cl=o['Diklaim']; if(cl) return '<span class="pill mut" title="Sudah diambil '+esc(cl)+'">🔒 Terkunci</span>'; S.pkl.push(itemOf(ds,o)); return '<button class="btn s p" onclick="event.stopPropagation();pilihB('+(S.pkl.length-1)+')">Pilih</button>'; }
 function pilihB(i){ var it=S.pkl[i]; if(!it) return; tkPilih('',function(tk){ it.toko=tk; toast('Memasukkan…'); call('pilihProduk',it).then(setPK); }); }
 function rsel(key,label,vals){ var q=S.rq; return '<select onchange="S.rq.'+key+'=this.value;S.rq.page=0;drawBank()"><option value="">'+label+'</option>'+vals.map(function(o){ var v=typeof o==='object'?o[0]:o, t=typeof o==='object'?o[1]:o; return '<option value="'+esc(v)+'"'+(String(q[key])===String(v)?' selected':'')+'>'+esc(t)+'</option>'; }).join('')+'</select>'; }
-function peran(){ var p=(S.ses&&S.ses.peran)||''; return p==='tim'?'':p; }   /* Tim = seperti PJ, tanpa Admin & Riset */
-function bisaRiset(){ return !peran()&&!(S.ses&&S.ses.peran==='tim'); }
-function bisaMargin(){ var p=peran(); return !p||p==='admin'; }
-function bisaTab(t){ var p=peran(); if(t==='pusat'||t==='plr') return !!(S.ses&&S.ses.role==='pusat'); if(ADMV[t]) return bisaAdmin(); if(p==='admin') return t==='margin'; if(t==='riset') return bisaRiset(); if(t==='margin') return bisaMargin(); return true; }
-function tabAwal(){ return peran()==='admin'?'margin':'progres'; }
+function peran(){ var p=(S.ses&&S.ses.peran)||''; return S.ses&&S.ses.menu||p==='tim'?'':p; }
+function mOk(k){ var m=S.ses&&S.ses.menu; return !m||m.indexOf(k)>=0; }   /* centang menu dari Pengaturan › Tim */   /* Tim = seperti PJ, tanpa Admin & Riset */
+function bisaRiset(){ if(S.ses&&S.ses.menu) return mOk('riset'); return !peran()&&!(S.ses&&S.ses.peran==='tim'); }
+function bisaMargin(){ if(S.ses&&S.ses.menu) return mOk('margin'); var p=peran(); return !p||p==='admin'; }
+function bisaTab(t){ var p=peran(); if(t==='pusat'||t==='plr') return !!(S.ses&&S.ses.role==='pusat'); if(S.ses&&S.ses.menu&&(t==='progres'||SIKV[t])&&!mOk(t)) return false; if(ADMV[t]) return bisaAdmin(); if(p==='admin') return t==='margin'; if(t==='riset') return bisaRiset(); if(t==='margin') return bisaMargin(); return true; }
+function tabAwal(){ if(S.ses&&S.ses.menu){ var L=['progres','formasi','harian','evren','off','riset','margin','lr'].filter(function(t){ return bisaTab(t); }); return L[0]||'progres'; } return peran()==='admin'?'margin':'progres'; }
 function isPusat(){ return !!(S.ses&&S.ses.role==='pusat'); }
 function hideBox(){ if(!isPusat()) return ''; return '<label class="row meta" style="gap:6px"><input type="checkbox" style="width:16px;height:16px" '+(S.rq.hide?'checked':'')+' onchange="S.rq.hide=this.checked;S.rq.page=0;drawBank()"> sembunyikan yang terkunci</label>'; }
 function pager(n){ var q=S.rq, per=50, pages=Math.max(1,Math.ceil(n/per)); if(q.page>=pages) q.page=pages-1;
@@ -1543,7 +1561,7 @@ function saveIk(tgl){ if(peran()) return toast('Hanya PJ yang bisa mengubah ikla
 
 /* ---------- pengaturan ---------- */
 function cfgKeuL(){ var e=document.getElementById('cfgKeuL'); if(!e) return; e.style.flex='1'; e.innerHTML=peran()?(S.keuL||[]).map(function(u){ return '<a target="_blank" href="'+esc(u.url)+'">'+esc(u.unit)+' ↗</a>'; }).join(''):skEd(); }
-function openCfg(){ document.getElementById('cfgPajak').value=S.cfg.pajak; document.getElementById('cfgFolderPJ').value=S.cfg.folderPJ||''; var sa=document.getElementById('cfgSisA'); sa.href=S.cfg.dataUrl||'#'; document.getElementById('cfgSis').style.display=peran()?'none':''; S.msq=null; cfgKeuL(); msRender(); impRender(); cfgPane(cfgP().some(function(x){ return x[0]===S.cfgP; })?S.cfgP:'umum'); document.getElementById('cfgModal').style.display='flex';
+function openCfg(){ document.getElementById('cfgPajak').value=S.cfg.pajak; document.getElementById('cfgFolderPJ').value=S.cfg.folderPJ||''; var sa=document.getElementById('cfgSisA'); sa.href=S.cfg.dataUrl||'#'; document.getElementById('cfgSis').style.display=peran()?'none':''; S.msq=null; cfgKeuL(); msRender(); impRender(); timRender(); cfgPane(cfgP().some(function(x){ return x[0]===S.cfgP; })?S.cfgP:'umum'); document.getElementById('cfgModal').style.display='flex';
   if(!S.keuL) call('getKeuList').then(function(l){ S.keuL=l||[]; cfgKeuL(); msRender(); });
   if(!S.sik||S.sikC||!S.sik.master) loadSik(0,1).then(msRender); }
 function closeCfg(){ document.getElementById('cfgModal').style.display='none'; }
@@ -1563,7 +1581,7 @@ function init(){
   if(c){ pakaiInit(c.r); S.mini=c.mini||null; S.cfg.bulanList=null; render(); }
   else { document.getElementById('side').innerHTML=''; M('<div class="loading">Memuat…</div>'); }
   call('getInit').then(function(r){
-  if(r.ses&&S.ses&&S.ses.role!=='pusat'&&(S.ses.peran||'')!==r.ses.peran){ S.ses.peran=r.ses.peran; S.ses.nama=r.ses.nama||S.ses.nama; lsSet('dk-ses',JSON.stringify(S.ses)); if(!bisaTab(S.tab)) S.tab=tabAwal(); c=null; }
+  if(r.ses&&S.ses) S.ses.kelola=r.ses.kelola; if(r.ses&&S.ses&&S.ses.role!=='pusat'&&((S.ses.peran||'')!==r.ses.peran||JSON.stringify(S.ses.menu||null)!==JSON.stringify(r.ses.menu||null))){ S.ses.peran=r.ses.peran; S.ses.menu=r.ses.menu||null; S.ses.nama=r.ses.nama||S.ses.nama; lsSet('dk-ses',JSON.stringify(S.ses)); if(!bisaTab(S.tab)) S.tab=tabAwal(); c=null; }
   pakaiInit(r); var ed=S.edit||S.open; if(!c||!ed||needDaftar()||needAcc()) render();
   lsSet(initKey(),JSON.stringify({r:r,mini:S.mini}));
   if(needDaftar()||needAcc()) return;
