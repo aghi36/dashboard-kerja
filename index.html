@@ -610,7 +610,7 @@ function dKe(d){ if(d<0){ S.ds=Math.max(0,S.ds-1); return vDaftar(); }
   call('selesaiDaftar').then(function(c){ S.cfg=c; S.ds=0; S.dm=null; S.df=null; S.acc=null; toast('Pendaftaran selesai'); lsSet(initKey(),null); render(); },function(){ b.disabled=false; }); }
 
 /* ---------- Impor produk (format default semua PJ) ---------- */
-var IMPC={jalan:['Toko','WL','Nama produk','Harga','Upsell','Pixel','Halaman','Link konten','Link LP','Link produk','Anggaran/hari','Status'],off:['Toko','Nama produk','Tanggal off','Alasan']};
+var IMPC={jalan:['Toko','WL','Nama produk','Harga','Upsell','Pixel','Halaman','Link konten','Link LP','Link produk','Anggaran/hari','Status'],off:['Toko','Nama Produk','Closing','Pending','Produk (Link)','Konten (Link)','LP (Link)']};
 function impRows(){ var I=S.imp, L=String(I.txt||'').split(/\r?\n/).filter(function(l){ return l.trim(); }).map(function(l){ return l.split('\t'); });
   if(L.length&&/^toko$/i.test(String(L[0][0]).trim())) L.shift(); return L; }
 function impRender(){ var e=document.getElementById('cfgImp'); if(!e) return; S.imp=S.imp||{j:'jalan',txt:'',res:null}; var I=S.imp, C=IMPC[I.j], R=impRows(), r=I.res;
@@ -626,7 +626,7 @@ function impBtn(){ var I=S.imp, n=impRows().length, g=document.getElementById('i
   c.disabled=!n; g.disabled=!(I.res&&I.res.ok); g.textContent=I.res&&I.res.ok?'Impor '+I.res.ok+' produk':'Impor';
   t.textContent=!n?'':(I.res?I.res.baris+' baris · '+I.res.ok+' benar · '+I.res.salah+' salah'+(I.res.salah?' (dilewati)':''):n+' baris, klik Cek dulu'); }
 function impJalan(cek){ var I=S.imp, R=impRows(); if(!R.length) return; var b=document.getElementById(cek?'impCek':'impGo'); b.disabled=true;
-  call('imporProduk',I.j,R,!!cek).then(function(r){ if(cek){ I.res=r; impRender(); return; } toast(r.ok+' produk diimpor'+(r.salah?', '+r.salah+' dilewati':'')); S.imp={j:I.j,txt:'',res:null}; impRender(); loadSik(0,1); },function(){ b.disabled=false; }); }
+  call('imporProduk',I.j,R,!!cek).then(function(r){ if(cek){ I.res=r; impRender(); return; } toast((r.perbarui?r.baru+' produk baru, '+r.perbarui+' diperbarui':r.ok+' produk diimpor')+(r.salah?', '+r.salah+' dilewati':'')); S.imp={j:I.j,txt:'',res:null}; impRender(); loadSik(0,1); },function(){ b.disabled=false; }); }
 function impTpl(){ var C=IMPC[S.imp.j], t='\ufeff'+C.map(function(c){ return '"'+c+'"'; }).join(',')+'\r\n', a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'})); a.download='template-impor-produk-'+S.imp.j+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); }
 /* Setting & Evaluasi: format tabel sama dengan Produksi (centang | nama + baris kecil | 3 kolom | aksi) */
@@ -682,8 +682,9 @@ function vOff(){ if(!sikGate('Produk Off')) return; var O=S.sik.off||[]; S.lk=[]
   var h=sikTop('Produk Off',O.length+' produk')+'<div class="row" style="margin-bottom:12px"><input id="offq" placeholder="Cari produk off…" value="'+esc(S.q||'')+'" oninput="S.q=this.value;clearTimeout(S._qt);S._qt=setTimeout(function(){ vOff(); var e=document.getElementById(\'offq\'); if(e){ e.focus(); e.setSelectionRange(e.value.length,e.value.length); } },300)"></div>';
   if(!S.sik.offTab) h+='<div class="card empty">Tab Produk OFF ALL tidak ada di sheet.</div>';
   var g={}, ord=[]; f.forEach(function(x){ if(!g[x.toko]){ g[x.toko]=[]; ord.push(x.toko); } g[x.toko].push(x); });
-  ord.forEach(function(tk){ h+='<div class="card sk"><div class="ch"><h2>'+esc(tk||'—')+'</h2><span class="pill">'+g[tk].length+'</span></div><table class="stb"><tr><th>Produk</th><th>Harga</th><th>Ket</th><th>Konten</th><th>LP</th></tr>'+
-    g[tk].map(function(x){ return '<tr><td>'+nmx(x.nama)+infoEv(x.nama)+(x.kat?'<div class="meta">'+esc(x.kat)+'</div>':'')+'</td><td>'+esc(x.harga||'—')+'</td><td class="meta">'+esc(x.ket||'—')+'</td><td>'+lb(x.drive)+'</td><td>'+lb(x.lp)+'</td></tr>'; }).join('')+'</table></div>'; });
+  ord.forEach(function(tk){ h+='<div class="card sk"><div class="ch"><h2>'+esc(tk||'—')+'</h2><span class="pill">'+g[tk].length+'</span></div><table class="stb"><tr><th>Nama Produk</th><th>Closing</th><th>Pending</th><th>Produk</th><th>Konten</th><th>LP</th></tr>'+
+    g[tk].map(function(x){ var c=(String(x.ket||'').match(/(?:completed|closing)\s*:?\s*(\d+)/i)||[])[1], p=(String(x.ket||'').match(/pending\s*:?\s*(\d+)/i)||[])[1];
+      return '<tr><td>'+nmx(x.nama)+infoEv(x.nama)+(x.kat?'<div class="meta">'+esc(x.kat)+'</div>':'')+'</td><td>'+(c==null?'<span class="meta">—</span>':esc(c))+'</td><td>'+(p==null?'<span class="meta">—</span>':esc(p))+'</td><td>'+lb(x.produk)+'</td><td>'+lb(x.drive)+'</td><td>'+lb(x.lp)+'</td></tr>'; }).join('')+'</table></div>'; });
   if(O.length&&!f.length) h+='<div class="card empty">Tidak ada yang cocok.</div>';
   M(h); }
 
