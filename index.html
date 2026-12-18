@@ -21,7 +21,7 @@
   .tg{font-size:var(--fs-sm);padding:2px 9px;border-radius:7px;background:var(--card2);color:var(--mut)}
   .stb{width:100%;border-collapse:collapse;font-size:var(--fs-body)}.stb th{text-align:left;font-weight:var(--fw-med);font-size:var(--fs-sm);color:var(--dim);padding:6px 8px;border-bottom:1px solid var(--line)}
   .stb td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.stb tr:last-child td{border-bottom:0}.stb .r{text-align:right}.stb tr.tt td{font-weight:var(--fw-semi)}
-  .stb input.nm{width:110px;height:34px;text-align:right}.stb input.rt{border-color:var(--acc)}.stb input.lw{border-color:var(--bad)}
+  .stb input.nm{width:110px;height:34px;text-align:right}.card.ih{max-width:760px}.card.ih .ch{gap:6px}.ihb td{height:34px;padding-top:0;padding-bottom:0}.ihb input.nm{width:110px;height:26px;padding:0 8px}.ihb input.chg{border-color:var(--warn)}.ihb tr.chg td{background:rgba(245,176,65,.06)}.ihb td.lw{color:var(--bad)}.ihb td.r{font-variant-numeric:tabular-nums}.stb input.rt{border-color:var(--acc)}.stb input.lw{border-color:var(--bad)}
 i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab308;vertical-align:middle;margin-left:6px}.stb td input{height:34px}
   .slc{display:inline-flex;gap:6px;align-items:center}.slc button{font:inherit;font-size:var(--fs-sm);border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:7px;padding:2px 8px;cursor:pointer}
   i.dt{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--line);vertical-align:middle;margin-right:4px}i.dt.h{background:#22c55e}i.dt.k{background:#eab308}i.dt.m{background:var(--bad)}
@@ -710,19 +710,33 @@ function offHapus(rows){ var list=rows.map(offX).filter(Boolean).map(function(x)
 
 function vHarian(){ if(!sikGate('Iklan Harian')) return; var T=S.sik.scalev;
   if(!T.length){ M(sikTop('Iklan Harian')+'<div class="card empty">Belum ada toko & WL di Pengaturan.</div>'); return; }
-  var t=T[Math.min(S.tk||0,T.length-1)], dis=ro()?' disabled':'';
+  var t=T[Math.min(S.tk||0,T.length-1)], bisa=!ro(); S.ihE=S.ihE||{}; S.ihV=S.ihV||{};
   var h=sikTop('Iklan Harian',esc(t.tab))+tokoChips(T,function(x){return x.tab;});
-  t.blocks.forEach(function(b,bi){ if(!b.rows.length) return; var sm={fin:0,rt:0,sisa:0,top:0};
-    h+='<div class="card sk"><div class="ch"><h2>'+esc([b.bm,b.scalev].filter(String).join(' · ')||t.tab)+'</h2></div><table class="stb"><tr><th>WL</th><th class="r">Final kemarin</th><th class="r">Iklan hari ini</th><th class="r">Sisa saldo</th><th class="r">Top up</th><th></th></tr>'+
+  t.blocks.forEach(function(b,bi){ if(!b.rows.length) return; var sm={fin:0,rt:0,sisa:0,top:0}, bk=t.tab+'|'+bi, ed=bisa&&S.ihE[bk];
+    var bar=!bisa?'':ed?'<button class="btn s g" onclick="ihReset(\''+esc(bk)+'\')">↺ Reset</button><button class="btn s g" onclick="ihBatal(\''+esc(bk)+'\')">Batal</button><button class="btn s p" id="ihs'+bi+'" onclick="ihSave('+bi+')">Save</button>':'<button class="btn s p" onclick="ihEdit(\''+esc(bk)+'\')">✎ Edit</button>';
+    var cel=function(r,id,f,v,cls){ var k=bk+'|'+id+'|'+f, dv=S.ihV[k];
+      if(!ed) return '<td class="r'+(cls||'')+'">'+(v?rpn(v):'<span class="meta">—</span>')+'</td>';
+      return '<td class="r"><input class="nm'+(dv!=null?' chg':'')+'" data-k="'+esc(k)+'" data-f="'+f+'" value="'+(dv!=null?esc(dv):v?rpn(v):'')+'" onfocus="this.select()" oninput="ihIn(this)" onkeydown="ihKey(event,this)"></td>'; };
+    h+='<div class="card sk ih"><div class="ch"><h2>'+esc([b.bm,b.scalev].filter(String).join(' · ')||t.tab)+'</h2><span style="flex:1"></span>'+bar+'</div><table class="stb ihb"><tr><th>WL</th><th class="r">Final kemarin</th><th class="r">Iklan hari ini</th><th class="r">Sisa saldo</th><th class="r">Top up</th></tr>'+
       b.rows.map(function(r,ri){ var id=bi+'_'+ri; sm.fin+=r.fin||0; sm.rt+=r.rt||0; sm.sisa+=r.sisa||0; if(r.topWl) sm.top+=r.top||0;
-        var bl=S.sik.store&&!r.rtJam?'<i class="bl" title="Iklan hari ini belum diisi"></i>':'';
-        return '<tr><td>'+esc(r.wl)+bl+'</td><td class="r"><input'+dis+' class="nm" data-id="'+id+'" data-f="fin" value="'+rpn(r.fin)+'"></td><td class="r"><input'+dis+' class="nm rt" data-id="'+id+'" data-f="rt" value="'+rpn(r.rt)+'"'+(r.rtJam?' title="'+esc(r.rtJam+' · '+r.rtOleh)+'"':'')+'></td><td class="r"><input'+dis+' class="nm'+(r.sisa<20000?' lw':'')+'" data-id="'+id+'" data-f="sisa" value="'+rpn(r.sisa)+'"></td><td class="r">'+(r.topWl?'<input'+dis+' class="nm" data-id="'+id+'" data-f="top" value="'+rpn(r.top)+'">':'')+'</td><td class="r">'+(ro()?'':'<button class="btn s g" onclick="simpanBaris('+bi+','+ri+')">Simpan</button>')+'</td></tr>'; }).join('')+
-      '<tr class="tt"><td>Total</td><td class="r">'+rpn(sm.fin)+'</td><td class="r">'+rpn(sm.rt)+'</td><td class="r">'+rpn(sm.sisa)+'</td><td class="r">'+rpn(sm.top)+'<div class="meta">Pajak 5% '+rpn(sm.top*0.05)+'</div><div>Total '+rpn(sm.top*1.05)+'</div></td><td></td></tr></table></div>'; });
+        var bl=S.sik.store&&!r.rtJam?'<i class="bl" title="Iklan hari ini belum diisi"></i>':'', chg=ed&&['fin','rt','sisa','top'].some(function(f){ return S.ihV[bk+'|'+id+'|'+f]!=null; });
+        return '<tr data-r="'+id+'"'+(chg?' class="chg"':'')+'><td>'+esc(r.wl)+bl+'</td>'+cel(r,id,'fin',r.fin)+cel(r,id,'rt',r.rt)+cel(r,id,'sisa',r.sisa,r.sisa<20000?' lw':'')+(r.topWl?cel(r,id,'top',r.top):'<td></td>')+'</tr>'; }).join('')+
+      '<tr class="tt"><td>Total</td><td class="r">'+rpn(sm.fin)+'</td><td class="r">'+rpn(sm.rt)+'</td><td class="r">'+rpn(sm.sisa)+'</td><td class="r">'+rpn(sm.top)+'<div class="meta">Pajak 5% '+rpn(sm.top*0.05)+'</div><div>Total '+rpn(sm.top*1.05)+'</div></td></tr></table></div>'; });
   M(h); }
-function simpanBaris(bi,ri){ var T=S.sik.scalev, t=T[Math.min(S.tk||0,T.length-1)], r=t.blocks[bi].rows[ri], o={wl:r.wl}, n=0;
-  document.querySelectorAll('#main input[data-id="'+bi+'_'+ri+'"]').forEach(function(e){ var f=e.getAttribute('data-f'), v=numId(e.value); if(f==='rt'&&!r.rtJam&&v===Math.round(r.rt||0)&&v){ o[f]=v; n++; return; } if(v===Math.round(r[f]||0)) return; o[f]=v; n++; });
-  if(!n) return toast('Tidak ada perubahan'); toast('Menyimpan…');
-  call('saveScalev',t.tab,[o],'').then(function(x){ S.sik.scalev=x.scalev; render(); toast('Tersimpan · '+r.wl); }); }
+function ihEdit(bk){ S.ihE[bk]=1; vHarian(); var e=document.querySelector('#main .ih input.nm'); if(e) e.focus(); }
+function ihClear(bk){ Object.keys(S.ihV).forEach(function(k){ if(k.indexOf(bk+'|')===0) delete S.ihV[k]; }); }
+function ihBatal(bk){ ihClear(bk); delete S.ihE[bk]; vHarian(); }
+function ihReset(bk){ document.querySelectorAll('#main .ih input.nm').forEach(function(e){ var k=e.getAttribute('data-k'); if(k.indexOf(bk+'|')===0){ e.value='0'; ihIn(e); } }); }
+function ihIn(e){ var k=e.getAttribute('data-k'); S.ihV[k]=e.value; e.classList.add('chg'); var tr=e.closest('tr'); if(tr) tr.classList.add('chg'); }
+function ihKey(ev,e){ if(ev.key!=='Enter') return; ev.preventDefault(); var f=e.getAttribute('data-f'), tr=e.closest('tr'), n=tr&&tr.nextElementSibling;
+  while(n){ var x=n.querySelector('input[data-f="'+f+'"]'); if(x){ x.focus(); x.select(); return; } n=n.nextElementSibling; } }
+function ihSave(bi){ var T=S.sik.scalev, t=T[Math.min(S.tk||0,T.length-1)], bk=t.tab+'|'+bi, b=t.blocks[bi], list=[];
+  b.rows.forEach(function(r,ri){ var id=bi+'_'+ri, o={wl:r.wl}, n=0;
+    ['fin','rt','sisa','top'].forEach(function(f){ var dv=S.ihV[bk+'|'+id+'|'+f]; if(dv==null) return; if(f==='top'&&!r.topWl) return; var v=numId(dv); if(v===Math.round(r[f]||0)&&!(f==='rt'&&!r.rtJam)) return; o[f]=v; n++; });
+    if(n) list.push(o); });
+  if(!list.length){ ihBatal(bk); return toast('Tidak ada perubahan'); }
+  var btn=document.getElementById('ihs'+bi); if(btn){ btn.disabled=true; btn.textContent='Menyimpan…'; }
+  call('saveScalev',t.tab,list,'').then(function(x){ S.sik.scalev=x.scalev; ihClear(bk); delete S.ihE[bk]; render(); toast(list.length+' WL tersimpan'); },function(){ if(btn){ btn.disabled=false; btn.textContent='Save'; } }); }
 
 function omz(nama){ var o=S.sik.omzet, n=String(nama||'').trim().replace(/\s+/g,' ').toLowerCase(), k={kemarin:0,hari:0};
   ['kemarin','hari'].forEach(function(d){ var m=o[d]; Object.keys(m).forEach(function(p){ if(p===n||(p.length>25&&n.indexOf(p.slice(0,40))===0)||(n.length>25&&p.indexOf(n.slice(0,40))===0)) k[d]+=m[p]; }); }); return k; }
