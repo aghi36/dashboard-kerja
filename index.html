@@ -300,6 +300,10 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
   .kcd{padding:0;overflow:hidden}.kcd .tw{margin:0;border:0;border-radius:12px}.pcg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:16px;align-items:start}.pcg .tw{margin-top:0}@media(max-width:1000px){.pcg{grid-template-columns:1fr}}.pct{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line)}.pct button{font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-med);border:0;border-radius:8px;padding:7px 12px;background:transparent;color:var(--mut);cursor:pointer}.pct button:hover{color:var(--ink)}.pct button.on{background:var(--card2);color:var(--ink)}.pcs{padding:4px 8px 8px}.pst{width:100%}.pst td{padding:7px 8px;white-space:nowrap}.pst td.r{text-align:right;font-variant-numeric:tabular-nums}.pst td.pp{color:var(--mut)}.pst td.neg{color:var(--bad)}.pst td.sub{color:var(--mut);padding-left:20px}.pst tr.psh td{font-weight:var(--fw-semi);color:var(--mut);text-transform:uppercase;font-size:var(--fs-sm);letter-spacing:.04em;padding-top:14px;border-bottom:1px solid var(--line)}.pst tr.psb td{font-weight:var(--fw-semi)}.pst input{height:28px;text-align:inherit}
   table.ke td{padding:0}table.ke td:not(:has(input)){padding:6px 8px}table.ke td input,.pse td input{width:100%;min-width:80px;height:32px;border:1px solid transparent;border-radius:0;background:transparent;color:var(--ink);font:inherit;font-size:inherit;padding:0 7px;outline:none;text-align:inherit}.pse td{padding:0 0 0 8px}.pse td:not(:has(input)){padding:7px 8px}.pse td.r input{text-align:right}table.ke td input:hover,.pse td input:hover{border-color:var(--line)}table.ke td input:focus,.pse td input:focus{border-color:var(--acc);background:var(--card2)}.kmn{position:fixed;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.3)}.kmn button{display:block;border:0;background:none;color:var(--bad);font:inherit;padding:7px 14px;border-radius:7px;cursor:pointer}.kmn button:hover{background:var(--card2)}
   .kt td input{height:30px;min-width:90px;width:100%;font-size:var(--fs-sm)}.kt td{white-space:nowrap}
+.msb{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}.msb.nw{border-style:dashed}.msbh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.msbh b{font-weight:var(--fw-semi)}.msb .sp,.mst .sp{flex:1}
+.mr{display:flex;gap:12px;align-items:flex-start;padding:6px 0}.ml{flex:0 0 48px;color:var(--mut);font-size:var(--fs-sm);padding-top:6px}.mr .cv,.msb>.cv{flex:1;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.msb input{height:30px;width:160px;font-size:var(--fs-sm)}
+.mst{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}.msth{display:flex;align-items:center;gap:10px}.msn{font-weight:var(--fw-semi);min-width:140px}.ml2{color:var(--mut);font-size:var(--fs-sm)}.mss{height:30px;width:auto;font-size:var(--fs-sm);padding:0 8px}.msx{color:var(--mut);font-size:var(--fs-sm);cursor:pointer}.msx:hover{color:var(--bad)}
+#cfgKeuL a{margin-right:10px}
 </style>
 </head>
 <body>
@@ -312,19 +316,12 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
   <div class="cfgh"><h2>Pengaturan</h2><button class="x" onclick="closeCfg()">✕</button></div>
   <div class="cfgb"><nav class="cfgn" id="cfgNav"></nav><div class="cfgc">
     <section data-p="umum"><h3>Umum</h3>
-      <div class="cr"><label>ID sheet Scalev unit ini</label><input id="cfgScalev" placeholder="ID dari link Google Sheet"></div>
       <div class="cr"><label>Pajak iklan (%)</label><input id="cfgPajak" type="number"></div>
-      <div class="cr"><label>ID sheet siklus iklan</label><input id="cfgIklan" placeholder="ID dari link Google Sheet"></div>
-      <div class="cr"><label>Nama toko per tab Formasi</label><input id="cfgToko" placeholder="MYJI 1=MYJI Digital, MYJI 2=Digi Prop"></div>
+      <div class="cr"><label>Folder Drive PJ</label><input id="cfgFolderPJ" placeholder="https://drive.google.com/drive/folders/..."></div>
+      <div class="cr"><span class="cl">Sheet keuangan</span><div class="cv" id="cfgKeuL"></div></div>
       <div class="cr" id="cfgSis"><span class="cl">Sheet sistem</span><div class="cv"><a id="cfgSisA" target="_blank" href="#">Buka ↗</a></div></div>
     </section>
-    <section data-p="folder"><h3>Folder</h3>
-      <div class="cr"><label>Folder konten</label><input id="cfgFolder" placeholder="https://drive.google.com/drive/folders/..."></div>
-      <div class="cr"><label>Folder produk</label><input id="cfgProdukF" placeholder="https://drive.google.com/drive/folders/..."></div>
-    </section>
-    <section data-p="bm"><h3>BM & Toko</h3><div id="cfgMsBm"></div></section>
-    <section data-p="wl"><h3>WL</h3><div id="cfgMsWl"></div></section>
-    <section data-p="pixel"><h3>Pixel</h3><div id="cfgMsPx"></div></section>
+    <section data-p="bm"><h3>BM, Toko &amp; WL</h3><div id="cfgMsBm"></div></section>
     <section data-p="halaman"><h3>Halaman</h3><div id="cfgMsHl"></div></section>
   </div></div>
   <div class="cfgf"><button class="btn" onclick="closeCfg()">Batal</button><button class="btn p" onclick="saveCfg()">Simpan</button></div>
@@ -463,27 +460,32 @@ function msChip(j,x,ind){ S.msL.push([j,x.nama,ind||'']); var i=S.msL.length-1, 
   return '<span class="mc'+(q?' q':'')+'">'+esc(x.nama)+(q?' <a onclick="msDel('+i+')">Hapus</a> <a onclick="S.msq=null;msRender()">Batal</a>':' <a title="Hapus" onclick="msQ('+i+')">×</a>')+'</span>'; }
 function msQ(i){ var a=S.msL[i]; S.msq=a.join('|'); msRender(); }
 function msIn(j,ind,ph){ S.msI.push([j,ind||'']); return '<input placeholder="+ '+ph+'" onkeydown="if(event.key===\'Enter\')msAdd('+(S.msI.length-1)+',this.value)">'; }
-var CFGP=[['umum','Umum'],['folder','Folder'],['bm','BM & Toko'],['wl','WL'],['pixel','Pixel'],['halaman','Halaman']];
+var CFGP=[['umum','Umum'],['bm','BM, Toko & WL'],['halaman','Halaman']];
 function cfgPane(p){ S.cfgP=p; document.getElementById('cfgNav').innerHTML=CFGP.map(function(x){ return '<button class="'+(x[0]===p?'on':'')+'" onclick="cfgPane(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('');
   [].forEach.call(document.querySelectorAll('#cfgModal section[data-p]'),function(e){ e.style.display=e.getAttribute('data-p')===p?'':'none'; }); }
-function msRender(){ var ids=['cfgMsBm','cfgMsWl','cfgMsPx','cfgMsHl']; if(!document.getElementById(ids[0])) return;
+function msShSel(v,on){ var L=(S.keuL||[]).map(function(u){ return u.unit; }); if(v&&L.indexOf(v)<0) L.push(v);
+  return '<select class="mss" '+on+'><option value="">—</option>'+L.map(function(u){ return '<option'+(u===v?' selected':'')+'>'+esc(u)+'</option>'; }).join('')+'</select>'; }
+function msRender(){ var ids=['cfgMsBm','cfgMsHl']; if(!document.getElementById(ids[0])) return;
   if(!S.sik){ ids.forEach(function(i){ document.getElementById(i).innerHTML='<div class="meta" style="padding:12px 0">Memuat…</div>'; }); return; }
-  var m=MS(), cr=function(l,v){ return '<div class="cr"><span class="cl">'+l+'</span><div class="cv">'+v+'</div></div>'; }; S.msL=[]; S.msI=[];
-  var bm='', wl='', px='';
+  var m=MS(), rw=function(l,v){ return '<div class="mr"><span class="ml">'+l+'</span><div class="cv">'+v+'</div></div>'; }; S.msL=[]; S.msI=[];
+  var h=m.bm.length?'':'<div class="meta" style="padding:10px 0 2px">Belum ada BM. Mulai dengan mengisi BM, toko pertama, dan sheet-nya.</div>';
   m.bm.forEach(function(b){ var tk=m.toko.filter(function(t){return t.induk===b.nama;}), pxs=m.pixel.filter(function(p){return p.induk===b.nama;});
-    bm+=cr('<b>'+esc(b.nama)+'</b>'+(tk.length||pxs.length?'':' '+msChip('bm',b,'')),tk.map(function(t){ return msChip('toko',t,b.nama); }).join('')+msIn('toko',b.nama,'Toko'));
-    px+=cr(esc(b.nama),pxs.map(function(p){ return msChip('pixel',p,b.nama); }).join('')+msIn('pixel',b.nama,'Pixel'));
-    tk.forEach(function(t){ wl+=cr(esc(t.nama),m.wl.filter(function(w){return w.induk===t.nama;}).map(function(w){ return msChip('wl',w,t.nama); }).join('')+msIn('wl',t.nama,'WL')); }); });
-  bm+=cr('BM baru','<input id="msBm" placeholder="Nama BM"><input id="msTk" placeholder="Toko pertama"><button class="btn s" onclick="msAddBM()">+ BM</button>');
-  document.getElementById('cfgMsBm').innerHTML=bm;
-  document.getElementById('cfgMsWl').innerHTML=wl||'<div class="meta" style="padding:12px 0">Belum ada toko.</div>';
-  document.getElementById('cfgMsPx').innerHTML=px||'<div class="meta" style="padding:12px 0">Belum ada BM.</div>';
-  document.getElementById('cfgMsHl').innerHTML=cr('Halaman',m.halaman.map(function(x){ return msChip('halaman',x,''); }).join('')+msIn('halaman','','Halaman')); }
-function msSave(a,j,n,ind){ return call('saveMaster',a,j,n,ind).then(function(m){ if(S.sik){ S.sik.master=m; try{ localStorage.setItem(sikKey(),JSON.stringify(S.sik)); }catch(e){} } S.msq=null; msRender(); return m; }); }
+    S.msL.push(['bm',b.nama,'']); var bi=S.msL.length-1, bq=S.msq===S.msL[bi].join('|');
+    h+='<div class="msb"><div class="msbh"><b>'+esc(b.nama)+'</b>'+(tk.length||pxs.length?'':'<span class="sp"></span>'+(bq?'<a class="msx" onclick="msDel('+bi+')">Hapus BM</a> <a class="msx" onclick="S.msq=null;msRender()">Batal</a>':'<a class="msx" onclick="msQ('+bi+')">Hapus</a>'))+'</div>';
+    h+=rw('Pixel',pxs.map(function(p){ return msChip('pixel',p,b.nama); }).join('')+msIn('pixel',b.nama,'Pixel'));
+    tk.forEach(function(t){ S.msL.push(['toko',t.nama,b.nama]); var ti=S.msL.length-1, tq=S.msq===S.msL[ti].join('|'), wls=m.wl.filter(function(w){return w.induk===t.nama;});
+      h+='<div class="mst"><div class="msth"><span class="msn">'+esc(t.nama)+'</span><span class="ml2">Sheet</span>'+msShSel(t.sheet||'','onchange="msSheet('+ti+',this.value)"')+'<span class="sp"></span>'+(wls.length?'':(tq?'<a class="msx" onclick="msDel('+ti+')">Hapus toko</a> <a class="msx" onclick="S.msq=null;msRender()">Batal</a>':'<a class="msx" onclick="msQ('+ti+')">Hapus</a>'))+'</div>'+
+        rw('WL',wls.map(function(w){ return msChip('wl',w,t.nama); }).join('')+msIn('wl',t.nama,'WL'))+'</div>'; });
+    h+=rw('',msIn('toko',b.nama,'Toko'))+'</div>'; });
+  h+='<div class="msb nw"><div class="msbh"><b>BM baru</b></div><div class="cv"><input id="msBm" placeholder="Nama BM"><input id="msTk" placeholder="Nama toko pertama">'+msShSel('','id="msSh" title="Sheet keuangan"')+'<button class="btn s p" onclick="msAddBM()">+ BM</button></div></div>';
+  document.getElementById('cfgMsBm').innerHTML=h;
+  document.getElementById('cfgMsHl').innerHTML='<div class="cr"><span class="cl">Halaman</span><div class="cv">'+m.halaman.map(function(x){ return msChip('halaman',x,''); }).join('')+msIn('halaman','','Halaman')+'</div></div>'; }
+function msSheet(i,v){ var a=S.msL[i]; if(!a) return; msSave('sheet','toko',a[1],a[2],v).then(function(){ toast('Sheet toko disimpan'); }); }
+function msSave(a,j,n,ind,sh){ return call('saveMaster',a,j,n,ind,sh||'').then(function(m){ if(S.sik){ S.sik.master=m; try{ localStorage.setItem(sikKey(),JSON.stringify(S.sik)); }catch(e){} } S.msq=null; msRender(); return m; }); }
 function msAdd(i,v){ var a=S.msI[i]; v=String(v||'').trim(); if(!v||!a) return; msSave('tambah',a[0],v,a[1]).then(function(){ toast('Ditambahkan'); loadSik(0,1); }); }
 function msDel(i){ var a=S.msL[i]; if(!a) return; msSave('hapus',a[0],a[1],a[2]).then(function(){ toast('Dihapus'); loadSik(0,1); }); }
-function msAddBM(){ var b=document.getElementById('msBm').value.trim(), t=document.getElementById('msTk').value.trim(); if(!b||!t) return toast('Isi BM dan Toko');
-  msSave('tambah','bm',b,'').then(function(){ return msSave('tambah','toko',t,b); }).then(function(){ toast('BM & toko ditambahkan'); loadSik(0,1).then(msRender); }); }
+function msAddBM(){ var b=document.getElementById('msBm').value.trim(), t=document.getElementById('msTk').value.trim(), sh=document.getElementById('msSh').value; if(!b||!t) return toast('Isi BM dan Toko');
+  msSave('tambah','bm',b,'').then(function(){ return msSave('tambah','toko',t,b,sh); }).then(function(){ toast('BM & toko ditambahkan'); loadSik(0,1).then(msRender); }); }
 /* Setting & Evaluasi: format tabel sama dengan Produksi (centang | nama + baris kecil | 3 kolom | aksi) */
 function hariTgl(n){ return new Date(Date.now()+n*864e5).getDate(); }
 function faseS(t,x,fm){ if(x.warna==='k'||dpb(t,x,fm)) return ''; if(S.sik.store) return x.st==='Setting'?'s':'j';
@@ -1226,11 +1228,13 @@ function saveIk(tgl){ if(peran()) return toast('Hanya PJ yang bisa mengubah ikla
 }
 
 /* ---------- pengaturan ---------- */
-function openCfg(){ document.getElementById('cfgScalev').value=S.cfg.scalevId||''; document.getElementById('cfgFolder').value=S.cfg.folder||''; document.getElementById('cfgPajak').value=S.cfg.pajak; document.getElementById('cfgIklan').value=S.cfg.iklanId||''; document.getElementById('cfgToko').value=S.cfg.toko||''; document.getElementById('cfgProdukF').value=S.cfg.produkFolder||''; var sa=document.getElementById('cfgSisA'); sa.href=S.cfg.dataUrl||'#'; document.getElementById('cfgSis').style.display=peran()?'none':''; S.msq=null; msRender(); cfgPane(S.cfgP||'umum'); document.getElementById('cfgModal').style.display='flex'; if(!S.sik||S.sikC||!S.sik.master) loadSik(0,1).then(msRender); }
+function cfgKeuL(){ var e=document.getElementById('cfgKeuL'); if(!e) return; e.innerHTML=S.keuL?(S.keuL.length?S.keuL.map(function(u){ return '<a target="_blank" href="'+esc(u.url)+'">'+esc(u.unit)+' ↗</a>'; }).join(''):'<span class="meta">Belum ada sheet keuangan</span>'):'<span class="meta">Memuat…</span>'; }
+function openCfg(){ document.getElementById('cfgPajak').value=S.cfg.pajak; document.getElementById('cfgFolderPJ').value=S.cfg.folderPJ||''; var sa=document.getElementById('cfgSisA'); sa.href=S.cfg.dataUrl||'#'; document.getElementById('cfgSis').style.display=peran()?'none':''; S.msq=null; cfgKeuL(); msRender(); cfgPane(S.cfgP||'umum'); document.getElementById('cfgModal').style.display='flex';
+  if(!S.keuL) call('getKeuList').then(function(l){ S.keuL=l||[]; cfgKeuL(); msRender(); });
+  if(!S.sik||S.sikC||!S.sik.master) loadSik(0,1).then(msRender); }
 function closeCfg(){ document.getElementById('cfgModal').style.display='none'; }
 function saveCfg(){
-  var o={scalevId:document.getElementById('cfgScalev').value.trim(),folder:document.getElementById('cfgFolder').value.trim(),pajak:Number(document.getElementById('cfgPajak').value)||0,iklanId:document.getElementById('cfgIklan').value.trim(),toko:document.getElementById('cfgToko').value.trim(),produkFolder:document.getElementById('cfgProdukF').value.trim()};
-  var ch=o.scalevId!==(S.cfg.scalevId||'');
+  var o={pajak:Number(document.getElementById('cfgPajak').value)||0,folderPJ:document.getElementById('cfgFolderPJ').value.trim()}, ch=false;
   call('saveConfig',o).then(function(c){ var bl=S.cfg.bulanList; S.cfg=c; S.cfg.bulanList=bl; S.konten=null; S.margin=null; S.sik=null; closeCfg(); toast('Tersimpan'); if(ch) init(); else render(); });
 }
 
@@ -1250,7 +1254,7 @@ function init(){
   if(peran()==='admin'){ call('getBulan').then(function(b){ S.cfg.bulanList=b; muatMargin(b); }); return; }
   if(bisaRiset()){ loadBank('turunan'); loadBank('eksternal'); loadBank('sumber'); }
   if(S.cfg.unit) google.script.run.withSuccessHandler(function(x){ if(x&&x.added){ S.pipe=x.pipeline; S.kand=x.kandidat||S.kand; if(!S.edit&&!S.open) render(); toast(x.added+' produk baru dari List riset'); } }).withFailureHandler(function(){}).api(S.tok,'syncList',[],S.view||'');
-  if(S.cfg.iklanId) loadSik(S.tab==='evren');
+  if(S.cfg.iklanId||S.cfg.store) loadSik(S.tab==='evren');
   if(!bisaMargin()) return;
   if(r.bulan) muatMargin(r.bulan); else call('getBulan').then(function(b){ S.cfg.bulanList=b; muatMargin(b); if(S.tab==='margin') vMargin(); });
   });
