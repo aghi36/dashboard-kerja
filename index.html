@@ -580,7 +580,14 @@ function vDaftar(){ var e=document.getElementById('dfx'); e.style.display='flex'
   if(S.dF){ var f=e.querySelector('input[data-k="'+S.dF.replace(/"/g,'')+'"]'); if(f) f.focus(); S.dF=null; } }
 function dtpBuka(){ S.dtp={t:'',c:null}; vDaftar(); }
 function dtpTutup(){ S.dtp=null; vDaftar(); }
-function dtpParse(t){ var R=String(t||'').replace(/\r/g,'').split('\n').map(function(l){ return l.split('\t').map(function(c){ return c.trim().replace(/\s+/g,' '); }); });
+/* Baca TSV dari Sheets/Excel: sel berisi baris baru dikirim dalam tanda petik ("..."), "" = petik di dalam sel */
+function tsvRows(t){ t=String(t||'').replace(/\r\n?/g,'\n'); var R=[], r=[], c='', q=false, i=0;
+  for(;i<t.length;i++){ var ch=t[i];
+    if(q){ if(ch==='"'){ if(t[i+1]==='"'){ c+='"'; i++; } else q=false; } else c+=ch; continue; }
+    if(ch==='"'&&c===''){ q=true; continue; }
+    if(ch==='\t'){ r.push(c); c=''; } else if(ch==='\n'){ r.push(c); R.push(r); r=[]; c=''; } else c+=ch; }
+  r.push(c); R.push(r); return R.map(function(x){ return x.map(function(v){ return v.trim().replace(/\s+/g,' '); }); }); }
+function dtpParse(t){ var R=tsvRows(t);
   var lab=function(v){ v=String(v||'').toLowerCase(); return v==='bm'?'bm':v==='toko'?'toko':/^pixel$/.test(v)?'pixel':v==='wl'?'wl':/^halaman$/.test(v)?'hal':''; }, px=function(v){ return /^pixel\b/i.test(v); }, out=[];
   var isi=R.filter(function(r){ return r.join(''); }); if(!isi.length) return [];
   if(lab(isi[0][0])==='bm'){   /* format sheet dengan label kolom A (BM/Toko/Pixel/WL/Halaman), baris kosong diabaikan */
