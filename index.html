@@ -469,7 +469,8 @@ function msNm(x){ return x.nama; }
 function msChip(j,x,ind){ S.msL.push([j,x.nama,ind||'']); var i=S.msL.length-1, k=j+'|'+x.nama+'|'+(ind||''), q=S.msq===k;
   return '<span class="mc'+(q?' q':'')+'">'+esc(x.nama)+(q?' <a onclick="msDel('+i+')">Hapus</a> <a onclick="S.msq=null;msRender()">Batal</a>':' <a title="Hapus" onclick="msQ('+i+')">×</a>')+'</span>'; }
 function msQ(i){ var a=S.msL[i]; S.msq=a.join('|'); msRender(); }
-function msIn(j,ind,ph){ S.msI.push([j,ind||'']); return '<input placeholder="+ '+ph+'" onkeydown="if(event.key===\'Enter\')msAdd('+(S.msI.length-1)+',this.value)">'; }
+function msIn(j,ind,ph){ S.msI.push([j,ind||'']); var i=S.msI.length-1; return '<span class="din"><input data-ms="'+i+'" placeholder="+ '+ph+'" onkeydown="if(event.key===\'Enter\')msAdd('+i+',this.value)"><button class="btn s" onclick="msAdd('+i+',this.previousSibling.value)">+ Tambah</button></span>'; }
+function msPending(){ var L=[]; document.querySelectorAll('#cfgMsBm input[data-ms],#cfgMsHl input[data-ms]').forEach(function(e){ var a=S.msI&&S.msI[+e.getAttribute('data-ms')], v=e.value.trim(); if(a&&v) L.push([a[0],v,a[1]]); }); return L; }
 var CFGP=[['umum','Umum'],['bm','BM, Toko & WL'],['halaman','Halaman'],['impor','Impor produk']];
 function cfgP(){ return CFGP.filter(function(x){ return x[0]!=='impor'||(S.cfg.store&&peran()!=='adv'); }); }
 function cfgPane(p){ S.cfgP=p; document.getElementById('cfgNav').innerHTML=cfgP().map(function(x){ return '<button class="'+(x[0]===p?'on':'')+'" onclick="cfgPane(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('');
@@ -1403,6 +1404,7 @@ function openCfg(){ document.getElementById('cfgPajak').value=S.cfg.pajak; docum
   if(!S.sik||S.sikC||!S.sik.master) loadSik(0,1).then(msRender); }
 function closeCfg(){ document.getElementById('cfgModal').style.display='none'; }
 function saveCfg(){
+  var pd=msPending(); if(pd.length){ call('saveMasterBanyak',pd).then(function(r){ if(S.sik){ S.sik.master=r.master; } document.querySelectorAll('#cfgMsBm input[data-ms],#cfgMsHl input[data-ms]').forEach(function(e){ e.value=''; }); toast(r.masuk+' ditambahkan'+(r.salah.length?', '+r.salah.length+' gagal':'')); loadSik(0,1); saveCfg(); },function(e){ toast(String(e&&e.message||e)); }); return; }
   var o={pajak:Number(document.getElementById('cfgPajak').value)||0,folderPJ:document.getElementById('cfgFolderPJ').value.trim()}, ch=false;
   call('saveConfig',o).then(function(c){ var bl=S.cfg.bulanList; S.cfg=c; S.cfg.bulanList=bl; S.konten=null; S.margin=null; S.sik=null; closeCfg(); toast('Tersimpan'); if(ch) init(); else render(); });
 }
