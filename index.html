@@ -160,6 +160,7 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
   .cn{text-align:right;min-width:70px} .cn b{display:block;font-size:var(--fs-h2)} .cn small{color:var(--mut);font-size:var(--fs-sm)}
   tr.lk td b,tr.lk td .meta{filter:blur(4px);user-select:none}
   tr.lkn td .bl{filter:blur(5px);user-select:none}
+  .apib{filter:hue-rotate(190deg) saturate(1.6)}
   .acc{color:var(--acc)} tr.clk{cursor:pointer} tr.clk:hover td,tr.sel td{background:var(--acc2)}
   tr.subr td{background:var(--card2)} .mini-t{width:100%} .mini-t td{padding:6px 8px;border:0}
   .sub2{display:flex;gap:6px;margin-top:12px}
@@ -1420,6 +1421,8 @@ function tur2(id){ if(!S.riset.turunan) return []; var d=S.riset.turunan, m=inPi
   return (turMap()[id]||[]).filter(function(r){ return !m[r[0]]; }).slice().sort(function(a,b){ return num(b[iS])-num(a[iS]); }).slice(0,2); }
 /* 🔥 = maks 10 produk Ad Library (ID + MY): harga > Rp100rb, bukan kursus/webinar, tayang ≥ 30 hari; skor = peringkat jumlah kampanye + peringkat lama tayang; maks 2 per pengiklan */
 var API_BAD=/kursus|course|kelas|webinar|masterclass|bimbingan|tutor|mentoring|coaching|bootcamp|workshop|zoom|pelatihan|training/i;
+/* Merah/biru dari server (status bersama semua PJ); apiSet lama hanya cadangan kalau server belum kirim */
+function apiMB(m){ var d=S.riset.eksternal; if(d&&d.api&&d.api.m) return d.api; return {m:apiSet(m),b:{}}; }
 function apiSet(m){ var d=S.riset.eksternal; if(!d) return {}; var ix=function(n){ return d.cols.indexOf(n); }, L=[];
   extG().forEach(function(r){ if((gPick(r,m)||r[ix('Diklaim')])&&!tur2g(r).length) return; var o=rowObj(d,r), h=priceN(o['Harga (Rp)']), t=hariTayang(o);
     if(!(h>100000)||t===null||t<30) return; if(API_BAD.test([o['Format produk'],o['Ide produk kita'],o.Keyword,o['Pengiklan / page']].join(' '))) return;
@@ -1431,14 +1434,14 @@ function bankExt(my){
   var d=S.riset.eksternal, c=d.cols, q=S.rq, m=inPipe(), ix=function(n){ return c.indexOf(n); };
   var f=extG().filter(function(r){ if(isMY(r)!==!!my) return false; if((gPick(r,m)||r[ix('Diklaim')])&&!tur2g(r).length) return false; if(!qhit(r)) return false; if(q.fmt&&r[ix('Format produk')]!==q.fmt) return false; if(q.kl&&r[ix('Niche')]!==q.kl) return false; if(q.cek&&r[ix('Status iklan')]!==q.cek) return false; if(q.hide&&r[ix('Diklaim')]) return false; return true; });
   f.sort(function(a,b){ return String(b[ix('Tanggal riset')]).localeCompare(String(a[ix('Tanggal riset')]))||String(b[0]).localeCompare(String(a[0])); });
-  var api=apiSet(m);   /* sort Tayang: 🔥 dulu (urut skor), lalu hari tayang */
-  f=rsSort(f,function(r,k){ var o=rowObj(d,r); return k==='id'?o.ID:k==='tgl'?tglN(o['Tanggal riset']):k==='nama'?o['Ide produk kita']:k==='kw'?o.Keyword:k==='niche'?o.Niche:k==='neg'?o.Negara:k==='tay'?(api[o.ID]?1e6-api[o.ID]:hariTayang(o)):k==='stat'?o['Status iklan']:k==='kamp'?nOr(o['Jumlah variasi iklan']):k==='harga'?priceN(o['Harga (Rp)']):''; });
+  var ab=apiMB(m), api=ab.m, apb=ab.b;   /* sort Tayang: 🔥 merah dulu (urut skor), lalu biru, lalu hari tayang */
+  f=rsSort(f,function(r,k){ var o=rowObj(d,r); return k==='id'?o.ID:k==='tgl'?tglN(o['Tanggal riset']):k==='nama'?o['Ide produk kita']:k==='kw'?o.Keyword:k==='niche'?o.Niche:k==='neg'?o.Negara:k==='tay'?(api[o.ID]?2e6-api[o.ID]:apb[o.ID]?1e6+(hariTayang(o)||0):hariTayang(o)):k==='stat'?o['Status iklan']:k==='kamp'?nOr(o['Jumlah variasi iklan']):k==='harga'?priceN(o['Harga (Rp)']):''; });
   var pg=pager(f.length);
   var h='<div class="row" style="margin-top:12px;flex-wrap:wrap">'+rsel('fmt','Semua format',uniqCol(d,'Format produk'))+rsel('kl','Semua niche',uniqCol(d,'Niche'))+rsel('cek','Status iklan',uniqCol(d,'Status iklan'))+hideBox()+'</div>';
   return h+'<div class="tw"><table class="nos"><tr>'+rsTh('ID','id')+rsTh('Tanggal riset','tgl')+rsTh('Produk / pengiklan','nama')+rsTh('Keyword','kw')+rsTh('Niche','niche')+rsTh('Negara','neg')+rsTh('Tayang','tay','num')+rsTh('Status iklan','stat')+rsTh('Jumlah kampanye','kamp','num')+rsTh('Harga','harga','num')+'<th></th></tr>'+f.slice(pg.from,pg.to).map(function(r){ var o=rowObj(d,r), t=hariTayang(o);
     var tl=tur2g(r), op=S.op===o.ID;
     var bl=o.Diklaim&&!isPusat()&&!gPick(r,m);   /* produk utama diambil PJ lain: nama (sudah disamarkan server) diblur */
-    return '<tr class="clk'+(op?' sel':'')+(bl?' lkn':'')+'" onclick="S.op=S.op===\''+esc(o.ID)+'\'?null:\''+esc(o.ID)+'\';drawBank()"><td>'+esc(o.ID)+'</td><td>'+tglP(o['Tanggal riset'])+'</td><td><b class="bl">'+esc(o['Ide produk kita'])+'</b><div class="meta"><span class="bl">'+esc(o['Pengiklan / page'])+'</span> · '+link(o['Link iklan'],'iklan')+(tl.length?' · <span class="acc">'+tl.length+' turunan</span>':'')+'</div></td><td>'+esc(o.Keyword)+'</td><td>'+esc(o.Niche||'-')+'</td><td>'+esc(o.Negara)+'</td><td class="num">'+(t===null?'-':(api[o.ID]?'🔥 ':'')+t+' hari')+'</td><td>'+stat(o['Status iklan'])+'</td><td class="num">'+esc(o['Jumlah variasi iklan']||'-')+'</td><td class="num">'+esc(o['Harga (Rp)']||'-')+'</td><td>'+(gPick(r,m)?'':pbtn('eksternal',o))+'</td></tr>'+(op?'<tr class="subr"><td></td><td colspan="10">'+(tl.length?turMini(tl,m):'<span class="meta">Belum ada turunan.</span>')+'</td></tr>':''); }).join('')+'</table></div>'+pg.html;
+    return '<tr class="clk'+(op?' sel':'')+(bl?' lkn':'')+'" onclick="S.op=S.op===\''+esc(o.ID)+'\'?null:\''+esc(o.ID)+'\';drawBank()"><td>'+esc(o.ID)+'</td><td>'+tglP(o['Tanggal riset'])+'</td><td><b class="bl">'+esc(o['Ide produk kita'])+'</b><div class="meta"><span class="bl">'+esc(o['Pengiklan / page'])+'</span> · '+link(o['Link iklan'],'iklan')+(tl.length?' · <span class="acc">'+tl.length+' turunan</span>':'')+'</div></td><td>'+esc(o.Keyword)+'</td><td>'+esc(o.Niche||'-')+'</td><td>'+esc(o.Negara)+'</td><td class="num">'+(t===null?'-':(api[o.ID]?'🔥 ':apb[o.ID]?'<span class="apib" title="Api lama">🔥</span> ':'')+t+' hari')+'</td><td>'+stat(o['Status iklan'])+'</td><td class="num">'+esc(o['Jumlah variasi iklan']||'-')+'</td><td class="num">'+esc(o['Harga (Rp)']||'-')+'</td><td>'+(gPick(r,m)?'':pbtn('eksternal',o))+'</td></tr>'+(op?'<tr class="subr"><td></td><td colspan="10">'+(tl.length?turMini(tl,m):'<span class="meta">Belum ada turunan.</span>')+'</td></tr>':''); }).join('')+'</table></div>'+pg.html;
 }
 function turS(o){ var a=[]; try{ a=JSON.parse(o.Turunan||'[]'); }catch(e){} var m=inPipe();
   return a.filter(function(t){ return !m[t[0]]; }).map(function(t){ return {ID:t[0],nama:t[1],alasan:t[2],Diklaim:t[3],induk:o.ID,sumber:o.Sumber+' (turunan)',format:o.Format}; }); }
