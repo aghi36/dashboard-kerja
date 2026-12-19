@@ -688,7 +688,8 @@ function dKe(d){ if(d<0){ S.ds=Math.max(0,S.ds-1); return vDaftar(); }
   var er=dCek(); if(er) return toast(er); var b=document.getElementById('dNext'); b.disabled=true;
   if(S.ds===0) return call('saveConfig',{pajak:Number(S.df.pajak)||0,folderPJ:String(S.df.folder||'').trim()}).then(function(c){ S.cfg=c; S.ds=1; vDaftar(); },function(){ b.disabled=false; });
   if(S.ds<3){ S.ds++; return vDaftar(); }
-  call('selesaiDaftar').then(function(c){ S.cfg=c; S.ds=0; S.dm=null; S.df=null; S.acc=null; toast('Pendaftaran selesai'); lsSet(initKey(),null); render(); },function(){ b.disabled=false; }); }
+  for(var k=0;k<3;k++){ var ds=S.ds; S.ds=k; var ek=dCek(); S.ds=ds; if(ek){ b.disabled=false; S.ds=k; vDaftar(); return toast(ek); } }
+  call('selesaiDaftar').then(function(c){ S.cfg=c; S.ds=0; S.dm=null; S.df=null; S.acc=null; toast('Pendaftaran selesai'); lsSet(initKey(),null); render(); },function(e){ b.disabled=false; var m=String(e&&e.message||e), st=/sheet/i.test(m)?(/minimal/i.test(m)?0:2):/BM/.test(m)?1:/toko|WL/i.test(m)?2:-1; if(st>=0){ S.ds=st; S.dm=null; vDaftar(); } }); }
 
 /* ---------- Impor produk (format default semua PJ) ---------- */
 var IMPC={jalan:['Toko','WL','Nama produk','Harga','Upsell','Pixel','Halaman','Link konten','Link LP','Link produk','Anggaran/hari','Status'],off:['Toko','Nama Produk','Closing','Pending','Produk (Link)','Konten (Link)','LP (Link)']};
