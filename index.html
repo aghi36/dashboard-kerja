@@ -699,7 +699,10 @@ function dKe(d){ if(d<0){ S.ds=Math.max(0,S.ds-1); return vDaftar(); }
 
 /* ---------- Impor produk (format default semua PJ) ---------- */
 var IMPC={jalan:['Toko','WL','Nama produk','Harga','Upsell','Pixel','Halaman','Link konten','Link LP','Link produk','Anggaran/hari','Status'],off:['Toko','Nama Produk','Closing','Pending','Produk (Link)','Konten (Link)','LP (Link)']};
-function impRows(){ var I=S.imp, L=tsvRows(I.txt).filter(function(l){ return l.join(''); });
+/* Sel ber-Enter yang tidak bertanda petik memecah 1 baris jadi 2: baris yang kolomnya kurang digabung dengan baris berikutnya */
+function gabungPecah(R){ var n={}, w=0; R.forEach(function(r){ n[r.length]=(n[r.length]||0)+1; }); Object.keys(n).forEach(function(k){ if(!w||n[k]>n[w]) w=+k; }); if(w<2) return R;
+  var out=[]; for(var i=0;i<R.length;i++){ var r=R[i].slice(); while(r.length<w&&i+1<R.length&&r.length+R[i+1].length-1<=w){ var nx=R[++i]; r[r.length-1]=(r[r.length-1]+' '+nx[0]).trim(); r=r.concat(nx.slice(1)); } out.push(r); } return out; }
+function impRows(){ var I=S.imp, L=gabungPecah(tsvRows(I.txt)).filter(function(l){ return l.join(''); });
   if(L.length&&/^toko$/i.test(String(L[0][0]).trim())) L.shift(); return L; }
 function impRender(){ var e=document.getElementById('cfgImp'); if(!e) return; S.imp=S.imp||{j:'jalan',txt:'',res:null}; var I=S.imp, C=IMPC[I.j], R=impRows(), r=I.res;
   var h='<div class="pct" style="padding:8px 0;border:0">'+[['jalan','Produk jalan'],['off','Produk off']].map(function(x){ return '<button class="'+(I.j===x[0]?'on':'')+'" onclick="S.imp={j:\''+x[0]+'\',txt:\'\',res:null};impRender()">'+x[1]+'</button>'; }).join('')+'<span style="flex:1"></span><button class="btn s" onclick="impTpl()">Unduh template</button></div>'+
@@ -1582,7 +1585,7 @@ function folderLine(){
 }
 function saveFolder(){ var u=document.getElementById('fUrl').value.trim(); call('saveConfig',{folder:u}).then(function(c){ c.bulanList=S.cfg.bulanList; S.cfg=c; S.konten=null; render(); toast('Folder disimpan'); }); }
 function doSync(){ toast('Sinkron…'); call('syncList').then(function(r){ S.pipe=r.pipeline; S.kand=r.kandidat; render(); toast(r.added+' produk baru dari List riset'); }); }
-function tkBaris(t){ var R=tsvRows(t).filter(function(r){ return r[0]; }); if(R.length&&/^nama( produk)?$/i.test(R[0][0])) R.shift();
+function tkBaris(t){ var R=gabungPecah(tsvRows(t)).filter(function(r){ return r[0]; }); if(R.length&&/^nama( produk)?$/i.test(R[0][0])) R.shift();
   return R.map(function(r){ return {nama:r[0],produk:r[1]||'',lp:r[2]||'',konten:r[3]||''}; }); }
 function tkHit(){ var e=document.getElementById('tkNama'), b=document.getElementById('tkGo'); if(!e||!b) return; var n=S.tkNama?tkBaris(e.value).length:0;
   if(e.value.indexOf('\n')>=0) e.rows=Math.min(8,e.value.split('\n').length); else e.rows=1; b.textContent='Masuk Produksi'+(n>1?' ('+n+')':''); }
