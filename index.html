@@ -1167,7 +1167,8 @@ function simpanTarik(){ var g=function(id){ return document.getElementById(id).v
 var TAB3=[['riset','Riset'],['progres','Produksi']];
 var LK=[['Link produk','Produk'],['Link LP','LP'],['Link konten','Konten']];
 function isMeta(p){ return !!(p['Nama campaign']||(p['Status Meta']&&p['Status Meta']!=='Belum')); }
-function nDone(p){ return LK.filter(function(l){return !!p[l[0]];}).length; }
+function isSkip(p){ return p['Status produk']==='Skip'&&!p['Link produk']; }
+function nDone(p){ return LK.filter(function(l){return !!p[l[0]]||(l[0]==='Link produk'&&isSkip(p));}).length; }
 function inPipe(){ var m={}; S.pipe.forEach(function(p){m[p.ID]=1;}); (S.dihapus||[]).forEach(function(id){m[id]=1;}); return m; }
 function kandOpen(){ var m=inPipe(); return S.kand.filter(function(k){return !m[k.ID];}); }
 function idCol(k){ return k==='turunan'?'ID Turunan':'ID'; }
@@ -1420,6 +1421,7 @@ function vProg(){ ncAuto();
       else if(x.n===3 && S.km===p.ID) h+='<div><div class="kc"><button class="btn p s" title="Claude yang setting" onclick="kirim('+x.i+',\'AI\')">AI</button><button class="btn p s" title="Advertiser yang setting" onclick="kirim('+x.i+',\'ADV\')">ADV</button><button class="btn s g" title="Batal" onclick="S.km=null;vProg()">✕</button></div><div class="cnt">Kirim ke?</div></div>';
       else if(x.n===3) h+='<div><button id="ksb'+x.i+'" class="btn p w" '+(ksOk(p)?'':'disabled ')+'onclick="kirimSet('+x.i+')">Ke Setting ›</button><div class="cnt">3/3</div></div>';
       else if(S.busy==='q'+x.i) h+='<div><button class="btn w" disabled><span class="spn"></span>Memproses…</button><div class="cnt">'+x.n+'/3</div></div>';
+      else if(todo(p).length&&!fx&&!(ksOk(p)&&(ksOf(p.ID).nc||ncOf(nameOf(p),MS())))) h+='<div><button class="btn p w" disabled title="Isi Niche, Pixel, WL, Halaman dulu">Proses</button><div class="cnt">'+x.n+'/3</div></div>';
       else if(todo(p).length) h+='<div><button class="btn p w" title="Claude membuat '+todo(p).map(function(q){ return q[0].replace('Link ',''); }).join(', ')+'" onclick="proses('+x.i+')">Proses</button><div class="cnt">'+x.n+'/3</div></div>';
       else h+='<div><button class="btn w" disabled title="Sedang di antrean Claude">Di antrean</button><div class="cnt">'+x.n+'/3</div></div>';
       h+='<div class="xc">'+xBtn('p',p.ID,fx)+'</div>';
@@ -1457,13 +1459,18 @@ function stepCell(i,k,sk){ var p=S.pipe[i], st=p[sk];
     return '<div class="lc lp2"><a target="_blank" href="'+esc(p[k])+'" title="LP lama">Preview</a><span class="ot" title="LP lama. Centang lalu Proses untuk membuat LP baru + HTML">HTML belum ada</span>'+ub+'</div>'; }
   if(p[k]) return cell(i,k);
   return manCell(i,k); }
-function prodCell(i){ return stepCell(i,'Link produk','Status produk'); }
+function prodCell(i){ var p=S.pipe[i], id='c'+i+'_Linkproduk';
+  if(isSkip(p)) return '<div class="qb"><span class="ot">Skip</span>'+(ro()?'':'<a href="#" class="ma" onclick="prSkip('+i+',0);return false">batal</a>')+'</div>';
+  var h=stepCell(i,'Link produk','Status produk');
+  if(!p['Link produk']&&!qst(p['Status produk'])&&!isFX(p)&&S.edit!==id&&!ro()) h=h.replace('>Isi manual</a></div>','>Isi manual</a><a href="#" class="ma" onclick="prSkip('+i+',1);return false">Skip</a></div>');
+  return h; }
+function prSkip(i,on){ var p=S.pipe[i]; if(!p||ro()) return; call('savePipeline',p.ID,{'Status produk':on?'Skip':'Belum'}).then(function(r){ S.pipe=r; vProg(); toast(on?'Produk di-skip':'Skip dibatalkan'); }); }
 function lpCell(i){ return stepCell(i,'Link LP','Status LP'); }
 function kontenCell(i){ return stepCell(i,'Link konten','Status konten'); }
 function lpLinks(v){ var u=String(v||'').trim(), m=u.match(/\/lp\/([^\/\s?#]+)\/(?:(opsi-\d)\.html|index\.html)?$/); if(!m) return null;
   var h=m[2]?u:u.replace(/\/(index\.html)?$/,'/index.html');
   return {v:u,h:h,n:'LP-'+m[1]+(m[2]?'-'+m[2]:'')+'.html'}; }
-function todo(p){ return QK.filter(function(q){ return (isFX(p)?!p[q[0]]:(q[0]==='Link LP'?!lpLinks(p[q[0]]):!p[q[0]])) && !qst(p[q[1]]); }); }
+function todo(p){ return QK.filter(function(q){ return !(q[0]==='Link produk'&&isSkip(p)) && (isFX(p)?!p[q[0]]:(q[0]==='Link LP'?!lpLinks(p[q[0]]):!p[q[0]])) && !qst(p[q[1]]); }); }
 function selesaiFX(i){ var p=S.pipe[i]; if(ro()) return toast('Sheet siklus iklan masih baca saja'); toast('Menulis ke Formasi…');
   call('selesaiPerbaikan',p.ID).then(function(r){ S.pipe=r.pipeline; if(S.sik){ var om=S.sik.omzet; S.sik.formasi=r.formasi; S.sik.omzet=om; S.sik.evalHari=r.evalHari; } render(); toast((fxOf(p)||{}).t?'Kembali ke Setting (toko baru)':'Kembali ke Evaluasi'); }); }
 function proses(i){ var p=S.pipe[i]; if(!todo(p).length) return; S.busy='q'+i; vProg();
