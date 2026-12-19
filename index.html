@@ -351,9 +351,9 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
 </div></div>
 <div class="modal" id="tkModal"><div class="box">
   <h2 style="margin:0;font-size:var(--fs-h2)" id="tkJ">Masuk ke toko</h2>
-  <div id="tkN"><label>Nama produk</label><input id="tkNama"></div>
+  <div id="tkN"><label>Nama produk</label><textarea id="tkNama" rows="1" style="display:block;font:inherit;font-size:var(--fs-body);width:100%;min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);resize:vertical;white-space:pre;overflow-x:auto" placeholder="Nama · Produk · LP · Konten" oninput="tkHit()" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&this.value.indexOf('\n')<0){event.preventDefault();tkOk();}"></textarea></div>
   <label>Toko</label><select id="tkSel"></select>
-  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" onclick="tkTutup()">Batal</button><button class="btn p" onclick="tkOk()">Masuk Produksi</button></div>
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn" onclick="tkTutup()">Batal</button><button class="btn p" id="tkGo" onclick="tkOk()">Masuk Produksi</button></div>
 </div></div>
 <div class="login" id="login"><div class="box">
   <div class="brand"><img class="logo" src="https://kerja.blackocean.id/logo.png" alt=""><div><b>Dashboard Kerja</b><small>Masuk dengan kode akses riset</small></div></div>
@@ -783,12 +783,13 @@ function vOff(){ if(!sikGate('Produk Off')) return; var O=S.sik.off||[]; S.lk=[]
     if(ed&&S.oled===x.row+'|'+k) return '<div class="ed ofe'+(k==='lp'?' r':'')+'"><input id="'+id+'" value="'+esc(u||'')+'" placeholder="Tempel link…" onkeydown="if(event.key===\'Enter\')offLink('+x.row+',\''+k+'\',this.value);if(event.key===\'Escape\'){S.oled=null;vOff();}"><button class="btn p s" onclick="offLink('+x.row+',\''+k+'\',document.getElementById(\''+id+'\').value)">Simpan</button><button class="btn s g" title="Tutup" onclick="S.oled=null;vOff()">✕</button></div>';
     if(!u) return ed?'<a class="pill wr" style="cursor:pointer" onclick="offEd('+x.row+',\''+k+'\')">isi</a>':'<span class="meta">—</span>';
     return lb(u)+(ed?'<button class="ofp" title="Ubah link" onclick="offEd('+x.row+',\''+k+'\')">✎</button>':''); };
-  ord.forEach(function(tk){ h+='<div class="card sk"><div class="ch"><h2>'+esc(tk||'—')+'</h2><span class="pill">'+g[tk].length+'</span></div><table class="stb ofl"><tr>'+(ed?'<th style="width:28px"></th>':'')+'<th>Nama Produk</th><th>Closing</th><th>Pending</th><th>Produk</th><th>Konten</th><th>LP</th>'+(ed?'<th style="width:150px"></th>':'')+'</tr>'+
+  ord.forEach(function(tk){ h+='<div class="card sk"><div class="ch"><h2>'+esc(tk||'—')+'</h2><span class="pill">'+g[tk].length+'</span></div><table class="stb ofl"><tr>'+(ed?'<th style="width:28px"></th>':'')+'<th style="width:90px">Tanggal</th><th>Nama Produk</th><th>Closing</th><th>Pending</th><th>Produk</th><th>Konten</th><th>LP</th>'+(ed?'<th style="width:150px"></th>':'')+'</tr>'+
     g[tk].map(function(x){ var c=(String(x.ket||'').match(/(?:completed|closing)\s*:?\s*(\d+)/i)||[])[1], p=(String(x.ket||'').match(/pending\s*:?\s*(\d+)/i)||[])[1], on=S.os[x.row];
-      return '<tr'+(on?' class="on"':'')+'>'+(ed?'<td><label class="ck"><input type="checkbox" '+(on?'checked':'')+' onchange="offOne('+x.row+',this.checked)"></label></td>':'')+'<td>'+nmx(x.nama)+infoEv(x.nama)+(x.kat?'<div class="meta">'+esc(x.kat)+'</div>':'')+'</td><td>'+(c==null?'<span class="meta">—</span>':esc(c))+'</td><td>'+(p==null?'<span class="meta">—</span>':esc(p))+'</td><td>'+lc(x,'produk')+'</td><td>'+lc(x,'drive')+'</td><td>'+lc(x,'lp')+'</td>'+
+      return '<tr'+(on?' class="on"':'')+'>'+(ed?'<td><label class="ck"><input type="checkbox" '+(on?'checked':'')+' onchange="offOne('+x.row+',this.checked)"></label></td>':'')+'<td style="white-space:nowrap">'+(tglPd(x.tgl)||'<span class="meta">—</span>')+'</td><td>'+nmx(x.nama)+infoEv(x.nama)+(x.kat?'<div class="meta">'+esc(x.kat)+'</div>':'')+'</td><td>'+(c==null?'<span class="meta">—</span>':esc(c))+'</td><td>'+(p==null?'<span class="meta">—</span>':esc(p))+'</td><td>'+lc(x,'produk')+'</td><td>'+lc(x,'drive')+'</td><td>'+lc(x,'lp')+'</td>'+
         (ed?'<td style="text-align:right;white-space:nowrap">'+(S.oldel===x.row?'<b class="bq">Hapus?</b> <button class="btn s dg" onclick="offHapus(['+x.row+'])">Ya</button> <button class="btn s g" onclick="S.oldel=null;vOff()">Batal</button>':'<button class="ofx" title="Hapus" onclick="S.oldel='+x.row+';vOff()">×</button>')+'</td>':'')+'</tr>'; }).join('')+'</table></div>'; });
   if(O.length&&!f.length) h+='<div class="card empty">Tidak ada yang cocok.</div>';
   M(h); if(S.oled){ var e=document.getElementById('ol'+S.oled.replace('|','')); if(e) e.focus(); } }
+function tglPd(s){ var m=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/); if(!m) return ''; return (+m[3])+' '+['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][+m[2]-1]+' '+m[1].slice(2); }
 function offSel(){ S.os=S.os||{}; return (S.offKeys||[]).filter(function(r){ return S.os[r]; }); }
 function offOne(r,v){ S.os=S.os||{}; if(v) S.os[r]=1; else delete S.os[r]; S.offq=0; vOff(); }
 function offAll(v){ S.os={}; S.offq=0; if(v) (S.offKeys||[]).forEach(function(r){ S.os[r]=1; }); vOff(); }
@@ -1557,12 +1558,17 @@ function folderLine(){
 }
 function saveFolder(){ var u=document.getElementById('fUrl').value.trim(); call('saveConfig',{folder:u}).then(function(c){ c.bulanList=S.cfg.bulanList; S.cfg=c; S.konten=null; render(); toast('Folder disimpan'); }); }
 function doSync(){ toast('Sinkron…'); call('syncList').then(function(r){ S.pipe=r.pipeline; S.kand=r.kandidat; render(); toast(r.added+' produk baru dari List riset'); }); }
-function addManualPrompt(){ tkPilih(1,function(tk,n){ var ada={}; S.pipe.forEach(function(p){ ada[p.ID]=1; }); toast('Memasukkan…');
-  call('addManual',n,'','ID',tk).then(function(p){ S.pipe=p; if(S.sik){ S.sik.tokoProd=S.sik.tokoProd||{}; p.forEach(function(x){ if(!ada[x.ID]) S.sik.tokoProd[x.ID]=tk; }); } S.ptk=tk; render(); toast('Masuk ke Produksi · '+tk); }); }); }
+function tkBaris(t){ var R=tsvRows(t).filter(function(r){ return r[0]; }); if(R.length&&/^nama( produk)?$/i.test(R[0][0])) R.shift();
+  return R.map(function(r){ return {nama:r[0],produk:r[1]||'',lp:r[2]||'',konten:r[3]||''}; }); }
+function tkHit(){ var e=document.getElementById('tkNama'), b=document.getElementById('tkGo'); if(!e||!b) return; var n=S.tkNama?tkBaris(e.value).length:0;
+  if(e.value.indexOf('\n')>=0) e.rows=Math.min(8,e.value.split('\n').length); else e.rows=1; b.textContent='Masuk Produksi'+(n>1?' ('+n+')':''); }
+function addManualPrompt(){ tkPilih(1,function(tk,n){ var ada={}; S.pipe.forEach(function(p){ ada[p.ID]=1; }); var L=tkBaris(n); if(!L.length) return; toast('Memasukkan…');
+  var sat=L.length===1&&!L[0].produk&&!L[0].lp&&!L[0].konten;
+  (sat?call('addManual',L[0].nama,'','ID',tk):call('addManualBanyak',L,tk)).then(function(p){ S.pipe=p; if(S.sik){ S.sik.tokoProd=S.sik.tokoProd||{}; p.forEach(function(x){ if(!ada[x.ID]) S.sik.tokoProd[x.ID]=tk; }); } S.ptk=tk; render(); toast((L.length>1?L.length+' produk masuk':'Masuk')+' ke Produksi · '+tk); }); }); }
 function tkPilih(nama,cb,ke){ S.tkCb=cb; S.tkNama=!!nama; var sb=ke&&S.ses&&!S.view&&S.ses.subs||[]; var go=function(){ var t=MS().toko.map(msNm);
     if(!t.length){ S.tkCb=null; return toast('Belum ada toko di Pengaturan'); }
     document.getElementById('tkSel').innerHTML='<option value="">Pilih toko…</option>'+t.map(function(x){ return '<option'+(x===S.ptk?' selected':'')+' value="'+esc(x)+'">'+esc(x)+'</option>'; }).join('')+(sb.length?'<optgroup label="Kirim ke Sub PJ">'+sb.map(function(n){ return '<option value="@'+esc(n)+'">→ '+esc(n)+'</option>'; }).join('')+'</optgroup>':'');
-    document.getElementById('tkN').style.display=nama?'':'none'; document.getElementById('tkNama').value='';
+    document.getElementById('tkN').style.display=nama?'':'none'; document.getElementById('tkNama').value=''; tkHit();
     document.getElementById('tkJ').textContent=nama?'Produk baru':'Masuk ke toko'; document.getElementById('tkModal').style.display='flex';
     var f=document.getElementById(nama?'tkNama':'tkSel'); if(f) f.focus(); };
   if(S.sik&&S.sik.master) go(); else { toast('Memuat daftar toko…'); loadSik(0,1).then(go); } }
