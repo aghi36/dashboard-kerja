@@ -1295,8 +1295,8 @@ function hapusK(id){ if(!confirm('Hapus '+id+' dari kandidat?')) return; call('h
 /* ---- Bank riset (pindahan Dashboard Riset): Internal, Turunan, Ad Library, sumber lain ---- */
 var CATS=[{t:'Penjualan 100 order ke atas',s:'100+ order',min:100,max:Infinity},{t:'Penjualan 50 – 99 order',s:'50 – 99 order',min:50,max:99},{t:'Penjualan 30 – 49 order',s:'30 – 49 order',min:30,max:49},{t:'Penjualan 10 – 29 order',s:'10 – 29 order',min:10,max:29},{t:'Penjualan di bawah 10 order',s:'Di bawah 10 order',min:0,max:9}];
 function katOf(o){ var t=num(o); for(var i=0;i<CATS.length;i++) if(t>=CATS[i].min&&t<=CATS[i].max) return i; return CATS.length-1; }
-var SUMBER=['Lynk.id','Mayar.id','Shopee Indonesia','Tokopedia','Udemy'];
-var RTABS=[['internal','Internal'],['eksternal','Ad Library'],['ekmy','Ad Library MY']].concat(SUMBER.map(function(n){ return ['s:'+n,n.replace(' Indonesia',' ID')]; }));
+var SUMBER=['Lynk.id','Mayar.id','Shopee Indonesia','Shopee Malaysia','Tokopedia','Udemy'];
+var RTABS=[['internal','Internal'],['eksternal','Ad Library'],['ekmy','Ad Library MY']].concat(SUMBER.map(function(n){ return ['s:'+n,n.replace(' Indonesia',' ID').replace(' Malaysia',' MY')]; }));
 var BLNS=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
 function dsOf(k){ return k.indexOf('s:')===0?'sumber':k==='ekmy'?'eksternal':k; }
 function isMY(r){ var d=S.riset.eksternal; return String(r[d.cols.indexOf('Negara')]||'').toUpperCase()==='MY'; }
