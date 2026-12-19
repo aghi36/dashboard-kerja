@@ -228,6 +228,7 @@ i.bl{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eab
   .pr.h{position:sticky;top:0;z-index:3;background:var(--card2);padding:10px 0}
   .th{position:sticky;top:0;z-index:2;background:var(--card)}
   .wx{overflow:auto;max-height:calc(100vh - 200px)}
+  .wx::-webkit-scrollbar{width:10px;height:10px}.wx::-webkit-scrollbar-track{background:rgba(127,127,127,.12);border-radius:6px}.wx::-webkit-scrollbar-thumb{background:rgba(127,127,127,.55);border-radius:6px;border:2px solid transparent;background-clip:padding-box}.wx::-webkit-scrollbar-thumb:hover{background-color:rgba(127,127,127,.8)}.wx::-webkit-scrollbar-corner{background:transparent}
   .wx .pr.pk.pz{grid-template-columns:22px 280px 140px 150px 140px 160px 190px 130px 130px 160px 180px 120px;width:max-content;min-width:100%}
   .wx .pr>.full{position:sticky;left:0;max-width:calc(100vw - 440px)}
   .wx.ws .pr.pk.pz{grid-template-columns:22px 300px 110px 110px 110px 160px 200px 130px 140px 160px 200px 270px}
@@ -468,7 +469,10 @@ function srtMark(){ var m=document.getElementById('main'); if(!m) return; [].for
 document.addEventListener('click',function(e){ var c=e.target.closest&&e.target.closest('.srt'); if(!c) return; var m=document.getElementById('main'); if(!m||!m.contains(c)) return;
   var hd=c.parentNode, hs=[].slice.call(m.querySelectorAll('.pr.h, table:not(.nos) tr:first-child')), t=hs.indexOf(hd), col=[].indexOf.call(hd.children,c); if(t<0) return;
   S.srt=S.srt||{}; var o=S.srt[S.tab]; S.srt[S.tab]={t:t,c:col,d:o&&o.t===t&&o.c===col?-o.d:1}; srtApply(); });
-function M(h){ var w=document.querySelector('#main .wx'), sl=w?w.scrollLeft:0, st=w?w.scrollTop:0, same=S._mt===S.tab; document.getElementById('main').innerHTML=h; if(!same&&S.srt) delete S.srt[S._mt]; S._mt=S.tab; srtMark(); srtApply(); if(w&&same){ var n=document.querySelector('#main .wx'); if(n){ n.scrollLeft=sl; n.scrollTop=st; } } }
+function M(h){ var w=document.querySelector('#main .wx'), sl=w?w.scrollLeft:0, st=w?w.scrollTop:0, same=S._mt===S.tab; document.getElementById('main').innerHTML=h; if(!same&&S.srt) delete S.srt[S._mt]; S._mt=S.tab; srtMark(); srtApply(); fitWx(); if(w&&same){ var n=document.querySelector('#main .wx'); if(n){ n.scrollLeft=sl; n.scrollTop=st; } } }
+/* tabel lebar: tinggi pas sampai bawah layar, supaya scrollbar geser kanan-kiri selalu terlihat */
+function fitWx(){ [].forEach.call(document.querySelectorAll('#main .wx'),function(w){ var t=w.getBoundingClientRect().top+(window.scrollY||0); w.style.maxHeight=Math.max(240,window.innerHeight-t-28)+'px'; }); }
+window.addEventListener('resize',function(){ clearTimeout(S&&S._fw); S._fw=setTimeout(fitWx,100); });
 
 /* ---------- siklus iklan (baca/tulis tab Formasi & SCALEV sheet PJ) ---------- */
 var SIK=[['formasi','Setting'],['harian','Iklan Harian'],['evren','Running & Evaluasi'],['off','Produk Off']];
@@ -1202,7 +1206,8 @@ function counts(){
   return c;
 }
 function qOk(s){ var q=S.q.toLowerCase(); return !q || s.toLowerCase().indexOf(q)>=0; }
-function qst(v){ v=v||''; return /Menunggu|Antre/.test(v)?'w':/Diproses|Proses Claude/.test(v)?'p':''; }
+var AI_ON=false;   /* tombol Proses (antrean Claude) dimatikan sementara: Produksi dikerjakan SDM, status antrean lama diabaikan */
+function qst(v){ v=v||''; if(!AI_ON) return ''; return /Menunggu|Antre/.test(v)?'w':/Diproses|Proses Claude/.test(v)?'p':''; }
 function isAntre(p){ return !!(qst(p['Status produk'])||qst(p['Status LP'])); }
 function nameOf(p){ return p['Nama di Scalev']||p['Nama produk']; }
 
@@ -1431,8 +1436,9 @@ function vProg(){ ncAuto();
       h+='<div><span class="ml">Konten</span>'+kontenCell(x.i)+'</div>'+setCells(p,x.i,bt);
       if(fx&&x.n===3&&fx.b.indexOf('harga')>=0&&!pr) h+='<div><button class="btn w" disabled title="Isi harga baru lewat Edit">Isi harga</button><div class="cnt">3/3</div></div>';
       else if(fx&&x.n===3) h+='<div><button class="btn p w" onclick="selesaiFX('+x.i+')">Ke Setting ›</button><div class="cnt">3/3</div></div>';
+      else if(!AI_ON&&x.n<3) h+='<div><button class="btn p w" disabled title="Lengkapi Produk, LP, Konten dulu">Ke Setting ›</button><div class="cnt">'+x.n+'/3</div></div>';
       else if(x.n===3 && S.km===p.ID) h+='<div><div class="kc"><button class="btn p s" title="Claude yang setting" onclick="kirim('+x.i+',\'AI\')">AI</button><button class="btn p s" title="Advertiser yang setting" onclick="kirim('+x.i+',\'ADV\')">ADV</button><button class="btn s g" title="Batal" onclick="S.km=null;vProg()">✕</button></div><div class="cnt">Kirim ke?</div></div>';
-      else if(x.n===3) h+='<div><button id="ksb'+x.i+'" class="btn p w" '+(ksOk(p)?'':'disabled ')+'onclick="kirimSet('+x.i+')">Ke Setting ›</button><div class="cnt">3/3</div></div>';
+      else if(x.n===3) h+='<div><button id="ksb'+x.i+'" class="btn p w" '+(ksOk(p)&&(AI_ON||ksOf(p.ID).nc||ncOf(nameOf(p),MS()))?'':'disabled title="Isi Niche, Pixel, WL, Halaman dulu" ')+'onclick="kirimSet('+x.i+')">Ke Setting ›</button><div class="cnt">3/3</div></div>';
       else if(S.busy==='q'+x.i) h+='<div><button class="btn w" disabled><span class="spn"></span>Memproses…</button><div class="cnt">'+x.n+'/3</div></div>';
       else if(todo(p).length&&!fx&&!(ksOk(p)&&(ksOf(p.ID).nc||ncOf(nameOf(p),MS())))) h+='<div><button class="btn p w" disabled title="Isi Niche, Pixel, WL, Halaman dulu">Proses</button><div class="cnt">'+x.n+'/3</div></div>';
       else if(todo(p).length) h+='<div><button class="btn p w" title="Claude membuat '+todo(p).map(function(q){ return q[0].replace('Link ',''); }).join(', ')+'" onclick="proses('+x.i+')">Proses</button><div class="cnt">'+x.n+'/3</div></div>';
@@ -1498,9 +1504,9 @@ function bulkBar(items){ var ids=ckIds(), n=items.length, allOn=n&&items.every(f
   if(ids.length){
     if(S.busy==='bulk') h+='<button class="btn s" disabled><span class="spn"></span>Memproses…</button>';
     else if(S.bk) h+='<b class="bq">Kembalikan '+ids.length+' produk ke Riset?</b><button class="btn s dg" onclick="bulkHapus()">Ya, hapus</button><button class="btn s g" onclick="S.bk=false;vProg()">Batal</button>';
-    else h+='<button class="btn p s" '+(nq?'':'disabled title="Semua sudah lengkap / di antrean"')+' onclick="bulkProses()">Proses'+(nq?' ('+nq+')':'')+'</button><button class="btn s" title="Kembalikan ke Riset" onclick="S.bk=true;vProg()">Hapus</button>';
+    else h+=(AI_ON?'<button class="btn p s" '+(nq?'':'disabled title="Semua sudah lengkap / di antrean"')+' onclick="bulkProses()">Proses'+(nq?' ('+nq+')':'')+'</button>':'')+'<button class="btn s" title="Kembalikan ke Riset" onclick="S.bk=true;vProg()">Hapus</button>';
     h+='<span class="tn">'+ids.length+' dipilih</span>';
-  } else h+='<span class="tn">Pilih produk untuk Proses / Hapus sekaligus</span>';
+  } else h+='<span class="tn">Pilih produk untuk aksi sekaligus</span>';
   h+='</div>';
   if(ids.length&&S.busy!=='bulk'&&!S.bk) h+=bulkSetBar(ids);
   if(allOn) h+='<div class="ban">Semua <b>'+n+'</b> produk di daftar ini dipilih. <a href="#" onclick="ckAll(false);return false">Batalkan pilihan</a></div>';
@@ -1550,7 +1556,7 @@ function ksMigrasi(){ if(ro()||!ksSrv()) return; var L; try{ L=JSON.parse(lsGet(
 function ksSet(id,k,v){ if(k==='tk') return setTP(id,v); var o=ksOf(id); o[k]=v; ksPut(id,o); vProg(); if(k==='px'&&v) ncBelajar(id,v); }
 function ncBelajar(id,v){ var m=MS(), p=S.pipe.filter(function(x){ return x.ID===id; })[0], tk=p?tpOf(p):'', t=m.toko.filter(function(x){ return x.nama===tk; })[0], o=ksOf(id), nc=o.nc||(p?ncOf(nameOf(p),m):''), px=m.pixel.filter(function(x){ return x.nama===v&&(!t||x.induk===t.induk); })[0];
   if(!nc||!px||px.niche) return; px.niche=nc; call('setNiche',px.nama,px.induk,nc,false).then(function(r){ if(S.sik) S.sik.master=r; }); }
-function ksUp(id,i,v){ var o=ksOf(id); o.up=v; ksPut(id,o); var b=document.getElementById('ksb'+i); if(b) b.disabled=!ksOk(S.pipe[i]); }
+function ksUp(id,i,v){ var o=ksOf(id); o.up=v; ksPut(id,o); var b=document.getElementById('ksb'+i); if(b){ var q=S.pipe[i]; b.disabled=!(ksOk(q)&&(AI_ON||ksOf(id).nc||ncOf(nameOf(q),MS()))); } }
 function ksOk(p){ var o=ksOf(p.ID); return !!(S.sik&&tpOf(p)&&o.px&&o.wl&&o.hl); }
 function upBuka(id){ S.upO=S.upO||{}; S.upO[id]=1; vProg(); setTimeout(function(){ var e=document.querySelector('input.up[data-id="'+id+'"]'); if(e) e.focus(); },0); }
 function ksSel(id,k,opts,v,dis){ return '<select'+(dis?' disabled':'')+' onchange="ksSet(\''+esc(id)+'\',\''+k+'\',this.value)"><option value="">Pilih…</option>'+opts.map(function(o){ return '<option'+(o===v?' selected':'')+' value="'+esc(o)+'">'+esc(o)+'</option>'; }).join('')+'</select>'; }
