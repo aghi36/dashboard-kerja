@@ -1425,13 +1425,14 @@ function apiSet(m){ var d=S.riset.eksternal; if(!d) return {}; var ix=function(n
     L.push({id:o.ID,p:String(o['Pengiklan / page']||'').trim().toLowerCase(),j:num(o['Jumlah variasi iklan'])||1,t:t}); });
   if(!L.length) return {}; var js=L.map(function(x){ return x.j; }), ts=L.map(function(x){ return x.t; }), pr=function(a,v){ return a.filter(function(y){ return y<=v; }).length/a.length; };
   L.forEach(function(x){ x.s=pr(js,x.j)+pr(ts,x.t); }); L.sort(function(a,b){ return b.s-a.s||b.j-a.j||b.t-a.t; });
-  var out={}, per={}, n=0; L.forEach(function(x){ if(n>=10||(per[x.p]||0)>=2) return; per[x.p]=(per[x.p]||0)+1; out[x.id]=1; n++; }); return out; }
+  var out={}, per={}, n=0; L.forEach(function(x){ if(n>=10||(per[x.p]||0)>=2) return; per[x.p]=(per[x.p]||0)+1; n++; out[x.id]=n; }); return out; }
 function bankExt(my){
   var d=S.riset.eksternal, c=d.cols, q=S.rq, m=inPipe(), ix=function(n){ return c.indexOf(n); };
   var f=extG().filter(function(r){ if(isMY(r)!==!!my) return false; if((gPick(r,m)||r[ix('Diklaim')])&&!tur2g(r).length) return false; if(!qhit(r)) return false; if(q.fmt&&r[ix('Format produk')]!==q.fmt) return false; if(q.kl&&r[ix('Niche')]!==q.kl) return false; if(q.cek&&r[ix('Status iklan')]!==q.cek) return false; if(q.hide&&r[ix('Diklaim')]) return false; return true; });
   f.sort(function(a,b){ return String(b[ix('Tanggal riset')]).localeCompare(String(a[ix('Tanggal riset')]))||String(b[0]).localeCompare(String(a[0])); });
-  f=rsSort(f,function(r,k){ var o=rowObj(d,r); return k==='id'?o.ID:k==='tgl'?tglN(o['Tanggal riset']):k==='nama'?o['Ide produk kita']:k==='kw'?o.Keyword:k==='niche'?o.Niche:k==='neg'?o.Negara:k==='tay'?hariTayang(o):k==='stat'?o['Status iklan']:k==='kamp'?nOr(o['Jumlah variasi iklan']):k==='harga'?priceN(o['Harga (Rp)']):''; });
-  var pg=pager(f.length), api=apiSet(m);
+  var api=apiSet(m);   /* sort Tayang: 🔥 dulu (urut skor), lalu hari tayang */
+  f=rsSort(f,function(r,k){ var o=rowObj(d,r); return k==='id'?o.ID:k==='tgl'?tglN(o['Tanggal riset']):k==='nama'?o['Ide produk kita']:k==='kw'?o.Keyword:k==='niche'?o.Niche:k==='neg'?o.Negara:k==='tay'?(api[o.ID]?1e6-api[o.ID]:hariTayang(o)):k==='stat'?o['Status iklan']:k==='kamp'?nOr(o['Jumlah variasi iklan']):k==='harga'?priceN(o['Harga (Rp)']):''; });
+  var pg=pager(f.length);
   var h='<div class="row" style="margin-top:12px;flex-wrap:wrap">'+rsel('fmt','Semua format',uniqCol(d,'Format produk'))+rsel('kl','Semua niche',uniqCol(d,'Niche'))+rsel('cek','Status iklan',uniqCol(d,'Status iklan'))+hideBox()+'</div>';
   return h+'<div class="tw"><table class="nos"><tr>'+rsTh('ID','id')+rsTh('Tanggal riset','tgl')+rsTh('Produk / pengiklan','nama')+rsTh('Keyword','kw')+rsTh('Niche','niche')+rsTh('Negara','neg')+rsTh('Tayang','tay','num')+rsTh('Status iklan','stat')+rsTh('Jumlah kampanye','kamp','num')+rsTh('Harga','harga','num')+'<th></th></tr>'+f.slice(pg.from,pg.to).map(function(r){ var o=rowObj(d,r), t=hariTayang(o);
     var tl=tur2g(r), op=S.op===o.ID;
