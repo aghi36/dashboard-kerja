@@ -424,7 +424,10 @@ function pindahCF(fn,args,ok,ng){ try{ Object.keys(localStorage).forEach(functio
   SRV='cf'; API_URL=CF_URL+'/api'; if(fn!=='login'){ location.reload(); return; }
   fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json();}).then(function(j){ if(j.ok){ rtMulai(); ok(j.r); } else ng(new Error(j.e)); }).catch(function(e){ ng(new Error('Koneksi gagal: '+(e.message||e))); }); }
 function pusatLihat(){ return isPusat()&&!!S.view&&S.view!=='Claude'; }   /* Pusat hanya melihat dashboard PJ */
-function call(fn){ var a=[].slice.call(arguments,1); if(pusatLihat()&&!/^(get|listKonten|cekSheet)/.test(fn)){ toast('Pusat hanya melihat dashboard PJ'); return new Promise(function(){}); } return new Promise(function(res,rej){ google.script.run.withSuccessHandler(res).withFailureHandler(function(e){ var m=e.message||String(e); if(/SESI_HABIS/.test(m)){ logout(); toast('Sesi habis, silakan masuk lagi'); } else toast('Gagal: '+m); rej(e); }).api(S.tok,fn,a,S.view||''); }); }
+function call(fn){ var a=[].slice.call(arguments,1); if(pusatLihat()&&!/^(get|listKonten|cekSheet)/.test(fn)){ toast('Pusat hanya melihat dashboard PJ'); return new Promise(function(){}); } var n=0; return new Promise(function(res,rej){ (function go(){ google.script.run.withSuccessHandler(res).withFailureHandler(function(e){ var m=e.message||String(e); if(/SESI_HABIS/.test(m)){ logout(); toast('Sesi habis, silakan masuk lagi'); return rej(e); }
+    /* gangguan sementara (kuota Google, jaringan, server sibuk): fungsi baca dicoba ulang diam-diam dulu */
+    if(/^get|^listKonten/.test(fn)&&n<3&&/quota|429|rate|timeout|timed out|network|failed to fetch|1101|503|502|500|sibuk|unavailable/i.test(m)){ n++; return setTimeout(go,[3000,8000,15000][n-1]); }
+    toast('Gagal: '+m); rej(e); }).api(S.tok,fn,a,S.view||''); })(); }); }
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ if(v==null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
 function showLogin(){ dfxOff(); document.getElementById('login').style.display='flex'; document.getElementById('side').innerHTML=''; M(''); setTimeout(function(){ document.getElementById('lgKode').focus(); },50); }
