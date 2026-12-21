@@ -905,7 +905,7 @@ function omz(nama){ var o=S.sik.omzet, n=String(nama||'').trim().replace(/\s+/g,
 function finWL(wl,toko){ var w=String(wl||'').trim().replace(/\s+/g,' ').toLowerCase(), s={fin:0,rt:0,kem:0}, tk=String(toko||'').trim().toLowerCase(), byT=S.sik.store&&tk&&S.sik.scalev.some(function(t){ return String(t.tab).trim().toLowerCase()===tk; });
   S.sik.scalev.forEach(function(t){ if(byT&&String(t.tab).trim().toLowerCase()!==tk) return; t.blocks.forEach(function(b){ b.rows.forEach(function(r){ if(String(r.wl).trim().replace(/\s+/g,' ').toLowerCase()===w){ s.fin+=r.fin; s.rt+=r.rt; s.kem+=r.kem||0; } }); }); }); s.sem=!s.fin&&s.kem>0; if(s.sem) s.fin=s.kem; return s; }
 function roas(o,i){ return i?(o/i).toFixed(1).replace('.',','):'—'; }
-function evV2(){ return /^myji$/i.test(String(S.view||(S.ses&&S.ses.pj)||'')); }
+function evV2(){ return true; }   /* V110: format Running baru untuk semua PJ */
 function nwl(v){ return String(v||'').toLowerCase().replace(/\s+/g,''); }
 function vEval(){ var F=S.sik.formasi, fm=fxMap(), t=F[Math.min(S.tk||0,F.length-1)], bisa=!ro();
   var V2=evV2(), E=evItems(t,fm), blm=E.filter(function(e){return !e.d;}), sdh=E.filter(function(e){return e.d;}), wlS={};
