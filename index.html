@@ -1472,9 +1472,9 @@ function apiMB(m){ var d=S.riset.eksternal; if(d&&d.api&&d.api.m) return d.api; 
 function apiSet(m){ var d=S.riset.eksternal; if(!d) return {}; var ix=function(n){ return d.cols.indexOf(n); }, L=[];
   extG().forEach(function(r){ if((gPick(r,m)||r[ix('Diklaim')])&&!tur2g(r).length) return; var o=rowObj(d,r), h=priceN(o['Harga (Rp)']), t=hariTayang(o);
     if(!(h>98000)||t===null||t<30) return; if(API_BAD.test([o['Format produk'],o['Ide produk kita'],o.Keyword,o['Pengiklan / page']].join(' '))) return;
-    L.push({id:o.ID,p:String(o['Pengiklan / page']||'').trim().toLowerCase(),j:num(o['Jumlah variasi iklan'])||1,t:t}); });
+    L.push({id:o.ID,p:String(o['Pengiklan / page']||'').trim().toLowerCase(),j:num(o['Jumlah variasi iklan'])||1,t:t,a:o['Status iklan']==='Masih Aktif'?1:0,h:h}); });
   if(!L.length) return {}; var js=L.map(function(x){ return x.j; }), ts=L.map(function(x){ return x.t; }), pr=function(a,v){ return a.filter(function(y){ return y<=v; }).length/a.length; };
-  L.forEach(function(x){ x.s=pr(js,x.j)+pr(ts,x.t); }); L.sort(function(a,b){ return b.s-a.s||b.j-a.j||b.t-a.t; });
+  L.forEach(function(x){ x.s=pr(js,x.j)+pr(ts,x.t); }); L.sort(function(a,b){ return b.j-a.j||b.t-a.t||b.a-a.a||b.h-a.h; });
   var out={}, per={}, n=0; L.forEach(function(x){ if(n>=10||(per[x.p]||0)>=2) return; per[x.p]=(per[x.p]||0)+1; n++; out[x.id]=n; }); return out; }
 function bankExt(my){
   var d=S.riset.eksternal, c=d.cols, q=S.rq, m=inPipe(), ix=function(n){ return c.indexOf(n); };
