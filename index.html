@@ -1418,11 +1418,11 @@ function bankInternal(){
     h+='<div class="cat'+(open?' open':'')+'"><div class="cat-h" onclick="S.oc['+ci+']=!S.oc['+ci+'];drawBank()"><span class="chev">'+(open?'▾':'▸')+'</span><div><b>'+cat.t+'</b><div class="meta">'+withT.toLocaleString('id-ID')+' produk sudah punya turunan</div></div><span class="sp"></span><div class="cn"><b>'+rows.length.toLocaleString('id-ID')+'</b><small>produk</small></div><div class="cn"><b class="acc">'+nT.toLocaleString('id-ID')+'</b><small>turunan</small></div></div>';
     if(open){
       var lim=S.gl[ci]||50;
-      rows=rsSort(rows,function(r,k){ return k==='id'?r[0]:k==='nama'?r[ix('Nama Produk')]:k==='pj'?r[ix('Unit utama')]:k==='tot'?num(r[ix('Total order')]):k==='acuan'?num(r[ix('Order bulan acuan')]):k==='stat'?r[ix('Status')]:''; });
-      h+='<div class="tw"><table class="nos"><tr>'+rsTh('ID','id')+rsTh('Nama produk','nama')+rsTh('PJ (unit)','pj')+rsTh('Total order','tot','num')+rsTh('Order bln acuan','acuan','num')+rsTh('Status','stat')+'</tr>';
+      rows=rsSort(rows,function(r,k){ return k==='id'?r[0]:k==='nama'?r[ix('Nama Produk')]:k==='pj'?r[ix('Unit utama')]:k==='tot'?num(r[ix('Total order')]):k==='stat'?r[ix('Status')]:''; });
+      h+='<div class="tw"><table class="nos"><tr>'+rsTh('ID','id')+rsTh('Nama produk','nama')+rsTh('PJ (unit)','pj')+rsTh('Total order','tot','num')+rsTh('Status','stat')+'</tr>';
       rows.slice(0,lim).forEach(function(r){ var id=r[0], tl=tm[id]||[], op=S.op===id;
-        h+='<tr class="clk'+(op?' sel':'')+(r[ix('Samar')]&&!isPusat()?' lk':'')+'" onclick="S.op=S.op===\''+esc(id)+'\'?null:\''+esc(id)+'\';drawBank()"><td>'+esc(id)+'</td><td><b>'+esc(r[ix('Nama Produk')])+'</b><div class="meta">'+esc([r[ix('Klaster final')],r[ix('Format')]].filter(Boolean).join(' · '))+(tl.length?' · <span class="acc">'+tl.length+' turunan</span>':'')+'</div></td><td>'+esc(r[ix('Unit utama')])+'</td><td class="num">'+num(r[ix('Total order')]).toLocaleString('id-ID')+'</td><td class="num">'+num(r[ix('Order bulan acuan')]).toLocaleString('id-ID')+'</td><td>'+stat(r[ix('Status')])+'</td></tr>';
-        if(op) h+='<tr class="subr"><td></td><td colspan="5">'+(tl.length?turMini(tl,m):'<span class="meta">Belum ada turunan.</span>')+'</td></tr>';
+        h+='<tr class="clk'+(op?' sel':'')+(r[ix('Samar')]&&!isPusat()?' lk':'')+'" onclick="S.op=S.op===\''+esc(id)+'\'?null:\''+esc(id)+'\';drawBank()"><td>'+esc(id)+'</td><td><b>'+esc(r[ix('Nama Produk')])+'</b><div class="meta">'+esc([r[ix('Klaster final')],r[ix('Format')]].filter(Boolean).join(' · '))+(tl.length?' · <span class="acc">'+tl.length+' turunan</span>':'')+'</div></td><td>'+esc(r[ix('Unit utama')])+'</td><td class="num">'+num(r[ix('Total order')]).toLocaleString('id-ID')+'</td><td>'+stat(r[ix('Status')])+'</td></tr>';
+        if(op) h+='<tr class="subr"><td></td><td colspan="4">'+(tl.length?turMini(tl,m):'<span class="meta">Belum ada turunan.</span>')+'</td></tr>';
       });
       h+='</table></div>';
       if(rows.length>lim) h+='<div class="pager"><span class="sp"></span><button class="btn s" onclick="S.gl['+ci+']='+(lim+100)+';drawBank()">Tampilkan lagi ('+(rows.length-lim).toLocaleString('id-ID')+')</button></div>';
@@ -1433,7 +1433,7 @@ function bankInternal(){
 }
 function turMini(tl,m){ var d=S.riset.turunan, rows=tl;
   if(!rows.length) return '<span class="meta">Semua turunan sudah masuk Progres.</span>';
-  return '<table class="mini-t nos">'+rows.map(function(r){ var o=rowObj(d,r); return '<tr><td>'+esc(o['ID Turunan'])+'</td><td><b>'+esc(o['Nama produk turunan'])+'</b><div class="meta">'+esc([o['Arah turunan'],o.Format,o.Pasar].filter(Boolean).join(' · '))+'</div></td><td>'+esc(o['Hasil cek duplikat'])+'</td><td class="num">'+esc(o['Skor prioritas'])+'</td><td>'+pbtn('turunan',o)+'</td></tr>'; }).join('')+'</table>'; }
+  return '<table class="mini-t nos">'+rows.map(function(r){ var o=rowObj(d,r); return '<tr><td>'+esc(o['ID Turunan'])+'</td><td><b>'+esc(o['Nama produk turunan'])+'</b><div class="meta">'+esc([o['Arah turunan'],o.Format,o.Pasar].filter(Boolean).join(' · '))+'</div></td><td>'+esc(o['Hasil cek duplikat'])+'</td><td>'+pbtn('turunan',o)+'</td></tr>'; }).join('')+'</table>'; }
 function bankTurunan(){
   var d=S.riset.turunan, c=d.cols, ix=function(n){ return c.indexOf(n); }, q=S.rq, m=inPipe();
   var f=d.rows.filter(function(r){ if(m[r[ix('ID Turunan')]]||!qhit(r)) return false;
