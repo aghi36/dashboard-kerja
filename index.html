@@ -1326,7 +1326,7 @@ function xBtn(k,key,fx){ if(ro()&&k==='s') return ''; return '<button class="xb"
 function xTutup(){ var m=document.getElementById('xmn'); if(m) m.remove(); document.querySelectorAll('.xb.on').forEach(function(b){ b.classList.remove('on'); }); }
 function xMenu(ev,k,key,fx){ ev.stopPropagation(); var b=ev.currentTarget, buka=b.classList.contains('on'); xTutup(); if(buka) return; b.classList.add('on');
   var m=document.createElement('div'); m.id='xmn'; m.className='xmn'; m._t=Date.now(); m.onclick=function(e){ e.stopPropagation(); }; document.body.appendChild(m);
-  var isi=function(q){ m.innerHTML=q?'<div class="xq">'+XL[q][1]+'</div><div class="xy"><button class="d">Ya</button><button>Batal</button></div>':(fx?['batal','off']:['riset','hapus','off']).map(function(a){ return '<button data-a="'+a+'"'+(a==='off'?' class="xo"':'')+(a==='hapus'?' title="Hapus"':'')+'>'+XL[a][0]+'</button>'; }).join('');
+  var isi=function(q){ m.innerHTML=q?'<div class="xq">'+XL[q][1]+'</div><div class="xy"><button class="d">Ya</button><button>Batal</button></div>':(fx?['batal','off']:(k==='p'&&S.pipe.some(function(p){ return p.ID===key&&p.Sumber==='Manual'; }))?['hapus']:['riset','hapus','off']).map(function(a){ return '<button data-a="'+a+'"'+(a==='off'?' class="xo"':'')+(a==='hapus'?' title="Hapus"':'')+'>'+XL[a][0]+'</button>'; }).join('');
     if(q){ var bs=m.querySelectorAll('.xy button'); bs[0].onclick=function(){ xTutup(); xDo(k,key,q); }; bs[1].onclick=function(){ isi(null); }; }
     else m.querySelectorAll('button[data-a]').forEach(function(x){ x.onclick=function(){ isi(x.getAttribute('data-a')); }; });
     var r=b.getBoundingClientRect(), w=m.offsetWidth, h=m.offsetHeight; m.style.left=Math.max(8,r.right-w)+'px'; m.style.top=(r.bottom+4+h>innerHeight?Math.max(8,r.top-4-h):r.bottom+4)+'px'; };
@@ -1637,8 +1637,8 @@ function bkJenis(ids){ var c={b:0,m:0,f:0}; S.pipe.forEach(function(p){ if(ids.i
 function bkTanya(ids,a){ var c=bkJenis(ids), t=c.b+c.m+c.f, d=[], q, n=t;
   if(a==='riset'){ n=c.b+c.f; if(c.b) d.push(c.b+' kembali ke Riset'); if(c.f) d.push(c.f+' perbaikan dibatalkan'); if(c.m) d.push(c.m+' manual tidak bisa ke Riset, pakai Hapus'); q='Kembalikan '+n+' produk?'; }
   else if(a==='hapus'){ if(c.b) d.push(c.b+' dari Riset'); if(c.m) d.push(c.m+' manual'); if(c.f) d.push(c.f+' perbaikan dibatalkan'); q='Hapus '+t+' produk?'; }
-  else q='Pindah '+t+' produk ke Produk Off?';
-  return '<b class="bq">'+q+(d.length&&a!=='off'?' <span class="tn">('+d.join(', ')+')</span>':'')+'</b>'+(n?'<button class="btn s dg" onclick="bulkX(\''+a+'\')">Ya</button>':'')+'<button class="btn s g" onclick="S.bk=\'pilih\';vProg()">Batal</button>'; }
+  else { n=c.b+c.f; if(c.m) d.push(c.m+' manual tidak bisa di-Off, pakai Hapus'); q='Pindah '+n+' produk ke Produk Off?'; }
+  return '<b class="bq">'+q+(d.length&&(a!=='off'||c.m)?' <span class="tn">('+d.join(', ')+')</span>':'')+'</b>'+(n?'<button class="btn s dg" onclick="bulkX(\''+a+'\')">Ya</button>':'')+'<button class="btn s g" onclick="S.bk=\'pilih\';vProg()">Batal</button>'; }
 function bulkX(a){ var ids=ckIds(); if(!ids.length) return; S.bk=false; S.busy='bulk'; vProg(); toast(a==='off'?'Memindahkan…':a==='hapus'?'Menghapus…':'Mengembalikan…');
   call('xBanyak',ids,a).then(function(r){ S.pipe=r.pipeline; S.kand=r.kandidat||S.kand; if(r.dihapus) S.dihapus=r.dihapus; if(S.sik) sikApply(r); S.ck={}; S.busy=null; S.riset={}; S.rp={}; loadBank('turunan'); loadBank('eksternal'); loadBank('sumber'); render();
     var n=(r.n||{}).ok||0; toast(a==='off'?n+' produk ke Produk Off':a==='hapus'?n+' produk dihapus':n+' produk dikembalikan'); },function(){ S.busy=null; vProg(); }); }
