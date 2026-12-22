@@ -1360,7 +1360,7 @@ function itemOf(ds,o){
   if(ds==='sumberT') return {ID:o.ID,nama:o.nama,induk:o.induk,sumber:o.sumber,format:o.format,pasar:'ID',skor:'',alasan:o.alasan};
   return {ID:o.ID,nama:o['Ide produk kita']||o.Produk,rn:o['Ide produk kita']||'',asli:o.Produk,sumber:o.Sumber,format:o.Format,pasar:'ID',skor:o.Terjual,alasan:o.Produk};
 }
-function pbtn(ds,o){ var cl=o['Diklaim']; if(cl) return '<span class="pill mut" title="Sudah diambil '+esc(cl)+'">🔒 Terkunci</span>'; S.pkl.push(itemOf(ds,o)); return '<button class="btn s p" onclick="event.stopPropagation();pilihB('+(S.pkl.length-1)+')">'+(isPusat()?'Kirim ke PJ':'Pilih')+'</button>'; }
+function pbtn(ds,o){ var cl=o['Diklaim']; if(cl) return '<span class="pill mut" title="Sudah diambil '+esc(isPusat()?cl:String(cl).trim().charAt(0).toUpperCase())+'">🔒 Terkunci</span>'; S.pkl.push(itemOf(ds,o)); return '<button class="btn s p" onclick="event.stopPropagation();pilihB('+(S.pkl.length-1)+')">'+(isPusat()?'Kirim ke PJ':'Pilih')+'</button>'; }
 /* Pusat: produk riset dikirim ke PJ / Sub PJ → masuk Produksi PJ itu (tab "Belum ada toko") */
 function kirimPJ(it){ var d=(S.ses.daftar||[]).filter(function(n){ return n!=='Claude'; });
   document.getElementById('tkSel').innerHTML='<option value="">Pilih PJ…</option>'+d.map(function(n){ return '<option value="'+esc(n)+'">'+esc(n)+'</option>'; }).join('');
