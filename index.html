@@ -1627,6 +1627,7 @@ function bulkKirim(){ if(ro()) return; var P=S.pipe.filter(function(p){ return c
   var it=P.map(function(p){ var o=ksOf(p.ID); return {id:p.ID,wl:o.wl,nama:nameOf(p),harga:p['Harga jual']||'',upsell:String(o.up||'').trim(),pixel:o.px,halaman:o.hl,drive:p['Link konten']||'',lp:p['Link LP']||'',produk:p['Link produk']&&p['Link produk']!=='TETAP'?p['Link produk']:''}; });
   S.busy='bulk'; vProg(); toast('Mengirim '+P.length+' produk ke Setting…');
   call('kirimFormasi',f.tab,it).then(function(r){ S.sik.formasi=r.formasi; var q=Promise.resolve();
+    if(r.pindah){ if(r.pipe){ S.pipe=r.pipe; S.sik.tokoProd=r.tokoProd; } ksOf(''); r.pindah.forEach(function(id){ delete S.ks[id]; }); P=P.filter(function(p){ return r.pindah.indexOf(p.ID)>=0; }); return q; }
     P.forEach(function(p){ q=q.then(function(){ return call('savePipeline',p.ID,{'Status Meta':'Formasi'}); }).then(function(r){ S.pipe=r; return call('setTokoProd',p.ID,''); }).then(function(m){ S.sik.tokoProd=m; ksOf(''); delete S.ks[p.ID]; }); });
     return q; }).then(function(){ ksLokal(); S.ck={}; S.busy=null; render(); toast(P.length+' produk masuk Setting · '+tk); },function(){ S.busy=null; vProg(); }); }
 function bulkProses(){ var ids=ckIds().filter(function(id){ return S.pipe.some(function(p){ return p.ID===id && todo(p).length; }); }); if(!ids.length) return;
@@ -1690,7 +1691,7 @@ function kirimSet(i){ var p=S.pipe[i], o=ksOf(p.ID); if(ro()) return toast('Shee
   o.tk=tpOf(p); var f=S.sik.formasi.filter(function(x){ return x.toko===o.tk; })[0]; if(!f) return toast('Toko '+o.tk+' tidak ada');
   var it={id:p.ID,wl:o.wl,nama:nameOf(p),harga:p['Harga jual']||'',upsell:String(o.up||'').trim(),pixel:o.px,halaman:o.hl,drive:p['Link konten']||'',lp:p['Link LP']||'',produk:p['Link produk']&&p['Link produk']!=='TETAP'?p['Link produk']:''};
   toast('Mengirim ke Setting…');
-  call('kirimFormasi',f.tab,[it]).then(function(r){ S.sik.formasi=r.formasi; return call('savePipeline',p.ID,{'Status Meta':'Formasi'}); }).then(function(r){ return call('setTokoProd',p.ID,'').then(function(m){ S.sik.tokoProd=m; return r; }); }).then(function(r){ S.pipe=r; ksOf(''); delete S.ks[p.ID]; ksLokal(); render(); toast('Masuk Setting · '+o.tk); }); }
+  call('kirimFormasi',f.tab,[it]).then(function(r){ S.sik.formasi=r.formasi; if(r.pindah){ if(!r.pindah.length){ o.lewat=1; return S.pipe; } S.sik.tokoProd=r.tokoProd; return r.pipe; } return call('savePipeline',p.ID,{'Status Meta':'Formasi'}).then(function(r){ return call('setTokoProd',p.ID,'').then(function(m){ S.sik.tokoProd=m; return r; }); }); }).then(function(r){ S.pipe=r; if(o.lewat){ o.lewat=0; render(); return toast('Sudah ada di Setting · '+o.tk); } ksOf(''); delete S.ks[p.ID]; ksLokal(); render(); toast('Masuk Setting · '+o.tk); }); }
 function kirim(i,m){ var p=S.pipe[i]; S.km=null; call('savePipeline',p.ID,{'Status Meta':m==='AI'?'Draft AI':'Draft ADV'}).then(function(r){ S.pipe=r; render(); toast(nameOf(p).slice(0,40)+' dikirim ke Setting '+(m==='AI'?'Claude':'ADV')); }); }
 function modeOf(p){ return /AI/.test(p['Status Meta']||'')?'AI':'ADV'; }
 function pindahMode(i){ var p=S.pipe[i], m=modeOf(p)==='AI'?'ADV':'AI'; call('savePipeline',p.ID,{'Status Meta':m==='AI'?'Draft AI':'Draft ADV'}).then(function(r){ S.pipe=r; render(); toast('Pindah ke Setting '+(m==='AI'?'Claude':'ADV')); }); }
