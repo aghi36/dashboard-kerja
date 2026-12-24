@@ -1377,8 +1377,8 @@ function kirimPJ(it){ var d=(S.ses.daftar||[]).filter(function(n){ return n!=='C
 function pilihB(i){ var it=S.pkl[i]; if(!it) return; if(isPusat()) return kirimPJ(it); S.tkRn=it.rn!==undefined?it:null; tkPilih('',function(tk,n,nm){ if(nm){ it.nama=nm; it.nmSendiri=1; } keTk(it,tk); toast('Memasukkan…'); call('pilihProduk',it).then(setPK); },1); }
 /* Negara (Aghi 24 Des): kode + nama Indonesia */
 var NEG_NM={ID:'Indonesia',MY:'Malaysia',AU:'Australia',UK:'Inggris',GB:'Inggris',CA:'Kanada',US:'Amerika Serikat',SG:'Singapura',NZ:'Selandia Baru',BN:'Brunei'};
-function negO(c){ c=String(c||'').toUpperCase(); return [c, NEG_NM[c]?c+' ('+NEG_NM[c]+')':c]; }
-function negC(c){ c=String(c||''); var n=NEG_NM[c.toUpperCase()]; return n?'<span title="'+esc(n)+'">'+esc(c)+'</span>':esc(c); }
+function negO(c){ c=String(c||'').toUpperCase(); return [c, NEG_NM[c]||c]; }
+function negC(c){ c=String(c||''); return esc(NEG_NM[c.toUpperCase()]||c); }
 function rsel(key,label,vals){ var q=S.rq; return '<select onchange="S.rq.'+key+'=this.value;S.rq.page=0;drawBank()"><option value="">'+label+'</option>'+vals.map(function(o){ var v=typeof o==='object'?o[0]:o, t=typeof o==='object'?o[1]:o; return '<option value="'+esc(v)+'"'+(String(q[key])===String(v)?' selected':'')+'>'+esc(t)+'</option>'; }).join('')+'</select>'; }
 function peran(){ var p=(S.ses&&S.ses.peran)||''; return S.ses&&S.ses.menu||p==='tim'?'':p; }
 function mOk(k){ var m=S.ses&&S.ses.menu; return !m||m.indexOf(k)>=0; }   /* centang menu dari Pengaturan › Tim */   /* Tim = seperti PJ, tanpa Admin & Riset */
@@ -1496,7 +1496,7 @@ function apiSet(m){ var d=S.riset.eksternal; if(!d) return {}; var ix=function(n
 function bankExt(my){
   var d=S.riset.eksternal, c=d.cols, q=S.rq, m=inPipe(), ix=function(n){ return c.indexOf(n); };
   var f=extG().filter(function(r){ if(isMY(r)!==!!my) return false; if((gPick(r,m)||r[ix('Diklaim')])&&!tur2g(r).length) return false; if(!qhit(r)) return false; if(q.fmt&&r[ix('Format produk')]!==q.fmt) return false; if(q.kl&&r[ix('Niche')]!==q.kl) return false; if(q.est&&r[ix('Status iklan')]!==q.est) return false; if(q.eneg&&String(r[ix('Negara')]||'').toUpperCase()!==q.eneg) return false; if(q.hide&&r[ix('Diklaim')]) return false; return true; });
-  var ngs={}; extG().forEach(function(r){ if(isMY(r)===!!my){ var g=String(r[ix('Negara')]||'').toUpperCase(); if(g) ngs[g]=1; } }); ngs=Object.keys(ngs).sort();
+  var ngs={}; extG().forEach(function(r){ if(isMY(r)===!!my){ var g=String(r[ix('Negara')]||'').toUpperCase(); if(g) ngs[g]=1; } }); ngs=Object.keys(ngs).sort(function(a,b){ return (NEG_NM[a]||a).localeCompare(NEG_NM[b]||b); });
   f.sort(function(a,b){ return String(b[ix('Tanggal riset')]).localeCompare(String(a[ix('Tanggal riset')]))||String(b[0]).localeCompare(String(a[0])); });
   var ab=apiMB(m), api=ab.m, apb=ab.b;   /* sort Tayang: 🔥 merah dulu, lalu (di dalam & sesudahnya) jumlah kampanye terbanyak, lalu tayang terlama, lalu iklan aktif, lalu harga > 98rb (🔥 hanya tanda) */
   f=rsSort(f,function(r,k){ var o=rowObj(d,r); return k==='id'?o.ID:k==='tgl'?tglN(o['Tanggal riset']):k==='nama'?(o['Nama produk asli']||o['Ide produk kita']):k==='kw'?o.Keyword:k==='niche'?o.Niche:k==='neg'?o.Negara:k==='tay'?((api[o.ID]?1e13*(20-(+api[o.ID]||10)):0)+(num(o['Jumlah variasi iklan'])||1)*1e8+(hariTayang(o)||0)*100+(o['Status iklan']==='Masih Aktif'?10:0)+(priceN(o['Harga (Rp)'])>98000?1:0)):k==='stat'?o['Status iklan']:k==='kamp'?nOr(o['Jumlah variasi iklan']):k==='harga'?priceN(o['Harga (Rp)']):''; });
